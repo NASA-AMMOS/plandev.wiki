@@ -1,2 +1,2 @@
 * [Mission Modeler Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Mission-Modeler-Guide)
- * [Activities](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activities)
+  * [Activities](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activities)
