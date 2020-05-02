@@ -9,14 +9,14 @@ Activity Type consist of:
 -   parameters that describe the range in execution and effects of the activity
 -   effect model that describes how the system will be perturbed when the activity is executed.
 
-# Activity Annotation 
+## Activity Annotation 
 An activity type definition should annotated with the `@ActivityType` tag. An activity type is declared with its name using the following annotation:
 
     @ActivityType(name="TurnInstrumentOff", states=SampleMissionStates.class)
 
 By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are not duplicated before compile time, and generate serialization mappers for the activity type class.
 
-# Activity Metadata
+## Activity Metadata
 Metadata of activities are structured such that the Merlin annotation processor can extract this metadata given particular keywords. Currently the Merlin annotation processor recognizes the following tags: `contact, subsystem, brief_description, `and` verbose_description.`
 
 These metadata tags are placed in a JavaDocs style comment block above the Activity Type to which they refer. For example:
@@ -29,7 +29,7 @@ These metadata tags are placed in a JavaDocs style comment block above the Activ
 
 These tags are processed, at compile time, by the annotation processor to create documentation for the Activity types that are described in the mission model.
 
-# Activity Parameters
+## Activity Parameters
 Parameters for activity types define how much an activity execution can vary. These parameters are used to determine the effects of the activity, as well as it’s duration, decomposition and expansion into commands.
 
     /**
@@ -52,7 +52,7 @@ Parameters of an activity can be validated and restricted by providing a `valida
 	    return failures;
     }
 
-# Activity Effects
+## Activity Effects
 Effects of activity types should be defined in the `modelEffects()` method of the activity. The `activity.modelEffects()` method is called by the simulation engine when the activity is executed. 
 
 The Merlin simulation engine is decoupled from the other areas of Merlin, such as states and activities. The simulation context is an implicit (behind the scenes) provider of semantic simulation control and provides a number of functions which allow for specific manipulation of activities within the simulation. Such functions are:
