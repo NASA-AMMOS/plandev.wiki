@@ -17,8 +17,5 @@ Adaptations can extend these interface methods according to mission specific nee
 
 ## System Model
 
-As of Aerie 0.2 (A29.0) Merlin adaptations do not distinguish states and system models. Each state class describes the modelling (i.e. equations) about how they should be computed. In later deliveries we will revisit this design and isolate model code (equations describing behavior) from states. A simple example of a state model is described as below:
-
-Note in this implementation system models that describe behavior are tightly coupled, where computation of each state is handled by the state itself. This computation can be derived from other states as shown. This implementation also maps the states to a simulation engine. In future releases we will reduce such boiler plate code necessary to be filled by the mission model authors.
 
 ## Using External Models with Merlin
