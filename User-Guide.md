@@ -1,7 +1,7 @@
-## Aerie 0.3 Users Guide 
+# Aerie 0.3 Users Guide 
 
 
-## Overview
+# Overview
 
 This document is a guide to how to make use of current Aerie capabilities as of Aerie 0.3 delivery. Aerie is a new software system to support activity planning, sequencing and spacecraft analysis needs of missions. Aerie is being developed by the MPSA element of Multi-mission Ground System and Services (MGSS), a subsystem of AMMOS (Advanced Multi -mission Operations System). This guide will be updated as new features are added. 
 
@@ -12,11 +12,11 @@ Aerie is a collection of loosely coupled services that support activity planning
 1. Merlin command line interface for activity planning, and
 1. Falcon smart sequence editor GUI. 
 
-## Prerequisites 
+# Prerequisites 
 An adaptation is simply a software that models spacecraft behavior while performing a set of activities over a plan duration. Merlin adaptations can simulate a variety of states that are perturbed by executed activities, and governed by system models. Merlin plans describe a scheduled collection of activity instances with specified parameters. Documentation below guides users on how to upload an existing adaptation jar file, how to create plans with that adaptation, and how to edit and simulate those plans. For users to complete these steps,they should be able to build adaptations and have access to an Aerie installation. For details of how to create adaptations with Aerie refer to the Mission Modeling guide. For information on how to install Aerie services refer to the Product guide.  
 
 
-## Merlin Activity Plans 
+# Merlin Activity Plans 
 Aerie provides a  "plan service" that manages a repository of plans. Access to this repository is mediated by a REST-based interface exposed by the service. The repository itself is currently implemented with MongoDB.
 The repository of plans may be queried for a list of all plans, and new plans may be added to the repository. Existing plans may be retrieved in full, replaced in full or in part, or deleted in full. The list of activities in a plan may be appended to (by creating a new activity) and retrieved in full. Individual activities in a plan may be retrieved in full, replaced in full or in part, and deleted in full.
 
@@ -38,87 +38,87 @@ parameters: A map from parameter name to parameter value specifying the fine-gra
 The behavior of an activity may be parametrized on some user input. These parameters are specified as part of an activity instance, and may recursively contain further parameter data. Each parameter may be an arbitrary JSON document, but their structure should match that expected by the parameter definition in the associated adaptation.
 For more information on how activity Instances are declared in a plan, refer to the Activity Instance SIS at charlie web, Collection 298416 and Document 2579270. 
 
-## Merlin Command Line Interface for Planning
+# Merlin Command Line Interface for Planning
 Merlin command line interface for planning allows manipulation of plans in batch using the commands listed below. In order to use the command line interface users have run Aerie on their localhost, where the end points are hardcoded in an Aerie config file. In the future, CLI can be configured to point to any host machine that CLI has to make requests to. At that point, aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured.
  
 The commands given below are written assuming the CLI can be run by the command:
 
-merlin-cli
+**merlin-cli**
 
 Example input/output JSON is given in the appendix for reference.
 
 Create an adaptation: Create an adaptation from a JAR file and metadata, returns an adaptation ID. 
-merlin-cli --create-adaptation <path-to-adaptation-jar> name=<name> version=<version> mission=<mission> owner=<owner>
+**merlin-cli --create-adaptation <path-to-adaptation-jar> name=<name> version=<version> mission=<mission> owner=<owner>**
 
 Query adaptations: Returns a list of all adaptations indexed by adaptation ID.  
-merlin-cli --list-adaptations
+**merlin-cli --list-adaptations**
 
 Query adaptation metadata: Returns metadata of an adaptation specified with ID.  
-merlin-cli -a <adaptation-id> --view-adaptation
+**merlin-cli -a <adaptation-id> --view-adaptation**
 
 Query activity types in an adaptation:  Returns a list of activity types indexed by activity type name. For each activity type, parameter names and types as well as default values are given.
-merlin-cli -a <adaptation-id> --activity-types
+**merlin-cli -a <adaptation-id> --activity-types**
 
 Query an activity type in an adaptation: Returns a list of parameters as well as their default values for an activity type specified by ID. 
-merlin-cli -a <adaptation-id> --activity-type <activity-type-id>
+**merlin-cli -a <adaptation-id> --activity-type <activity-type-id>**
 
 Query activity type parameters: Returns a list of activity type parameters for a given activity type within an adaptation, both specified by ID. 
-merlin-cli -a <adaptation-id> --activity-type-parameters <activity-type-id>
+**merlin-cli -a <adaptation-id> --activity-type-parameters <activity-type-id>**
 
 Delete an adaptation:  Remove an adaptation specified by ID from the  adaptation service. 
-merlin-cli -a <adaptation-id> --delete-adaptation
+**merlin-cli -a <adaptation-id> --delete-adaptation**
 
 Create a plan: Create a plan by uploading a plan JSON file. The JSON should contain all required fields including adaptation ID, plan name, start timestamp and end timestamp (yyyy-dddThh:mm:ss). Adaptation ID must be for a valid adaptation, and activity instances must be valid according to the adaptation.
-merlin-cli --create-plan <path-to-plan-json>
+**merlin-cli --create-plan <path-to-plan-json>**
 
 Query plans: Returns a list of existing plans indexed by plan ID. 
-merlin-cli --list-plans
+**merlin-cli --list-plans**
 
 Query an activity instance: Given a plan and activity instance ID, return activity instance metadata and parameter list.
-merlin-cli -p <plan-id> --display-activity <activity-instance-id>
+**merlin-cli -p <plan-id> --display-activity <activity-instance-id>**
 
 Update plan metadata: Update plan metadata via key/value pairs:
-merlin-cli -p <plan-id> --update-plan <field>=<value>
+**merlin-cli -p <plan-id> --update-plan <field>=<value>**
 
 Valid fields are: adaptationId,  startTimestamp, endTimestamp, name
 
 Update an activity instance:  Update any attribute of an activity instance specified by unique ID.  Note that activity instance parameters cannot be updated this way.
-merlin-cli -p <plan-id> --update-activity <field>=<value>
+**merlin-cli -p <plan-id> --update-activity <field>=<value>**
 
 Valid fields are: startTimestamp, name
 
 Delete an activity instance:  Delete an activity instance from a plan by ID.
-merlin-cli -p <plan-id> --delete-activity <activity-instance-id>
+**merlin-cli -p <plan-id> --delete-activity <activity-instance-id>**
 
 Delete a plan: Delete a plan specified by id.  
-merlin-cli -p <plan-id> --delete-plan
+**merlin-cli -p <plan-id> --delete-plan**
 
 Update plan from a file:  Upload a JSON file containing fields of a plan to be updated. All fields except adaptation ID may be updated this way. Any fields that are left out will remain unchanged. Note that individual activity instances cannot be updated this way, and including any activity instances in the plan update JSON will replace the current activity instance set with them.
-merlin-cli -p <plan-id> --update-plan-from-file <path-to-json>
+**merlin-cli -p <plan-id> --update-plan-from-file <path-to-json>**
 
 Append activity instances to a plan by file upload: This action will retain activity instances in the plan, but add all new activity instances specified by a JSON file.
-merlin-cli -p <plan-id> --append-activities <path-to-json>
+**merlin-cli -p <plan-id> --append-activities <path-to-json>**
 
 Download a plan JSON: Download plan in a JSON file format. Note that a downloaded plan JSON is different from the format for creating a plan in that activity instances are given as a map indexed by activity ID instead of a list.
-merlin-cli -p <plan-id> --download-plan <output-path>
+**merlin-cli -p <plan-id> --download-plan <output-path>**
 
 Simulate a plan: Kick off a simulation of a plan by ID, with results written to a file. Note that the local version of this command currently ignores the output path, and instead prints results to the console.
-	merlin-cli -p <plan-id> --simulate <output-path>
+**merlin-cli -p <plan-id> --simulate <output-path>**
 
 Convert an APGen APF file to a Merlin JSON Plan file:  APF files can be converted to Merlin input JSON file format. The action requires specifying a path to the APGEN adaptation .aaf files. 
 merlin-cli --convert-apf <path-to-apf-file> <output-path> <path-to-apgen-adaptation-directory>
 
-## Merlin Planning Web GUI
+# Merlin Planning Web GUI
 Once Aerie services are installed on a mission server, Merlin planning web application will be available to the users, which provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of Merlin planning web application available at: https://aerie-develop.jpl.nasa.gov/#/plans
  
 
 Figure 2: GUI for creating new adaptations, and viewing a list of existing adaptations available in the adaptations service. 
 
-**Upload Adaptations**
+## Upload Adaptations
 Adaptations can be uploaded to the adaptation service through the web UI.  To navigate to the adaptation section, click on the middle icon on the navigation bar on the left. Once an adaptation jar is prepared following the steps in Section Creating Adaptations with Merlin Framework, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match the name and version specified in the adaptation.
 Once the adaptation is uploaded it will be listed on the right handside table view shown in Figure 2. Adaptations can be deleted from this list using the context menu by right clicking on the adaptation. 
 
-**Create Plans** 
+## Create Plans 
 To navigate to the planning section, click on the top icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A start and end date has to be specified to create a plan.
 Existing plans are listed on the plan list view. In the future there will be search and filter capabilities to facilitate finding plans. Use right click to reveal a drop down menu to delete and view plans. 
 
@@ -126,7 +126,7 @@ Existing plans are listed on the plan list view. In the future there will be sea
 
 Figure 3 - Create plans and view existing plans. 
 
-**View and Edit Plans**
+## View and Edit Plans
 
 Once a user clicks on an existing plan, they can view contents, add remove activity instances, edit activity instance parameters in the plan. Plan view is split into the following four panels:
 * Plan schedule visualization
@@ -155,7 +155,7 @@ Figure 6: The bottom panels are dragged to the top edge completely leaving only 
 Note that the existing planning UI is missing key information including but not limited to activity decomposition, activity constraints, global plan constraints, and scheduling rules. Once the Aerie backend provides mature simulation and scheduling capabilities, these UI elements will be revisited. 
 
 
-## Falcon Sequence Editor
+# Falcon Sequence Editor
 
 Falcon sequence editor is a web-based Visual Studio Code (VS Code) text editor that supports command code completion, error diagnostics, tooltips, syntax highlighting, snippets, and the rest of VS Code’s rich feature set. To use Falcon, click the editor button in the left navigation panel of the Aerie UI. This launches a standalone test instance of the editor in the browser. 
 Falcon sequence editor can be integrated with SEQGEN adaptations of missions by simply adding the SMF file, which is input to SEQGEN, to the Falcon sequence editor workspace. The editor will parse this file and use it to validate sequences against. The editor also outputs sequences in both the SASF and SATF formats, which can be ingested by SEQGEN to create SSF file, which is then fed to SCMFGEN to generate SCMF files. In Figure 7 below, the SMF file can be seen in the workspace. As users start typing valid command stems, an autocomplete option appears,  filtering and listing all commands starting with that stem. Additionally, Figure 8 shows the support for real-time sequence validation as users type commands. Wrong command stems, missing parameters, or wrong parameter names, types and ranges will be highlighted and an error message will be displayed upon hover. 
