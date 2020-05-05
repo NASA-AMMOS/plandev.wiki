@@ -1,4 +1,4 @@
-Aerie 0.3 Users Guide 
+## Aerie 0.3 Users Guide 
 
 
 ## Overview
@@ -7,22 +7,22 @@ This document is a guide to how to make use of current Aerie capabilities as of 
 
 Aerie is a collection of loosely coupled services that support activity planning and sequencing needs of missions with modelling, simulation, scheduling and rule validation capabilities. Aerie will replace legacy MGSS tools including but not limited to APGEN, SEQGEN, MPS Editor, MPS Server, Slinc II / CTS and  ULSGEN. Aerie 0.3 provides mainly the following:
 
-Merlin adaptation framework offering a subset of APGEN capabilities,
-Merlin web GUI for activity planning, 
-Merlin command line interface for activity planning, and
-Falcon smart sequence editor GUI. 
+1. Merlin adaptation framework offering a subset of APGEN capabilities,
+1. Merlin web GUI for activity planning,  
+1. Merlin command line interface for activity planning, and
+1. Falcon smart sequence editor GUI. 
 
-## Creating Adaptations with Merlin Framework 
-An adaptation is simply a software that models spacecraft behavior while performing a set of activities over a plan duration. Merlin adaptations can simulate a variety of states that are perturbed by executed activities, and governed by system models. Rest 
- 
+## Prerequisites 
+An adaptation is simply a software that models spacecraft behavior while performing a set of activities over a plan duration. Merlin adaptations can simulate a variety of states that are perturbed by executed activities, and governed by system models. Merlin plans describe a scheduled collection of activity instances with specified parameters. Documentation below guides users on how to upload an existing adaptation jar file, how to create plans with that adaptation, and how to edit and simulate those plans. For users to complete these steps,they should be able to build adaptations and have access to an Aerie installation. For details of how to create adaptations with Aerie refer to the Mission Modeling guide. For information on how to install Aerie services refer to the Product guide.  
 
-Creating Plans with Merlin Adaptations 
+
+## Merlin Activity Plans 
 Aerie provides a  "plan service" that manages a repository of plans. Access to this repository is mediated by a REST-based interface exposed by the service. The repository itself is currently implemented with MongoDB.
 The repository of plans may be queried for a list of all plans, and new plans may be added to the repository. Existing plans may be retrieved in full, replaced in full or in part, or deleted in full. The list of activities in a plan may be appended to (by creating a new activity) and retrieved in full. Individual activities in a plan may be retrieved in full, replaced in full or in part, and deleted in full.
 
 Operations on plans are validated to ensure consistency with the adaptation-specific activity model with which they are associated. Stored plans shall contain activities whose parameter names and types are defined by the associated activity type.
 
-Data composition
+## Plan Data composition
 The plan repository contains a set of JSON-style documents with the following top-level attributes:
 id: A database-specific unique key identifying the plan.
 adaptationId: A database-specific foreign key identifying the adaptation that the plan was built against.
@@ -107,17 +107,18 @@ Simulate a plan: Kick off a simulation of a plan by ID, with results written to 
 
 Convert an APGen APF file to a Merlin JSON Plan file:  APF files can be converted to Merlin input JSON file format. The action requires specifying a path to the APGEN adaptation .aaf files. 
 merlin-cli --convert-apf <path-to-apf-file> <output-path> <path-to-apgen-adaptation-directory>
-Merlin Planning Web Application
+
+## Merlin Planning Web GUI
 Once Aerie services are installed on a mission server, Merlin planning web application will be available to the users, which provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of Merlin planning web application available at: https://aerie-develop.jpl.nasa.gov/#/plans
  
 
 Figure 2: GUI for creating new adaptations, and viewing a list of existing adaptations available in the adaptations service. 
 
-## Upload Adaptations
+**Upload Adaptations**
 Adaptations can be uploaded to the adaptation service through the web UI.  To navigate to the adaptation section, click on the middle icon on the navigation bar on the left. Once an adaptation jar is prepared following the steps in Section Creating Adaptations with Merlin Framework, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match the name and version specified in the adaptation.
 Once the adaptation is uploaded it will be listed on the right handside table view shown in Figure 2. Adaptations can be deleted from this list using the context menu by right clicking on the adaptation. 
 
-## Create Plans in Planning UI
+**Create Plans** 
 To navigate to the planning section, click on the top icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A start and end date has to be specified to create a plan.
 Existing plans are listed on the plan list view. In the future there will be search and filter capabilities to facilitate finding plans. Use right click to reveal a drop down menu to delete and view plans. 
 
@@ -125,15 +126,15 @@ Existing plans are listed on the plan list view. In the future there will be sea
 
 Figure 3 - Create plans and view existing plans. 
 
-## View and Edit Plans in Planning UI
+**View and Edit Plans**
 
 Once a user clicks on an existing plan, they can view contents, add remove activity instances, edit activity instance parameters in the plan. Plan view is split into the following four panels:
-Plan schedule visualization
-Plan Simulation visualization
-Activity Instances list 
-Side menu containing
-Activity Dictionary
-Activity instance details 
+* Plan schedule visualization
+* Plan Simulation visualization
+* Activity Instances list 
+* Side menu containing
+* Activity Dictionary
+* Activity instance details 
 
 In the side menu panel, the activity dictionary is displayed. Once a type or instance is selected, users can view details such as metadata and parameters by turning the arrow keys down. Activities can be dragged into the timeline from the activity dictionary. Once instances are added they will appear in the Activity Instances list panel. 
 
