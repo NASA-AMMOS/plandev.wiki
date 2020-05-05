@@ -112,7 +112,7 @@ merlin-cli --convert-apf <path-to-apf-file> <output-path> <path-to-apgen-adaptat
 Once Aerie services are installed on a mission server, Merlin planning web application will be available to the users, which provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of Merlin planning web application available at: https://aerie-develop.jpl.nasa.gov/#/plans
  
 
-Figure 2: GUI for creating new adaptations, and viewing a list of existing adaptations available in the adaptations service. 
+Figure 1: GUI for creating new adaptations, and viewing a list of existing adaptations available in the adaptations service. 
 
 ## Upload Adaptations
 Adaptations can be uploaded to the adaptation service through the web UI.  To navigate to the adaptation section, click on the middle icon on the navigation bar on the left. Once an adaptation jar is prepared following the steps in Section Creating Adaptations with Merlin Framework, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match the name and version specified in the adaptation.
@@ -124,7 +124,7 @@ Existing plans are listed on the plan list view. In the future there will be sea
 
 
 
-Figure 3 - Create plans and view existing plans. 
+Figure 2 - Create plans and view existing plans. 
 
 ## View and Edit Plans
 
@@ -139,18 +139,19 @@ Once a user clicks on an existing plan, they can view contents, add remove activ
 In the side menu panel, the activity dictionary is displayed. Once a type or instance is selected, users can view details such as metadata and parameters by turning the arrow keys down. Activities can be dragged into the timeline from the activity dictionary. Once instances are added they will appear in the Activity Instances list panel. 
 
 
-Figure 4: Default panels in Merlin Planning UI. 
+Figure 3: Default panels in Merlin Planning UI. 
 
 When a user clicks on an activity instance in the plan, the form to update activity parameters and start time will appear on the rightmost panel as shown in figure 5. Users can use this form view to remove instances from the plan. 
 
 
-Figure 5: When an activity instance in plan is selected, it’s details will appear in the right most panel. 
-
-	Aerie UI provides a flexible arrangement where users can hide any of these panels by simply dragging dividers vertically. In Figure 6 this feature of the UI is illustrated. 
+Figure 4: When an activity instance in plan is selected, it’s details will appear in the right most panel. 
 
 
+Aerie UI provides a flexible arrangement where users can hide any of these panels by simply dragging dividers vertically. In Figure 6 this feature of the UI is illustrated. 
 
-Figure 6: The bottom panels are dragged to the top edge completely leaving only one panels in view. 
+
+
+Figure 5: The bottom panels are dragged to the top edge completely leaving only one panels in view. 
 	
 Note that the existing planning UI is missing key information including but not limited to activity decomposition, activity constraints, global plan constraints, and scheduling rules. Once the Aerie backend provides mature simulation and scheduling capabilities, these UI elements will be revisited. 
 
@@ -164,10 +165,10 @@ Falcon sequence editor can be integrated with SEQGEN adaptations of missions by 
 
 
 
-Figure 7: Auto completion of commands based on smf file uploaded to the workspace. 
+Figure 6: Auto completion of commands based on smf file uploaded to the workspace. 
 
 
-Figure 8: Hinting and linting of wrong parameter names for a command. Similar tooltip error messages will be shown for wrong parameter types and ranges. 
+Figure 7: Hinting and linting of wrong parameter names for a command. Similar tooltip error messages will be shown for wrong parameter types and ranges. 
 All the files created in this application live in users local machine at the moment. However, there is an inherent support for pointing the application to a GIT repo where sequence files may be shared and stored for the whole mission. GIT functionality will be readily available if workspace is pointed to a folder that contains a .git file. For more advanced integration on VS Code and GIT, please refer to the VS Code user guide. 
 
 Users can easily create, delete, rename files and folders as shown below in Figure 10. 
