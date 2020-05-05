@@ -8,6 +8,7 @@ All defect reports should go to aerie_support@jpl.nasa.gov.
 - General Help: Alper Ramaswamy, Emine Basak, Product Lead
 
 ## Installation Instructions
+Installation instructions are found in the Aerie repository at [Deployment Documentation](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/deployment.md)
 
 # System Requirements
 ## Software Requirements 
