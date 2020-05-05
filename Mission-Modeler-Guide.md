@@ -22,9 +22,3 @@ A Merlin mission model can simulate a variety of states, governed by system mode
 ![](https://lh6.googleusercontent.com/lhf4uAanmqVf6TcEBKjNoPRs00HEu4IRR7SpYAZMXsuGCTVKPDUhNlEwWB4Izfw67WlQi5tQN_YZqx_exwUzLziwMXtuHJ6KG8z_YPaUfGfEPiBQOk7d5snqCdyTMyIto2sDkLmK)
 
 In order to complete this plan simulation, adaptation has to have activities with effect models, and system models that describe the response to these effects. A29.0 Merlin adaptation framework provides constructs to describe activities, system models and states. Scheduling, scheduling rules and constraints are not yet supported by the Merlin adaptation framework.
-
-GO THROUGH THE DOCUMENT AND ADD RAPID DOT POINTS FOR INFO AND TOPICS
-
-
-
-
