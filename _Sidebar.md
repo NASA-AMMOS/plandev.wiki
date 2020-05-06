@@ -1,8 +1,9 @@
-* [Mission Modeler Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Mission-Modeler-Guide)
+# [Mission Modeler Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Mission-Modeler-Guide)
   * [Creating A Simulation](https://github.jpl.nasa.gov/MPS/aerie/wiki/Creating-A-Mission-Simulation)
   * [Activities](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activities)
   * [States & Models](https://github.jpl.nasa.gov/MPS/aerie/wiki/States-and-System-Models)
   * [Creating Plans](https://github.jpl.nasa.gov/MPS/aerie/wiki/Creating-Plans)
   * [Constraints](https://github.jpl.nasa.gov/MPS/aerie/wiki/Constraints)
-*[User Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide)
+
+# [User Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide)
 
