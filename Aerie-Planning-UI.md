@@ -1,5 +1,5 @@
-# Merlin Planning Web GUI
-Once Aerie services are installed on a mission server, Merlin planning web application will be available to the users, which provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of Merlin planning web application available at: https://aerie-develop.jpl.nasa.gov/#/plans
+# Aerie Planning UI
+Once Aerie services are installed on a mission server, Aerie planning web application will be available to the users, which provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of Merlin planning web application available at: https://aerie-develop.jpl.nasa.gov/#/plans
  
 
 Figure 1: GUI for creating new adaptations, and viewing a list of existing adaptations available in the adaptations service. 
