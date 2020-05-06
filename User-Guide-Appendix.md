@@ -2,6 +2,7 @@
 
 CLI JSON DOWNLOAD PLAN FORMAT SAMPLE FILE:  
 
+```json
 {
     "name": "example_plan",
     "adaptationId": "5df16e65a920f467637bac3a",
@@ -28,6 +29,7 @@ CLI JSON DOWNLOAD PLAN FORMAT SAMPLE FILE:
 
 CLI JSON UPLOAD PLAN FORMAT SAMPLE FILE (No unique ID for activity instances):  
 
+```json
 {
     "adaptationId": "5df16e65a920f467637bac3a",
     "endTimestamp": "2018-331T00:00:00",
@@ -53,6 +55,7 @@ CLI JSON UPLOAD PLAN FORMAT SAMPLE FILE (No unique ID for activity instances):
 
 CLI JSON APPEND ACTIVITY INSTANCES FORMAT SAMPLE FILE
 
+```json
 [
     {
         "type": "BiteBanana",
@@ -71,7 +74,8 @@ CLI JSON APPEND ACTIVITY INSTANCES FORMAT SAMPLE FILE
 ]
 
 QUERY AN ACTIVITY TYPE FOR AN ADAPTATION OUTPUT SAMPLE:
- 
+
+```json
 {
     "parameters": {
         "peelDirection": {
