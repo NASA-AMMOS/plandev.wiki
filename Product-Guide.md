@@ -1,11 +1,4 @@
-# Product Support
-## Defect Reporting Procedure
-All defect reports should go to aerie_support@jpl.nasa.gov. 
-
-## Points of Contact
-- Adaptation: Kenneally, Patrick W, Development Lead
-- Administration: Kenneally, Patrick W, Development Lead
-- General Help: Alper Ramaswamy, Emine Basak, Product Lead
+# Product Installation
 
 ## Installation Instructions
 Installation instructions are found in the Aerie repository at [Deployment Documentation](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/deployment.md)
@@ -90,4 +83,14 @@ Aerie is architected and orchestrated in Docker environment. Each of the softwar
 - Plan: Handles all the logic and functionality for activity planning. 
 - Plan-mongo: Holds the data for Plan container.
 
-The main three Docker Containers, Aerie-UI, Adaptation and Plan communicate to each other via rest API with the ports specified in the Docker Compose file. The database containers, Adaptation-mongo and Plan-mongo are isolated to only with the respected container, Adaptation or Plan.  
+The main three Docker Containers, Aerie-UI, Adaptation and Plan communicate to each other via rest API with the ports specified in the Docker Compose file. The database containers, Adaptation-mongo and Plan-mongo are isolated to only with the respected container, Adaptation or Plan.
+
+# Product Support
+
+## Defect Reporting Procedure
+All defect reports should go to aerie_support@jpl.nasa.gov. 
+
+## Points of Contact
+- Adaptation: Kenneally, Patrick W, Development Lead
+- Administration: Kenneally, Patrick W, Development Lead
+- General Help: Alper Ramaswamy, Emine Basak, Product Lead
