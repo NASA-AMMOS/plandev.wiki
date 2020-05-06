@@ -6,9 +6,10 @@
   * [Constraints](https://github.jpl.nasa.gov/MPS/aerie/wiki/Constraints)
 
 ## [User Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide)
-  *[Merlin Activity Plans](https://github.jpl.nasa.gov/MPS/aerie/wiki/Merlin-Activity-Plans)
-  *[Aerie Command Line Interface](https://github.jpl.nasa.gov/MPS/aerie/wiki/Merlin-Command-Line-Interface)
-  *[Aerie Planning UI](https://github.jpl.nasa.gov/MPS/aerie/wiki/Merlin-Planning-Web-GUI)
+  * [Merlin Activity Plans](https://github.jpl.nasa.gov/MPS/aerie/wiki/Merlin-Activity-Plans)
+  * [Aerie Command Line Interface](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Command-Line-Interface)
+  * [Aerie Planning UI](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Planning-UI)
+  
 
 
 ## [Product Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide)
