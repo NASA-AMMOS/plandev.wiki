@@ -1,7 +1,7 @@
 # Aerie Planning UI
 Once Aerie services are installed on a mission server, Aerie planning web application will be available to the users, which provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of Merlin planning web application available at: https://aerie-develop.jpl.nasa.gov/#/plans
  
-
+![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%202.png)
 Figure 1: GUI for creating new adaptations, and viewing a list of existing adaptations available in the adaptations service. 
 
 ## Upload Adaptations
@@ -13,7 +13,7 @@ To navigate to the planning section, click on the top icon on the left navigatio
 Existing plans are listed on the plan list view. In the future there will be search and filter capabilities to facilitate finding plans. Use right click to reveal a drop down menu to delete and view plans. 
 
 
-
+![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%203.png)
 Figure 2 - Create plans and view existing plans. 
 
 ## View and Edit Plans
@@ -28,19 +28,19 @@ Once a user clicks on an existing plan, they can view contents, add remove activ
 
 In the side menu panel, the activity dictionary is displayed. Once a type or instance is selected, users can view details such as metadata and parameters by turning the arrow keys down. Activities can be dragged into the timeline from the activity dictionary. Once instances are added they will appear in the Activity Instances list panel. 
 
-
+![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%204.png)
 Figure 3: Default panels in Merlin Planning UI. 
 
 When a user clicks on an activity instance in the plan, the form to update activity parameters and start time will appear on the rightmost panel as shown in figure 5. Users can use this form view to remove instances from the plan. 
 
-
-Figure 4: When an activity instance in plan is selected, it’s details will appear in the right most panel. 
+![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%205.png)
+Figure 4: When an activity instance in plan is selected, its details will appear in the right most panel. 
 
 
 Aerie UI provides a flexible arrangement where users can hide any of these panels by simply dragging dividers vertically. In Figure 6 this feature of the UI is illustrated. 
 
 
-
+![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%206.png)
 Figure 5: The bottom panels are dragged to the top edge completely leaving only one panels in view. 
 	
 Note that the existing planning UI is missing key information including but not limited to activity decomposition, activity constraints, global plan constraints, and scheduling rules. Once the Aerie backend provides mature simulation and scheduling capabilities, these UI elements will be revisited. 
