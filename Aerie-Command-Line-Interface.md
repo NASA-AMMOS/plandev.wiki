@@ -1,5 +1,5 @@
-# Merlin Command Line Interface for Planning and Simulation
-Merlin command line interface for planning allows manipulation of plans in batch using the commands listed below. In order to use the command line interface users have run Aerie on their localhost, where the end points are hardcoded in an Aerie config file. In the future, CLI can be configured to point to any host machine that CLI has to make requests to. At that point, aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured.
+# Aerie Command Line Interface for Planning and Simulation
+Aerie command line interface for planning allows manipulation of plans in batch using the commands listed below. In order to use the command line interface users have run Aerie on their localhost, where the end points are hardcoded in an Aerie config file. In the future, CLI can be configured to point to any host machine that CLI has to make requests to. At that point, aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured.
  
 The commands given below are written assuming the CLI can be run by the command:
 
