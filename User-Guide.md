@@ -19,54 +19,6 @@ An adaptation is simply a software that models spacecraft behavior while perform
 
 
 
-# Merlin Planning Web GUI
-Once Aerie services are installed on a mission server, Merlin planning web application will be available to the users, which provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of Merlin planning web application available at: https://aerie-develop.jpl.nasa.gov/#/plans
- 
-
-Figure 1: GUI for creating new adaptations, and viewing a list of existing adaptations available in the adaptations service. 
-
-## Upload Adaptations
-Adaptations can be uploaded to the adaptation service through the web UI.  To navigate to the adaptation section, click on the middle icon on the navigation bar on the left. Once an adaptation jar is prepared following the steps in Section Creating Adaptations with Merlin Framework, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match the name and version specified in the adaptation.
-Once the adaptation is uploaded it will be listed on the right handside table view shown in Figure 2. Adaptations can be deleted from this list using the context menu by right clicking on the adaptation. 
-
-## Create Plans 
-To navigate to the planning section, click on the top icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A start and end date has to be specified to create a plan.
-Existing plans are listed on the plan list view. In the future there will be search and filter capabilities to facilitate finding plans. Use right click to reveal a drop down menu to delete and view plans. 
-
-
-
-Figure 2 - Create plans and view existing plans. 
-
-## View and Edit Plans
-
-Once a user clicks on an existing plan, they can view contents, add remove activity instances, edit activity instance parameters in the plan. Plan view is split into the following four panels:
-* Plan schedule visualization
-* Plan Simulation visualization
-* Activity Instances list 
-* Side menu containing
-* Activity Dictionary
-* Activity instance details 
-
-In the side menu panel, the activity dictionary is displayed. Once a type or instance is selected, users can view details such as metadata and parameters by turning the arrow keys down. Activities can be dragged into the timeline from the activity dictionary. Once instances are added they will appear in the Activity Instances list panel. 
-
-
-Figure 3: Default panels in Merlin Planning UI. 
-
-When a user clicks on an activity instance in the plan, the form to update activity parameters and start time will appear on the rightmost panel as shown in figure 5. Users can use this form view to remove instances from the plan. 
-
-
-Figure 4: When an activity instance in plan is selected, it’s details will appear in the right most panel. 
-
-
-Aerie UI provides a flexible arrangement where users can hide any of these panels by simply dragging dividers vertically. In Figure 6 this feature of the UI is illustrated. 
-
-
-
-Figure 5: The bottom panels are dragged to the top edge completely leaving only one panels in view. 
-	
-Note that the existing planning UI is missing key information including but not limited to activity decomposition, activity constraints, global plan constraints, and scheduling rules. Once the Aerie backend provides mature simulation and scheduling capabilities, these UI elements will be revisited. 
-
-
 # Falcon Sequence Editor
 
 Falcon sequence editor is a web-based Visual Studio Code (VS Code) text editor that supports command code completion, error diagnostics, tooltips, syntax highlighting, snippets, and the rest of VS Code’s rich feature set. To use Falcon, click the editor button in the left navigation panel of the Aerie UI. This launches a standalone test instance of the editor in the browser. 
