@@ -25,7 +25,7 @@ CLI JSON DOWNLOAD PLAN FORMAT SAMPLE FILE:
         }
     }
 }
-
+```
 
 CLI JSON UPLOAD PLAN FORMAT SAMPLE FILE (No unique ID for activity instances):  
 
@@ -52,7 +52,7 @@ CLI JSON UPLOAD PLAN FORMAT SAMPLE FILE (No unique ID for activity instances):
 	  }
     ]
 }
-
+```
 CLI JSON APPEND ACTIVITY INSTANCES FORMAT SAMPLE FILE
 
 ```json
@@ -72,7 +72,7 @@ CLI JSON APPEND ACTIVITY INSTANCES FORMAT SAMPLE FILE
         "startTimestamp": "2018-331T04:00:00"
     }
 ]
-
+```
 QUERY AN ACTIVITY TYPE FOR AN ADAPTATION OUTPUT SAMPLE:
 
 ```json
@@ -86,4 +86,4 @@ QUERY AN ACTIVITY TYPE FOR AN ADAPTATION OUTPUT SAMPLE:
         "peelDirection": "fromStem"
     }
 }
-
+```
