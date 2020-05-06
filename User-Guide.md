@@ -36,7 +36,7 @@ type: A string denoting the name of the activity type of this activity instance.
 startTimestamp: A timestamp describing the instant at which this activity instance is considered to begin.
 parameters: A map from parameter name to parameter value specifying the fine-grained behavior of this activity instance
 The behavior of an activity may be parametrized on some user input. These parameters are specified as part of an activity instance, and may recursively contain further parameter data. Each parameter may be an arbitrary JSON document, but their structure should match that expected by the parameter definition in the associated adaptation.
-For more information on how activity Instances are declared in a plan, refer to the Activity Instance SIS at charlie web, Collection 298416 and Document 2579270. 
+A formal Plan file SIS will be provided in upcoming deliveries. For a sample plan file see Appendix. 
 
 # Merlin Command Line Interface for Planning
 Merlin command line interface for planning allows manipulation of plans in batch using the commands listed below. In order to use the command line interface users have run Aerie on their localhost, where the end points are hardcoded in an Aerie config file. In the future, CLI can be configured to point to any host machine that CLI has to make requests to. At that point, aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured.
