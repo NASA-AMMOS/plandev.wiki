@@ -11,15 +11,21 @@ All defect reports should go to aerie_support@jpl.nasa.gov.
 Installation instructions are found in the Aerie repository at [Deployment Documentation](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/deployment.md)
 
 ## Current Release
+
+Viewable at
+[Artifactory Aerie repository](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie)
+
 Docker Containers
-docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie/adaptation/release-0.3.0
+```docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie/adaptation/release-0.3.0
 docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie/plan/release-0.3.0
 docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie-apollo/release-0.3.0
-docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie-ui/release-0.3.0
+docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie-ui/release-0.3.0```
+
 JARs
-general/gov/nasa/jpl/ammos/mpsa/aerie/aerie-release-0.3.0.tar.gz
+```general/gov/nasa/jpl/ammos/mpsa/aerie/aerie-release-0.3.0.tar.gz```
+
 Example Docker-Compose file (not part of release, recently added to develop)
-general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-docker-compose.tar.gz
+```general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-docker-compose.tar.gz```
 
 # System Requirements
 ## Software Requirements 
