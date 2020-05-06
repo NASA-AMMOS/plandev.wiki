@@ -5,8 +5,7 @@ Once Aerie services are installed on a mission server, Aerie planning web applic
 Figure 1: GUI for creating new adaptations, and viewing a list of existing adaptations available in the adaptations service. 
 
 ## Upload Adaptations
-Adaptations can be uploaded to the adaptation service through the web UI.  To navigate to the adaptation section, click on the middle icon on the navigation bar on the left. Once an adaptation jar is prepared following the steps in Section Creating Adaptations with Merlin Framework, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match the name and version specified in the adaptation.
-Once the adaptation is uploaded it will be listed on the right handside table view shown in Figure 2. Adaptations can be deleted from this list using the context menu by right clicking on the adaptation. 
+Adaptations can be uploaded to the adaptation service through the web UI.  To navigate to the adaptation section, click on the middle icon on the navigation bar on the left. Once an adaptation jar is prepared, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match (in case and form) the name and version specified in the adaptation. For example, if the adaptation is defined in code as `@Adaptation(​​name=​"Banananation", v​ersion​="0.0.1")`, then the name field will be "Banananation" and the version "0.0.1". Once the adaptation is uploaded it will be listed on the right hand side table view shown in Figure 2. Adaptations can be deleted from this list using the context menu by right clicking on the adaptation. 
 
 ## Create Plans 
 To navigate to the planning section, click on the top icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A start and end date has to be specified to create a plan.
