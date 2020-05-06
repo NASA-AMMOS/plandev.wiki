@@ -12,7 +12,7 @@ Installation instructions are found in the Aerie repository at [Deployment Docum
 
 ## Current Release
 
-Viewable at
+Viewable at (must be logged-in)
 [Artifactory Aerie repository](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie)
 
 **Docker Containers**
