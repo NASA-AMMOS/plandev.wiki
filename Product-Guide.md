@@ -57,7 +57,7 @@ Aerie UI | 8080
 Adapataion | 27182
 Plan | 27183
 RabittMQ | 15762
-Aerie Apollo | 8080
+Aerie Apollo | 27184
 
 # Administration
 This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 8080 from the UI container is exposed to outside. 
