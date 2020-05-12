@@ -30,8 +30,8 @@ docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie-ui/release-0.3.0
 Name | Version 
 --- | --- 
 DOCKER | 19.X 
-*NODEJS	| 12.16.3 LTS
-*NPM | 6.10.0
+*NODEJS	| 12.X LTS
+*NPM | 6.X
 *OPEN JDK | 11.X
 
 *For build purposes only. Not needed for installing the application.
