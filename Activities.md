@@ -1,8 +1,8 @@
 - To include: workarounds for activity and parameter mappers 
 
-The mission system's behavior is modeled as a series of activities that emit discrete events. These events are manifested by the real mission system as the scedule of tasks of ground based assests and a spacecraft's onboard sequences, commands, or flight software. Activities in Merlin are entities who's role is to emit stimuli (events) to which the mission model will react. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen". 
+The mission system's behavior is modeled as a series of activities that emit discrete events. These events are manifested by the real mission system as the schedule of tasks of ground based assets and a spacecraft's onboard sequences, commands, or flight software. Activities in Merlin are entities whose role is to emit stimuli (events) to which the mission model will react. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen".
 
-Activity Type are prototypes for activity instances that will be executed in a plan. Activity Type are java classes that implement the Activity interface provided by the Merlin framework , include a default constructor, and optional overloaded constructors. When compiled, each Activity Type will have its own .java file. Activity types can be organized into hierarchical packages, for example as `gov.nasa.jpl.europa.clipper.gnc.TCMActivity`
+Activity Type are prototypes for activity instances that will be executed in a plan. Activity Type are java classes that implement the Activity interface provided by the Merlin framework, include a default constructor, and optional overloaded constructors. When compiled, each Activity Type will have its own .java file. Activity types can be organized into hierarchical packages, for example as `gov.nasa.jpl.europa.clipper.gnc.TCMActivity`
 
 Activity Type consist of:
 -   metadata
@@ -10,14 +10,14 @@ Activity Type consist of:
 -   effect model that describes how the system will be perturbed when the activity is executed.
 
 ## Activity Annotation 
-An activity type definition should annotated with the `@ActivityType` tag. An activity type is declared with its name using the following annotation:
+An activity type definition should be annotated with the `@ActivityType` tag. An activity type is declared with its name using the following annotation:
 
     @ActivityType(name="TurnInstrumentOff", states=SampleMissionStates.class)
 
-By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are not duplicated before compile time, and generate serialization mappers for the activity type class.
+By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are unique, and generate serialization mappers for the activity type class.
 
 ## Activity Metadata
-Metadata of activities are structured such that the Merlin annotation processor can extract this metadata given particular keywords. Currently the Merlin annotation processor recognizes the following tags: `contact, subsystem, brief_description, `and` verbose_description.`
+Metadata of activities are structured such that the Merlin annotation processor can extract this metadata given particular keywords. Currently, the Merlin annotation processor recognizes the following tags: `contact, subsystem, brief_description, `and` verbose_description.`
 
 These metadata tags are placed in a JavaDocs style comment block above the Activity Type to which they refer. For example:
 
@@ -77,7 +77,7 @@ Additionally, mission model states are accessed via a tertiary class, created by
 	    call(new ThirdChileActivity());
     }
 
-In Merlin mission models decomposition of an activity is not an independent method,  but rather defined within the `modelEffects()` method by means of invoking child activities. These activities can be invoked using the `call()` method, where the rest of the modelEffects code waits for the child activity to complete; or using the `spawn()` method, where the modelEffects continues to execute without waiting for the child activity to complete. These two methods allow any arbitrary serial and parallel arrangement of child activities. This approach replaces duration estimate based wait calls with event based waits. Hence, allows for not keeping track of estimated durations of activities, also improves the readability of the activity procedure as a linear sequence of events. Merlin supports a maximum duration parameter which can be used to detect modelling / simulation errors, as well as for display purposes. After a simulation run, as simulated durations can be used for display purposes.
+In Merlin mission models, decomposition of an activity is not an independent method, rather it is defined within the `modelEffects()` method by means of invoking child activities. These activities can be invoked using the `call()` method, where the rest of the modelEffects code waits for the child activity to complete; or using the `spawn()` method, where the modelEffects continues to execute without waiting for the child activity to complete. These two methods allow any arbitrary serial and parallel arrangement of child activities. This approach replaces duration estimate based wait calls with event based waits. Hence, this allows for not keeping track of estimated durations of activities, also improves the readability of the activity procedure as a linear sequence of events. Merlin supports a maximum duration parameter which can be used to detect modelling / simulation errors, as well as for display purposes. After a simulation run, simulated durations can be used for display purposes.
 
-Users can choose to follow APGEN, Blackbird paradigm by simply spawning all child activities at the beginning of the modelEffects() method, and then posting effects interleaved with `waitFor(duration)` method, where the duration is the estimate for child activity durations.
+Users can choose to follow APGEN / Blackbird paradigm by simply spawning all child activities at the beginning of the modelEffects() method, and then posting effects interleaved with `waitFor(duration)` method, where the duration is the estimate for child activity durations.
   
