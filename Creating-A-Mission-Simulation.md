@@ -4,13 +4,13 @@ In order to create a simulation with Merlin framework, users have to create a Ja
     
 Note that mission adaptation is going to be built as a package that will be consumed by the Aerie adaptation service. An adaptation java file has to declare all Activity Types, States and System Models as part of the adaptation. Each java file that contains these entities should be imported at the beginning of the adaptation java file as shown below:
 
-```java
+```ruby
 package ​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation;
 import gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.activities.SomeActivity;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.activities.AnotherActivity;
-
-import ​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.state.AllStates;
-
+...
+import gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.state.AllStates;
+...
 import ​gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.MerlinAdaptation;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.ActivityMapper;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.CompositeActivityMapper;
@@ -25,9 +25,12 @@ Once all parts of the adaptation are imported, along with Merlin SDK ​dependen
 ```java
 @Adaptation(​​name=​"Banananation", v​ersion​="0.0.1") 
 public class S​ampleAdaptation ​implements MerlinAdaptation{
-  p​rivate ​​final ​ActivityMapper activityMapper = n​ew​CompositeActivityMapper(Map.of( "SomeActivity", n​ew SomeActivity$$ActivityMapper(),  
-    "AnotherActivity", new AnotherActivity$$ActivityMapper(),
-    ));
+  p​rivate ​​final ​ActivityMapper activityMapper = n​ew​CompositeActivityMapper(
+    Map.of(
+      "SomeActivity", n​ew SomeActivity$$ActivityMapper(),  
+      "AnotherActivity", new AnotherActivity$$ActivityMapper(),
+    )
+  );
     
   @Override  
   public ​ActivityMapper g​etActivityMapper​() {
