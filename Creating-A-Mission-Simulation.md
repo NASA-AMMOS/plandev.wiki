@@ -8,9 +8,9 @@ Note that mission adaptation is going to be built as a package that will be cons
 package ​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation;
 import gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.activities.SomeActivity;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.activities.AnotherActivity;
-...
+
 import ​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.state.AllStates;
-...
+
 import ​gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.MerlinAdaptation;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.ActivityMapper;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.CompositeActivityMapper;
