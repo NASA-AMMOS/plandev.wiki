@@ -62,19 +62,21 @@ public List<String>  validateParameters() {
 ## Activity Effects
 Effects of activity types should be defined in the `modelEffects()` method of the activity. The `activity.modelEffects()` method is called by the simulation engine when the activity is executed. 
 
-The Merlin simulation engine is decoupled from the other areas of Merlin, such as states and activities. The simulation context is an implicit (behind the scenes) provider of semantic simulation control and provides a number of functions which allow for specific manipulation of activities within the simulation. Such functions are:
+The Merlin simulation engine is decoupled from the other areas of Merlin, such as states and activities. The simulation context is an implicit (behind the scenes) provider of semantic simulation control and provides a number of functions which allow for specific manipulation of activities within the simulation. Such functions can be imported from `merlinsdk.engine.SimulationEffects`, and include:
 
-- *waitFor* 
-- *delay*
-- *spawn*
-- *waitForChildren*
-- *defer* 
+- `delay(duration)` or `delay(microseconds, units)`: Delay the currently-running activity for the given duration. On resumption, it will observe effects caused by other activities over the intervening timespan.
+- `defer(duration, activity)` or `defer(microseconds, units, activity)`: Spawn a new activity as a child of the currently-running activity after a given span of time. The child will see any effects caused by other activities over the intervening timespan.
+- `deferTo(instant, activity)`: Spawn a new activity as a child of the currently-running activity at the given point in time. The child will see any effects caused by other activities over the intervening timespan.
+- `spawn(activity)`: Spawn a new activity as a child of the currently-running activity at the current point in time. The child will initially see any effects caused by its parent up to this point. The parent will continue execution uninterrupted, and will not initially see any effects caused by its child.
+- `call(activity)`: Spawn a new activity as a child of the currently-running activity, and wait until it completes. The child will initially see any effects caused by its parent up to this point.
+- `waitForChildren()`: Delay the currently-running activity until all of its child activities have completed. On resumption, it will observe effects caused by other activities (and its children) over the intervening timespan.
+- `waitUntil(condition)`: **A future addition.** Delay the currently-running activity until the instant at which the provided condition becomes true.
 
 Additionally, mission model states are accessed via a tertiary class, created by the mission model authors, which provides access to states within an apropriate scope.
 
 ```java
 @Override
-public void  modelEffects() {
+public void modelEffects() {
   final var states = SampleMissionStates.getModel();
   states.power_rate.increment(this.warmupRate);
 	    
@@ -83,7 +85,7 @@ public void  modelEffects() {
   states.instrumentPower_W.set(this.instrumentPower_W);
 	    
   spawn(new AnotherChildActivity());
-  call(new ThirdChileActivity());
+  call(new ThirdChildActivity());
 }
 ```
 
