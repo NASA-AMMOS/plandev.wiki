@@ -12,7 +12,7 @@ Activity Type consist of:
 ## Activity Annotation 
 An activity type definition should be annotated with the `@ActivityType` tag. An activity type is declared with its name using the following annotation:
 
-    @ActivityType(name="TurnInstrumentOff", states=SampleMissionStates.class)
+    @ActivityType(name="TurnInstrumentOff", states=SampleMissionStates.class, generateMapper=True)
 
 By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are unique, and generate serialization mappers for the activity type class.
 
