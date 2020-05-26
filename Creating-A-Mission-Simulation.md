@@ -9,14 +9,14 @@ package ​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation;
 import gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.activities.SomeActivity;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.activities.AnotherActivity;
 ...
-import​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.state.AllStates;
+import ​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.state.AllStates;
 ...
 import ​gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.MerlinAdaptation;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.ActivityMapper;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.CompositeActivityMapper;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.annotations.Adaptation;
 import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.spice.SpiceLoader;
-import ​gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.states.StateContainer;
+import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.states.StateContainer;
 import ​java.util.Map;
 ```
 
