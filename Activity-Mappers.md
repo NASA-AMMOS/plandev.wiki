@@ -23,7 +23,7 @@ called `ExampleMapper` that maps a single Activity Type called `ExampleActivity`
 denoted by their class name, which may sometimes differ from the actual Activity
 Type name).
 
-```
+```java
 @ActivitiesMapped({ExampleActivity.class})
 public class ExampleMapper implements ActivityMapper { ... }
 ```
@@ -33,7 +33,7 @@ public class ExampleMapper implements ActivityMapper { ... }
 Each Activity Mapper must describe the structure of its associated Activity Types
 by implementing the `getActivitySchemas()` method whose signature is shown below:
 
-```
+```java
 Map<String, Map<String, ParameterSchema>> getActivitySchemas();
 ```
 
@@ -47,7 +47,7 @@ by another `Map`, supplying parameter names as keys, and the corresponding
 Activity Mappers must supply a `serialize()` method as specified by the following
 signature:
 
-```
+```java
 Optional<SerializedActivity> serializeActivity(Activity activity);
 ```
 
@@ -62,7 +62,7 @@ should be returned.
 The `deserialize()` method must also be provided by Activity Mappers, and is
 described by the following method signature:
 
-```
+```java
 Optional<Activity> deserializeActivity(SerializedActivity serializedActivity);
 ```
 
@@ -91,7 +91,7 @@ though some work by the adaptation engineer will still be required).
 To create a custom Activity Mapper, a Java class meeting the criteria for Activity
 Mappers should be created. A skeleton for all Activity Mappers is given below:
 
-```
+```java
 @ActivitiesMapped({ExampleActivity.class})
 public class ExampleMapper implements ActivityMapper {
 
@@ -141,7 +141,7 @@ Mappers. This can be done by writing a Java class which implements the
 `ParameterMapper` interface. Below is a Parameter Mapper for a String type
 parameter as an example:
 
-```
+```java
 public final class StringParameterMapper implements ParameterMapper<String> {
     @Override
     public ParameterSchema getParameterSchema() {
@@ -168,7 +168,7 @@ public final class StringParameterMapper implements ParameterMapper<String> {
 Below is an example of an Activity Type and its Activity mapper for reference:
 
 #### Activity Type
-```
+```java
 @ActivityType(name=RunHeaters)
 public class RunHeatersActivity {
 
@@ -184,7 +184,7 @@ public class RunHeatersActivity {
 ```
 
 #### Activity Mapper
-```
+```java
 @ActivitiesMapped({RunHeatersActivity.class})
 public class RunHeatersMapper implements ActivityMapper {
 
