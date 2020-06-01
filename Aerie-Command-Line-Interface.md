@@ -17,7 +17,7 @@ java -jar <installation-path>/merlin-cli/merlin-cli.jar
 but this is cumbersome, so we suggest setting up an alias to run the cli. For shells such as Bash and Zsh (the default shells for recent Macintosh computers), this can be done as such:
 
 ```sh
-alias merlin-cli="java -jar <installation-path/merlin-cli/merlin-cli.jar"
+alias merlin-cli="java -jar <installation-path>/merlin-cli/merlin-cli.jar"
 ```
 
 At this point the CLI can be run by entering `merlin-cli` at the command prompt, however if a new terminal is opened the alias will need to be set up again. To avoid this, add the alias to your rc file, so it will be initialized every time your terminal starts up.
