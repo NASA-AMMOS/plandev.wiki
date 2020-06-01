@@ -1,5 +1,38 @@
 The Aerie command line interface for planning allows manipulation of plans in batch using the commands listed below. In order to use the command line interface users have run Aerie on their localhost, where the end points are hardcoded in an Aerie config file. In the future, the CLI can be configured to point to any host machine to make requests against. At that point, aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured. Example input/output JSON is given in the [appendix](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide-Appendix) for reference.
 
+## Installation
+
+The CLI is contained in a JAR file that can be downloaded from [Artifactory](https://cae-artifactory.jpl.nasa.gov/). To install it, download the tar file located [here](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-develop.tar.gz). Note that you may need to log in to Artifactory to reach the download link. Decompress the file to your desired location. This can be done manually by going to your desired location in a terminal and entering
+
+```zsh
+gunzip ~/Downloads/aerie-develop.tar.gz
+tar -xzf ~/Downloads/aerie-develop.tar.gz
+```
+
+The JAR will now be located at `<installation-path>/merlin-cli/merlin-cli.jar`. The CLI can now be run by executing
+
+```zsh
+java -jar <installation-path>/merlin-cli/merlin-cli.jar
+```
+
+but this is cumbersome, so we suggest setting up an alias to run the cli. For shells such as Bash and Zsh (the default shells for recent Macintosh computers), this can be done as such:
+
+```zsh
+alias merlin-cli="java -jar <installation-path/merlin-cli/merlin-cli.jar"
+```
+
+At this point the CLI can be run by entering `merlin-cli` at the command prompt, however if a new terminal is opened the alias will need to be set up again. To avoid this, add the alias to your rc file, so it will be initialized every time your terminal starts up.
+
+Below is an example of how to install the merlin CLI to `~/opt` after downloading the .tar.gz file in zsh:
+
+```zsh
+cd ~/opt
+tar -xzf ~/Downloads/aerie-develop.tar.gz
+alias merlin-cli="java -jar ~/opt/merlin-cli/merlin-cli.jar"
+```
+
+## Usage
+
 ### Create a single adaptation
 Create an adaptation from a JAR file and metadata, returns an adaptation ID. 
 ```sh
