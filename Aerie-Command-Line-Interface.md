@@ -4,19 +4,19 @@ The Aerie command line interface for planning allows manipulation of plans in ba
 
 The CLI is contained in a JAR file that can be downloaded from [Artifactory](https://cae-artifactory.jpl.nasa.gov/). To install it, download the tar file located [here](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-develop.tar.gz). Note that you may need to log in to Artifactory to reach the download link. Decompress the file to your desired location. This can be done manually by going to your desired location in a terminal and entering
 
-```
+```sh
 tar -xzf ~/Downloads/aerie-develop.tar.gz
 ```
 
 The JAR will now be located at `<installation-path>/merlin-cli/merlin-cli.jar`. The CLI can now be run by executing
 
-```
+```sh
 java -jar <installation-path>/merlin-cli/merlin-cli.jar
 ```
 
 but this is cumbersome, so we suggest setting up an alias to run the cli. For shells such as Bash and Zsh (the default shells for recent Macintosh computers), this can be done as such:
 
-```
+```sh
 alias merlin-cli="java -jar <installation-path/merlin-cli/merlin-cli.jar"
 ```
 
@@ -24,7 +24,7 @@ At this point the CLI can be run by entering `merlin-cli` at the command prompt,
 
 Below is an example of how to install the merlin CLI to `~/opt` after downloading the .tar.gz file in zsh:
 
-```
+```sh
 cd ~/opt
 tar -xzf ~/Downloads/aerie-develop.tar.gz
 alias merlin-cli="java -jar ~/opt/merlin-cli/merlin-cli.jar"
@@ -32,9 +32,11 @@ alias merlin-cli="java -jar ~/opt/merlin-cli/merlin-cli.jar"
 
 ### Known Issues
 It is possible when running the JAR file you will see something like the following error:
-```
+```sh
 Error: A JNI error has occurred, please check your installation and try again
-Exception in thread "main" java.lang.UnsupportedClassVersionError: gov/nasa/jpl/ammos/mpsa/aerie/merlincli/MainCLI has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0
+Exception in thread "main" java.lang.UnsupportedClassVersionError: gov/nasa/jpl/ammos/mpsa/aerie/merlincli/MainCLI
+has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java
+Runtime only recognizes class file versions up to 52.0
 ```
 If this error occurs, the cause is likely due to a mismatch in the version of Java being run and the version the JAR was compiled with. The CLI uses Java 11, so Java 11 should be used to run the CLI. Your java version can be checked by entering `java -version` at the command prompt.
 
