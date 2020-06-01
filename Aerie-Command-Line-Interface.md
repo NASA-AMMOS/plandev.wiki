@@ -5,7 +5,6 @@ The Aerie command line interface for planning allows manipulation of plans in ba
 The CLI is contained in a JAR file that can be downloaded from [Artifactory](https://cae-artifactory.jpl.nasa.gov/). To install it, download the tar file located [here](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-develop.tar.gz). Note that you may need to log in to Artifactory to reach the download link. Decompress the file to your desired location. This can be done manually by going to your desired location in a terminal and entering
 
 ```
-gunzip ~/Downloads/aerie-develop.tar.gz
 tar -xzf ~/Downloads/aerie-develop.tar.gz
 ```
 
