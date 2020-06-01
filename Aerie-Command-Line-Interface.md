@@ -32,7 +32,7 @@ alias merlin-cli="java -jar ~/opt/merlin-cli/merlin-cli.jar"
 
 ### Known Issues
 It is possible when running the JAR file you will see something like the following error:
-```sh
+```
 Error: A JNI error has occurred, please check your installation and try again
 Exception in thread "main" java.lang.UnsupportedClassVersionError: gov/nasa/jpl/ammos/mpsa/aerie/merlincli/MainCLI
 has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java
