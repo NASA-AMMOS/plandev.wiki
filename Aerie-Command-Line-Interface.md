@@ -41,6 +41,7 @@ Runtime only recognizes class file versions up to 52.0
 If this error occurs, the cause is likely due to a mismatch in the version of Java being run and the version the JAR was compiled with. The CLI uses Java 11, so Java 11 should be used to run the CLI. Your java version can be checked by entering `java -version` at the command prompt.
 
 ## Usage
+The CLI is currently designed to automatically connect to a local deployment of the Aerie services (see [here](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/deployment.md)). In the future, the CLI will be configurable to connect to remote services, but at this time only use with a local deployment is possible.
 
 ### Create a single adaptation
 Create an adaptation from a JAR file and metadata, returns an adaptation ID. 
