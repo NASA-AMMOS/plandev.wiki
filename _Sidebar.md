@@ -1,4 +1,5 @@
 ## [Mission Modeler Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Mission-Modeler-Guide)
+  * [Develop An Adaptation](https://github.jpl.nasa.gov/MPS/aerie/wiki/Develop-an-Adaptation)
   * [Creating A Simulation](https://github.jpl.nasa.gov/MPS/aerie/wiki/Creating-A-Mission-Simulation)
   * [Activities](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activities)
   * [Activity Mappers](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activity-Mappers)
