@@ -3,7 +3,15 @@ Aerie adaptations need to produce an adaptation jar file to create plans with an
 Note that you need to log in through the web interface of the Artifactory to reach the download link. Decompress the file to your desired location. Once decompressed, merlin-sdk.jar is available under merlin-sdk folder. 
 Follow your Java IDEs instructions to point to this jar file as a java library source for your development project. 
 
-Any adaptation has to provide an adaptation class similar to the following:
+Any adaptation has to provide an adaptation class that implements the MerlinAdaptation class interface that will achieve the following: 
+
+1. declare adaptation as a package
+2. import all necessary merlin dependencies and other java classes needed 
+3. use Java annotation `@Adaptation` to declare adaptation name and version 
+4. register activity mappers
+5. register states and state model class
+
+Your adaptation class implementation should look similar to below:
 
 ```java 
 package gov.nasa.jpl.example;
