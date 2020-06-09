@@ -2,21 +2,6 @@
     
 An adaptation java file has to declare all Activity Types, States and System Models as part of the adaptation. Each java file that contains these entities should be imported at the beginning of the adaptation java file as shown below:
 
-```java
-package ​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation;
-import gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.activities.SomeActivity;
-import​ gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.activities.AnotherActivity;
-
-import gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation.state.AllStates;
-
-import ​gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.MerlinAdaptation;
-import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.ActivityMapper;
-import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.CompositeActivityMapper;
-import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.annotations.Adaptation;
-import​ gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.spice.SpiceLoader;
-import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.states.StateContainer;
-import ​java.util.Map;
-```
 
 An adaptation must be created as a java class that implements​ `​MerlinAdaptation` ​​interface. The `​MerlinAdaptation` interface requires two methods. The first required method, `getActivityMapper()`, ​allows creating Activity instance objects from their type during a simulation run. The second method creates instances of states that will be tracked over the course of a simulation.
 
