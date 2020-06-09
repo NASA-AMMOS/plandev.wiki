@@ -1,4 +1,4 @@
-## Creating a Mission Simulation Overview
+
     
 Running an Aerie simulation requires an adaptation that describes effects of activities over modeled states, and a plan file that declares a schedule of activity instances with specified parameters. 
 A plan file must be created with respect to an adaptation file, since activities in a plan and their parameters are validated against activity type definitions in the adaptation. 
