@@ -17,6 +17,16 @@ Some basic implementations of these interfaces currently available in Merlin inc
 
 Adaptations can extend these interface methods according to mission specific needs. In the future Merlin will provide more state interfaces along with syntactic sugar type interfaces which will extend state categories to match users’ mental models.
 
+## Defining Simulation State
+One of the responsibilities of a `MerlinAdaptation` is to define simulation state. This is the purpose of the `newSimulationState()` method every `MerlinAdaptation` must implement.
+
+The `newSimulationState()` method returns an instance of the `SimulationState` class. This class contains two methods:
+
+- `getStates()`: Provides a map containing all the states in your model.
+- `applyInScope()`: Provides an interface to run activity models with necessary states available.
+
+The `getStates()` method is relatively simple; it need only provide a map of all states, indexed by name, in your adaptation. The `applyInScope()` method, however, is less obvious. This method is called by the simulation engine when activity models are to be run. It is the responsibility of this method to provide the states to your activity models. To do so, Merlin provides a construct called a `DynamicCell`.
+
 ## System Model
 
 
