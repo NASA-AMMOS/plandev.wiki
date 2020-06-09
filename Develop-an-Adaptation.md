@@ -5,27 +5,13 @@ Follow your Java IDEs instructions to point to this jar file as a java library s
 
 Any adaptation has to provide an adaptation class that implements the MerlinAdaptation class interface that will achieve the following: 
 
-1. declare adaptation as a package
-2. import all necessary merlin dependencies and other java classes needed 
-3. use Java annotation `@Adaptation` to declare adaptation name and version 
-4. provide activity mappers by implementing the `getActivityMapper()` method
-5. register states with Merlin by implementing the `newSimulationState()` method
+1. Use `@Adaptation` annotation to declare adaptation name and version 
+1. Provide activity mappers by implementing the `getActivityMapper()` method
+1. Register states with Merlin by implementing the `newSimulationState()` method
 
-Your adaptation class implementation should look similar to below:
+Below is an example of an Adaptation class which uses a state model class to encapsulate state data (shown further below):
 
 ```java 
-package gov.nasa.jpl.example;
-
-import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.MerlinAdaptation;
-import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.SimulationState;
-import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.activities.ActivityMapper;
-import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.annotations.Adaptation;
-import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.states.interfaces.State;
-import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.time.Instant;
-import gov.nasa.jpl.example.states.StateModel;
-
-import java.util.Map;
-
 @Adaptation(name="example", version="0.1")
 public class ExampleAdaptation implements MerlinAdaptation {
 
@@ -56,5 +42,29 @@ public class ExampleAdaptation implements MerlinAdaptation {
         };
     }
 }
+```
 
-```` 
+```java
+public class StateModel {
+    private static final Double MAX_BATTERY_CAPACITY = 50000.0;
+
+    public final SettableState<Boolean> heaterPoweredOn = new HeaterPoweredOn();
+    public final CumulativeState.Double batteryCapacity = new CumulativeState.Double("batteryCapacity", MAX_BATTERY_CAPACITY);
+
+    public StateModel(final Instant startTime) {
+        this.heaterPoweredOn.initialize(startTime);
+    }
+
+    public static final DynamicCell<StateModel> modelRef = DynamicCell.inheritableCell();
+    public static StateModel get() {
+        return modelRef.get();
+    }
+
+    public Map<String, State<?>> getStateMap() {
+        return Map.of(
+                "heaterPoweredOn", heaterPoweredOn,
+                "batteryCapacity", batteryCapacity
+                );
+    }
+}
+```
