@@ -11,6 +11,8 @@ Any adaptation has to provide an adaptation class that implements the MerlinAdap
 
 Below is an example of an Adaptation class which uses a state model class to encapsulate state data (shown further below):
 
+
+### Adaptation Class
 ```java 
 @Adaptation(name="example", version="0.1")
 public class ExampleAdaptation implements MerlinAdaptation {
@@ -44,6 +46,7 @@ public class ExampleAdaptation implements MerlinAdaptation {
 }
 ```
 
+### State Model Class
 ```java
 public class StateModel {
     private static final Double MAX_BATTERY_CAPACITY = 50000.0;
