@@ -36,15 +36,19 @@ This may sound a little complicated, but to make things a little easier we have 
 @Override
 public SimulationState newSimulationState(Instant instant) {
     return new SimulationState() {
+        // Create the actual StateModel instance
         StateModel model = new StateModel(instant);
 
         @Override
         public void applyInScope(Runnable runnable) {
+            // Put the state model in the static dynamic cell instance
+            // The DynamicCell will actually run the runnable
             StateModel.modelRef.setWithin(model, runnable::run);
         }
 
         @Override
         public Map<String, State<?>> getStates() {
+            // Delegate to the StateModel
             return model.getStateMap();
         }
     };
