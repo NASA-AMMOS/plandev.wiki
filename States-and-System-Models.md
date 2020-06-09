@@ -90,7 +90,7 @@ public class StateModel {
 
 As you can see, the `newSimulationState()` method is made relatively simple by extracting the details into the `StateModel` class. The `StateModel` itself creates a static `DynamicCell` instance by calling `DynamicCell.inheritableCell`, which the `newSimulationState()` method can refer to directly. It is also important to note that the `DynamicCell` being created is provided the `StateModel` type itself for its type parameter. This means that calling `get()` on the DynamicCell will return an instance of the `StateModel` class itself. In fact, this value is set by the `applyInScope()` method in the `SimulationState`.
 
-With this setup, an activity model can get the set of states available to it by simply calling `StateModel.get()`. For an example of a working adaptation that uses this setup, see [sample-adaptation](https://github.jpl.nasa.gov/MPS/aerie/tree/develop/sample-adaptation), in the Aerie repository.
+With this setup, an activity model can get the set of states available to it by simply calling `StateModel.get()`. For an example of a working adaptation that uses this setup, see [sample-adaptation](https://github.jpl.nasa.gov/MPS/aerie/tree/develop/sample-adaptation/src/main/java/gov/nasa/jpl/ammos/mpsa/aerie/sampleadaptation), in the Aerie repository.
 
 ## System Model
 
