@@ -8,8 +8,8 @@ Any adaptation has to provide an adaptation class that implements the MerlinAdap
 1. declare adaptation as a package
 2. import all necessary merlin dependencies and other java classes needed 
 3. use Java annotation `@Adaptation` to declare adaptation name and version 
-4. register activity mappers
-5. register states and state model class
+4. provide activity mappers by implementing the `getActivityMapper()` method
+5. register states with Merlin by implementing the `newSimulationState()` method
 
 Your adaptation class implementation should look similar to below:
 
