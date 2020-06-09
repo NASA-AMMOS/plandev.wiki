@@ -31,7 +31,12 @@ public class ExampleAdaptation implements MerlinAdaptation {
 
     @Override
     public ActivityMapper getActivityMapper() {
-        return null;
+        try {
+            return ActivityMapperLoader.loadActivityMapper(ExampleAdaptation.class);
+        } catch (ActivityMapperLoader.ActivityMapperLoadException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     @Override
