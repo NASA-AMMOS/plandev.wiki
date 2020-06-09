@@ -1,11 +1,13 @@
-Aerie adaptations need to produce an adaptation jar file to create plans with and to be used in a simulation. An Aerie adaptation has to point to the Aerie SDK jar file as a java library. Aerie SDK jar file is available in JPL [Artifactory](https://cae-artifactory.jpl.nasa.gov/) at this [location](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-develop.tar.gz) 
+An adaptation defines a set of activity types and states that make up a system model to be simulated by Merlin. To create an adaptation, the merlin-sdk must be included in your Java project. The merlin-sdk JAR file is available in Artifactory](https://cae-artifactory.jpl.nasa.gov/) at this [location](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-develop.tar.gz).
 
-Note that you need to log in through the web interface of the Artifactory to reach the download link. Decompress the file to your desired location. Once decompressed, merlin-sdk.jar is available under merlin-sdk folder. 
-Follow your Java IDEs instructions to point to this jar file as a java library source for your development project. 
+Note that to access the download link for the merlin-sdk, you will need to log in to Artifactory. Once downloaded, decompress the file to your desired location. The merlin-sdk.jar file is available under the merlin-sdk folder. 
+Include this JAR as a library in your Java project. Instructions how to include a library in a project for your Java IDE should be easy to find online.
 
-Any adaptation has to provide an adaptation class that implements the MerlinAdaptation class interface that will achieve the following: 
+## Adaptation class
+Every adaptation must provide an adaptation class which satisfies the following:
 
-1. Use `@Adaptation` annotation to declare adaptation name and version 
+1. Use `@Adaptation` annotation on the class, declaring adaptation name and version
+1. Implement the `MerlinAdaptation` interface
 1. Provide activity mappers by implementing the `getActivityMapper()` method
 1. Register states with Merlin by implementing the `newSimulationState()` method
 
@@ -71,3 +73,6 @@ public class StateModel {
     }
 }
 ```
+
+## Packaging an Adaptation
+When your adaptation is ready to be uploaded, the first step is to package it into a JAR file. This can be done manually, or using your IDE's built-in tools, though it is necessary to include all dependencies, including the merlin-sdk, in the JAR.
