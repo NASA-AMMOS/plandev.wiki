@@ -1,6 +1,6 @@
 ## Creating a Mission Simulation
     
-Note that mission adaptation is going to be built as a package that will be consumed by the Aerie adaptation service. An adaptation java file has to declare all Activity Types, States and System Models as part of the adaptation. Each java file that contains these entities should be imported at the beginning of the adaptation java file as shown below:
+An adaptation java file has to declare all Activity Types, States and System Models as part of the adaptation. Each java file that contains these entities should be imported at the beginning of the adaptation java file as shown below:
 
 ```java
 package ​gov.nasa.jpl.ammos.mpsa.aerie.sampleAdaptation;
@@ -18,7 +18,7 @@ import gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.states.StateContainer;
 import ​java.util.Map;
 ```
 
-Once all parts of the adaptation are imported, along with Merlin SDK ​dependencies, an adaptation java file can be created as a class that implements​ `​MerlinAdaptation` ​​interface. The `​MerlinAdaptation` interface requires two methods. The first required method, `getActivityMapper()`, ​allows creating Activity instance objects from their type during a simulation run. The second method creates instances of states that will be tracked over the course of a simulation.
+An adaptation must be created as a java class that implements​ `​MerlinAdaptation` ​​interface. The `​MerlinAdaptation` interface requires two methods. The first required method, `getActivityMapper()`, ​allows creating Activity instance objects from their type during a simulation run. The second method creates instances of states that will be tracked over the course of a simulation.
 
 ```java
 @Adaptation(​​name=​"Banananation", v​ersion​="0.0.1") 
@@ -44,4 +44,4 @@ public class S​ampleAdaptation ​implements MerlinAdaptation{
 }
 ```
 
-Once an adaptation is built, it can be loaded to an adaptation service that enables other services to inquire and use the contents of the adaptation.
+Once an adaptation is built as a jar, including all dependencies, it can be loaded to an adaptation service that enables other services to inquire and use the contents of the adaptation.
