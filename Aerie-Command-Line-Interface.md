@@ -146,9 +146,9 @@ merlin-cli -p <plan-id> --download-plan <output-path>
 ```
 
 ### Simulate a plan
-Kick off a simulation of a plan by ID, with results written to a file. Note that the local version of this command currently ignores the output path, and instead prints results to the console.
+Kick off a simulation of a plan by ID, with results written to a file. Takes a sampling period (in microseconds) to determine how often to sample states for simulation results. Note that the local version of this command currently ignores the output path, and instead prints results to the console.
 ```sh
-merlin-cli -p <plan-id> --simulate <output-path>
+merlin-cli -p <plan-id> --simulate <sampling-period> <output-path>
 ```
 
 ### Convert an APGen APF file to a Merlin JSON Plan file
