@@ -79,7 +79,6 @@ public class StateModel {
 ## Labeling an Adaptation as a Service
 Merlin uses a `ServiceLoader` to load adaptations. This means an adaptation JAR needs to specify to the ServiceLoader which class defines your adaptation. To do so, start off by adding a "resources" folder to your project. Inside of the resources folder, create a META-INF directory, and inside that put another directory named "services". If your resources folder is in `src/main`, then you should have `src/main/resources/META-INF/services`. The next step is to create a file in the services directory called `gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.MerlinAdaptation`. The contents of this file should be a single line that denotes the full canonical name for your adaptation class. An example for the ExampleAdaptation class shown above would look like this:
 
-### `gov.nasa.jpl.amos.mpsa.aerie.merlinsdk.MerlinAdaptation`
 ```
 gov.nasa.jpl.example.ExampleAdaptation
 ```
