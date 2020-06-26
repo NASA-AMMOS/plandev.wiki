@@ -88,6 +88,11 @@ custom parameter types, adaptation engineers will need to supply custom activity
 mappers (we are planning to add support for custom activity mappers in the future,
 though some work by the adaptation engineer will still be required).
 
+If a custom parameter type needed to be utilized in an Activity Type, a custom mapper has to be created. This is a two step process:
+1. Custom activity mapper has to be created for the activity in which you want to add the custom parameter
+2. Custom parameter mapper has to be created
+To expedite the first mapper generation, adapters can rely on the automatic activity mapper generator by excluding the custom parameters in a first pass, and then manually edit the mapper to include the custom parameters.
+
 To create a custom Activity Mapper, a Java class meeting the criteria for Activity
 Mappers should be created. A skeleton for all Activity Mappers is given below:
 
