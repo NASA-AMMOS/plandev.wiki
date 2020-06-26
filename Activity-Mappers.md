@@ -91,7 +91,7 @@ though some work by the adaptation engineer will still be required).
 If a custom parameter type needed to be utilized in an Activity Type, custom mappers has to be created. This is a two step process:
 1. Custom activity mapper has to be created for the activity in which you want to add the custom parameter.
 2. Custom parameter mapper has to be created.
-<!-- To expedite the first mapper generation, adapters can rely on the automatic activity mapper generator by excluding the custom parameters in a first pass, and then manually edit the mapper to include the custom parameters. Entities with custom mappers should not include annotations to avoid conflict between automatic generation process. -->  
+To expedite the first mapper generation, adapters can rely on the automatic activity mapper generator by excluding the custom parameters in a first pass, and then manually edit the mapper to include the custom parameters. Entities with custom mappers should not include annotations to avoid conflict between automatic generation process. In the future, mapper generation for custom parameters will be automated.  
 
 To create a custom Activity Mapper, a Java class meeting the criteria for Activity
 Mappers should be created. A skeleton for all Activity Mappers is given below:
@@ -122,10 +122,11 @@ head start by generating a partial mapper for an Activity Type. To do this,
 temporarily comment out any `@Parameter` annotations for custom parameters, and
 add `generateMapper=true` to the `@ActivityType` annotation, then run the Merlin
 annotation processor. This will generate a mapper for the Activity Type that
-handles all supported parameter types. The adaptation engineer can then add logic
-for custom parameter types, using the generated code as a guide. Note that when
-using this procedure, the `@generated` annotation should be removed from the
-Activity Mapper, and the temporary changes to the Activity Type should be removed. In the future, mapper generation for activities with custom parameters will be automated.
+handles all supported parameter types. The adaptation engineer can then copy this 
+generated mapper to their source folder and add logic for custom parameter types,
+using the generated code as a guide. Note that when using this procedure, the
+`@generated` annotation should be removed from the Activity Mapper, and the
+temporary changes to the Activity Type should be removed.
 
 ## Parameter Mappers
 
