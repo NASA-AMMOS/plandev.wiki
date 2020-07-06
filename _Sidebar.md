@@ -13,6 +13,7 @@
   * [Aerie Planning UI](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Planning-UI)
   * [Falcon Sequence Editor](https://github.jpl.nasa.gov/MPS/aerie/wiki/Falcon-Sequence-Editor)
   * [User Guide Appendix](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide-Appendix)
+  * [UI Configurability](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability)
 
 
 ## [Product Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide)
