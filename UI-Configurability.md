@@ -24,13 +24,13 @@ There are currently three types of supported panels: iframe, table, and timeline
 
 ## Timeline Panel
 
-To create a timeline panel you need to specify the `type: "timeline"`, a unique `id`, a `title`, and a list of `bands`.
+To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `title`, and a list of `bands`. Here is the minimum JSON needed to specify a timeline panel:
 
 ```json
 {
   "bands": [],
   "id": "panel0",
-  "title": "Schedule",
+  "title": "My First Panel",
   "type": "timeline"
 }
 ```
