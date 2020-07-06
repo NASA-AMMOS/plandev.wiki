@@ -2,7 +2,7 @@
 
 Users can create custom planning views for different sub-systems (science, engineering, thermal, etc.), where only activities and states for those sub-systems are visualized. This is done through a mission-authored JSON file. The format of that file is the subject of this document.
 
-The planning UI consists of panels, and each panel has a following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
+The planning UI consists of panels, and each `Panel` has a following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
 
 ```ts
 interface Panel {
@@ -35,7 +35,7 @@ To create a timeline panel you need to specify `type: "timeline"`, a unique `id`
 }
 ```
 
-To visualize data in a timeline you need to add band objects to the `bands` array.
+To visualize data in a timeline you need to add band objects to the `bands` array. A band as a layered visualization of time-ordered data. Each layer of a band is specified as an object of the `subBands` array. The interfaces for a `Band` and `SubBand` are as follows:
 
 ```ts
 interface Band {
