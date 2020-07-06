@@ -24,7 +24,13 @@ interface Panel {
 
 ## Menu
 
-Each panel can have an associated menu specified with an `action`, `icon`, and `title`. Currently there are two actions: `restore` and `simulate`. `restore` resets the timeline to it's max-time-rage. This is useful if the panel is type [timeline](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability#timeline). `simulate` runs a simulation. Any state bands with simulation result states will be updated after a simulation. More actions will be supported in the future and will be more customizable. The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
+Each panel can have an associated menu specified with an `action`, `icon`, and `title`.  
+Currently the two actions are `restore` and `simulate`:
+
+1. `restore` is useful if the panel is type [timeline](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
+2. `simulate` runs a simulation. Any state bands with simulation result states will be updated after a simulation. More actions will be supported in the future and will be more customizable. 
+
+The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
 
 ```ts
 export type PanelMenuItemAction = 'restore' | 'simulate';
