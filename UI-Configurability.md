@@ -58,6 +58,7 @@ interface SubBand {
   };
   id: string;
   type: 'activity' | 'state'; // Type of data the sub-band visualizes
+  yAxisId?: string; // Optional y-axis ID link
 }
 ```
 
