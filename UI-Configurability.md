@@ -47,13 +47,13 @@ interface Band {
 
 interface SubBand {
   chartType: 'activity' | 'line' | 'x-range'; // How we actually visualize the data
-  color?: string;
+  color?: string; // Color of all data points
   filter?: {
     activity?: {
-      type?: string; // JavaScript regular expression filtering the type of activity we want to see in this sub-band
+      type?: string; // JS regex filtering the type of activity we want to see
     };
     state?: {
-      name?: string; // JavaScript regular expression filtering the name of state we want to see in this sub-band
+      name?: string; // JS regex filtering the name of state we want to see
     };
   };
   id: string;
