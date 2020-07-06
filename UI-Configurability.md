@@ -66,7 +66,6 @@ Here is a JSON object that creates a single band with one activity sub-band. Not
 
 ```json
 {
-  "height": 200,
   "id": "band0",
   "subBands": [
     {
