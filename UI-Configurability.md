@@ -12,7 +12,7 @@ interface Panel {
     src: string; // Source URL for the iframe
   };
   table?: { // For type 'table'
-    columns: string[]; // Table columns
+    columns: string[];
     type: 'activity'; // Only 'activity' typed tables are allowed right now
   };
   title: string; // Title of the panel
