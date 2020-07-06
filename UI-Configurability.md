@@ -61,3 +61,24 @@ interface SubBand {
 }
 ```
 
+Here is a JSON object that creates a single band with one activity sub-band:
+
+```json
+{
+  "height": 200,
+  "id": "band0",
+  "subBands": [
+    {
+      "chartType": "activity",
+      "filter": {
+        "activity": {
+          "type": ".*"
+        }
+      },
+      "id": "subBand0",
+      "type": "activity"
+    }
+  ],
+  "yAxes": []
+}
+```
