@@ -2,7 +2,7 @@ Users can create custom planning views for different sub-systems (science, engin
 
 # Panels
 
-The planning UI consists of a list of panels, and each `Panel` has a following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
+The planning UI consists of a list of panels, and each `Panel` has the following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
 
 ```ts
 interface Panel {
