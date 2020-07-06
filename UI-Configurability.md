@@ -218,3 +218,8 @@ Here is the JSON for creating a band with two overlayed `state` sub-bands. The f
   ]
 }
 ```
+
+# Updating Your UI Configuration 
+
+In order to change the UI configuration JSON object, navigate to the plan page and press `⌘e (command e)`, which should open up the panel editor in the right drawer. 
+Make your changes to the JSON object and press `⌘s (command s). You should see the UI update with your changes as long as your JSON object has no errors. Check the console if you suspect your object has errors.
