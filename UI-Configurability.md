@@ -46,18 +46,18 @@ interface Band {
 }
 
 interface SubBand {
-  chartType: 'activity' | 'line' | 'x-range';
+  chartType: 'activity' | 'line' | 'x-range'; // How we actually visualize the data
   color?: string;
   filter?: {
     activity?: {
-      type?: string;
+      type?: string; // JavaScript regular expression filtering the type of activity we want to see in this sub-band
     };
     state?: {
-      name?: string;
+      name?: string; // JavaScript regular expression filtering the name of state we want to see in this sub-band
     };
   };
   id: string;
-  type: 'activity' | 'state';
+  type: 'activity' | 'state'; // Type of data the sub-band visualizes
 }
 ```
 
