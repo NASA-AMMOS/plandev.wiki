@@ -106,7 +106,6 @@ Here is the JSON for creating a band with two overlayed `state` sub-bands. The f
 
 ```json
 {
-  "height": 100,
   "id": "band1",
   "subBands": [
     {
