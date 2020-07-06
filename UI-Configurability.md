@@ -1,6 +1,6 @@
 Users can create custom planning views for different sub-systems (science, engineering, thermal, etc.), where only activities and states for those sub-systems are visualized. This is done through a mission-authored JSON file. The format of that file is the subject of this document.
 
-The planning UI consists of panels. Each panel has a following interface:
+The planning UI consists of panels, and each panel has a following interface:
 
 ```ts
 interface Panel {
@@ -19,3 +19,5 @@ interface Panel {
   verticalGuides?: Guide[];
 }
 ```
+
+There are currently three types of supported panels: iframe, table, and timeline. To create an iframe panel, you need to supply the optional `iframe` property of the panel. To create a table panel, you need to supply the optional `table` property of the panel. To create a timeline panel, you need to supply a list of bands in the optional `bands` property of the panel.
