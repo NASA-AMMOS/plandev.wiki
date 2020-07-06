@@ -35,7 +35,7 @@ To create a timeline panel you need to specify `type: "timeline"`, a unique `id`
 }
 ```
 
-To visualize data in a timeline you need to add `bands`. Here are the needed interfaces for a band:
+To visualize data in a timeline you need to add band objects to the `bands` array.
 
 ```ts
 interface Band {
@@ -43,5 +43,19 @@ interface Band {
   id: string;
   subBands: SubBand[];
   yAxes?: Axis[];
+}
+
+interface SubBand {
+  chartType: 'activity' | 'line' | 'x-range';
+  filter?: {
+    activity?: {
+      type?: string;
+    };
+    state?: {
+      name?: string;
+    };
+  };
+  id: string;
+  type: 'activity' | 'state';
 }
 ```
