@@ -1,6 +1,6 @@
 ## Overview
 
-Users can create custom planning views for different sub-systems (science, engineering, thermal, etc.), where only activities and states for those sub-systems are visualized. This is done through a mission-authored JSON file. The format of that file is the subject of this document.
+Users can create custom planning views for different sub-systems (science, engineering, thermal, etc.), where only activities and states for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file is the subject of this document.
 
 The planning UI consists of panels, and each `Panel` has a following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
 
