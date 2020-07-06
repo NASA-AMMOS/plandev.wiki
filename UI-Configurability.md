@@ -15,7 +15,7 @@ interface Panel {
     columns: string[];
     type: 'activity'; // Only 'activity' typed tables are allowed right now
   };
-  title: string; // Title of the panel
+  title: string;
   type: 'iframe' | 'table' | 'timeline'; // Type of the panel
 }
 ```
