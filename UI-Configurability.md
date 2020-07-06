@@ -5,7 +5,6 @@ The planning UI consists of panels. Each panel has a following interface:
 ```ts
 interface Panel {
   bands?: Band[];
-  constraintViolations?: Violation[];
   id: string;
   iframe?: {
     src: string;
