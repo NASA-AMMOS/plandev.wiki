@@ -61,7 +61,7 @@ interface SubBand {
 }
 ```
 
-Here is a JSON object that creates a single band with one activity sub-band:
+Here is a JSON object that creates a single band with one activity sub-band. Notice there are no `yAxes`, as activities do not typically have y-values. Also notice the `filter` property, which is a [JavaScript Regular Expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) that specifies we want to see `activity` of `type` `.*`. This is a regex for giving all activity types.
 
 ```json
 {
