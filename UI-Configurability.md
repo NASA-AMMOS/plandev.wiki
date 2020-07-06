@@ -102,6 +102,8 @@ interface Label {
 }
 ```
 
+Y-axes are specified in the band separately from sub-bands so we can specify a many-to-many relationship between axes and sub-bands. For example you could have many sub-bands corresponding to a single axis, or you could have many axes corresponding to a single sub-band, or any combination of the two.
+
 Here is the JSON for creating a band with two overlayed `state` sub-bands. The first sub-band shows only states with the name `peel`, and uses the y-axis with ID `yAxis1`. The second sub-band shows only states with the name `fruit`, and uses the y-axis with the ID `yAxis2`.
 
 ```json
