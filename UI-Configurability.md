@@ -34,3 +34,14 @@ To create a timeline panel you need to specify `type: "timeline"`, a unique `id`
   "type": "timeline"
 }
 ```
+
+To visualize data in a timeline you need to add `bands`. Here are the needed interfaces for a band:
+
+```ts
+interface Band {
+  height?: number;
+  id: string;
+  subBands: SubBand[];
+  yAxes?: Axis[];
+}
+```
