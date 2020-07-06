@@ -39,6 +39,26 @@ The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) p
 }
 ```
 
+### Table
+
+The table panel allows you to view data as a table. You can currently only create table panels for activity data.
+
+```json
+{
+  "id": "panel2",
+  "table": {
+    "columns": [
+      "select",
+      "type",
+      "startTimestamp"
+    ],
+    "type": "activity"
+  },
+  "title": "Activity Table",
+  "type": "table"
+}
+```
+
 ### Timeline
 
 The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `title`, and a list of `bands`. Here is the minimum JSON needed to specify a timeline panel:
