@@ -38,6 +38,9 @@ export type PanelMenuItemAction = 'restore' | 'simulate';
 
 export interface PanelMenuItem {
   action: PanelMenuItemAction;
+  data?: {
+    url?: string;
+  };
   icon: string;
   title: string;
 }
