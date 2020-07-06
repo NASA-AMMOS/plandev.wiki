@@ -102,3 +102,48 @@ interface Label {
   text: string;
 }
 ```
+
+```json
+{
+  "height": 100,
+  "id": "band1",
+  "subBands": [
+    {
+      "chartType": "line",
+      "filter": {
+        "state": {
+          "name": "peel"
+        }
+      },
+      "id": "subBand1",
+      "type": "state",
+      "yAxisId": "yAxis1"
+    },
+    {
+      "chartType": "line",
+      "filter": {
+        "state": {
+          "name": "fruit"
+        }
+      },
+      "id": "subBand2",
+      "type": "state",
+      "yAxisId": "yAxis2"
+    }
+  ],
+  "yAxes": [
+    {
+      "id": "yAxis1",
+      "label": {
+        "text": "peel"
+      }
+    },
+    {
+      "id": "yAxis2",
+      "label": {
+        "text": "fruit"
+      }
+    }
+  ]
+}
+```
