@@ -2,6 +2,8 @@
 
 Users can create custom planning views for different sub-systems (science, engineering, thermal, etc.), where only activities and states for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file is the subject of this document.
 
+## Panels
+
 The planning UI consists of panels, and each `Panel` has a following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
 
 ```ts
@@ -22,11 +24,11 @@ interface Panel {
 
 There are currently three types of supported panels: iframe, table, and timeline. To create an iframe panel, you need to supply the optional `iframe` property of the panel. To create a table panel, you need to supply the optional `table` property of the panel. To create a timeline panel, you need to supply a list of bands in the optional `bands` property of the panel. The following sections will detail how to create each of these panel types.
 
-## Inline Frame (iframe) Panel
+### Inline Frame (iframe)
 
 The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) panel allows you to embed another HTML page inside of the panel.
 
-## Timeline Panel
+### Timeline
 
 To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `title`, and a list of `bands`. Here is the minimum JSON needed to specify a timeline panel:
 
