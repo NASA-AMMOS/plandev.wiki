@@ -47,6 +47,7 @@ interface Band {
 
 interface SubBand {
   chartType: 'activity' | 'line' | 'x-range';
+  color?: string;
   filter?: {
     activity?: {
       type?: string;
