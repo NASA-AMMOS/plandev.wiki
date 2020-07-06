@@ -9,14 +9,12 @@ interface Panel {
   iframe?: {
     src: string;
   };
-  menu?: PanelMenuItem[];
   table?: {
     columns: string[];
     type: 'activity';
   };
   title: string;
   type: 'iframe' | 'table' | 'timeline';
-  verticalGuides?: Guide[];
 }
 ```
 
