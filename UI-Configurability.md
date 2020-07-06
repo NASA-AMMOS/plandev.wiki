@@ -103,6 +103,8 @@ interface Label {
 }
 ```
 
+Here is the JSON for creating a band with two overlayed `state` sub-bands. The first sub-band shows only states with the name `peel`, and uses the y-axis with ID `yAxis1`. The second sub-band shows only states with the name `fruit`, and uses the y-axis with the ID `yAxis2`.
+
 ```json
 {
   "height": 100,
