@@ -13,6 +13,7 @@ interface Panel {
   iframe?: { // For type 'iframe'
     src: string;
   };
+  menu?: PanelMenuItem[];
   table?: { // For type 'table'
     columns: string[];
     type: 'activity'; // Only 'activity' typed tables are allowed right now
