@@ -81,3 +81,25 @@ Here is a JSON object that creates a single band with one activity sub-band. Not
   ]
 }
 ```
+
+For data that has a y-value (for example state data), you can specify a y-axis and link a sub-band to it. Here are the interfaces for `Axis` and `Label`:
+
+```ts
+interface Axis {
+  id: string;
+  color?: string;
+  label?: Label;
+  scaleDomain?: number[];
+  tickCount?: number;
+}
+
+interface Label {
+  align?: CanvasTextAlign;
+  baseline?: CanvasTextBaseline;
+  color?: string;
+  fontFace?: string;
+  fontSize?: number;
+  hidden?: boolean;
+  text: string;
+}
+```
