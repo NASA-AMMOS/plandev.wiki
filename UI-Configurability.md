@@ -78,7 +78,6 @@ Here is a JSON object that creates a single band with one activity sub-band. Not
       "id": "subBand0",
       "type": "activity"
     }
-  ],
-  "yAxes": []
+  ]
 }
 ```
