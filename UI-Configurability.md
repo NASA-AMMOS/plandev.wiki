@@ -2,7 +2,7 @@
 
 Users can create custom planning views for different sub-systems (science, engineering, thermal, etc.), where only activities and states for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file is the subject of this document.
 
-## Panels
+# Panels
 
 The planning UI consists of a list of panels, and each `Panel` has a following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
 
@@ -23,7 +23,7 @@ interface Panel {
 }
 ```
 
-### Menu
+## Menu
 
 Each panel can have an associated menu specified with an `action`, `icon`, and `title`. Currently there are two actions: `restore` and `simulate`. `restore` resets the timeline to it's max-time-rage. This is useful if the panel is type [timeline](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability#timeline). `simulate` runs a simulation. Any state bands with simulation result states will be updated after a simulation. More actions will be supported in the future and will be more customizable. The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
 
@@ -47,11 +47,11 @@ An example menu JSON objects looks like this:
 }
 ```
 
-### Types
+## Types
 
 There are currently three types of supported panels: iframe, table, and timeline. The following sections will detail how to create each of these panel types.
 
-#### Inline Frame (iframe)
+### Inline Frame (iframe)
 
 The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) panel allows you to embed a custom HTML page inside of the panel. To create an iframe panel you need to specify `type: "iframe"`, a unique `id`, a `title`, and an `iframe` object with a `src`. The `src` is a URL of the HTML page you are embedding in the panel. Here is a basic example of specifying an iframe panel:
 
@@ -66,7 +66,7 @@ The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) p
 }
 ```
 
-#### Table
+### Table
 
 The table panel allows you to view data as a table with columns and rows. You can currently only create table panels for activity data. To create a table panel you need to specify `type: "table"`, a unique `id`, a `title`, and a `table` object. The table object specifies the columns of data you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table panel:
 
@@ -86,7 +86,7 @@ The table panel allows you to view data as a table with columns and rows. You ca
 }
 ```
 
-#### Timeline
+### Timeline
 
 The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `title`, and a list of `bands`. Here is the minimum JSON needed to specify a timeline panel:
 
