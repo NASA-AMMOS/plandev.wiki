@@ -7,7 +7,7 @@ The planning UI consists of panels, and each `Panel` has a following [interface]
 ```ts
 interface Panel {
   bands?: Band[]; // For type 'timeline'
-  id: string; // Required unique ID
+  id: string; // Unique ID
   iframe?: { // For type 'iframe'
     src: string; // Source URL for the iframe
   };
