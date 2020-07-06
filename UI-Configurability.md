@@ -35,7 +35,7 @@ To create a timeline panel you need to specify `type: "timeline"`, a unique `id`
 }
 ```
 
-To visualize data in a timeline you need to add band objects to the `bands` array. A band as a layered visualization of time-ordered data. Each layer of a band is specified as an object of the `subBands` array. The interfaces for a `Band` and `SubBand` are as follows:
+To visualize data in a timeline you need to add band objects to the `bands` array. A band is a layered visualization of time-ordered data. Each layer of a band is specified as an object of the `subBands` array. The interfaces for a `Band` and `SubBand` are as follows:
 
 ```ts
 interface Band {
