@@ -22,7 +22,7 @@ interface Panel {
 }
 ```
 
-There are currently three types of supported panels: iframe, table, and timeline. To create an iframe panel, you need to supply the optional `iframe` property of the panel. To create a table panel, you need to supply the optional `table` property of the panel. To create a timeline panel, you need to supply a list of bands in the optional `bands` property of the panel. The following sections will detail how to create each of these panel types.
+There are currently three types of supported panels: iframe, table, and timeline. The following sections will detail how to create each of these panel types.
 
 ### Inline Frame (iframe)
 
