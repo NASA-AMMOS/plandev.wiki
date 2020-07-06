@@ -225,4 +225,4 @@ In order to change the UI configuration JSON object, navigate to the plan page
 and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer.  
 Make your changes to the JSON object and press `⌘s (command s)`.  
 You should see the UI update with your changes as long as your JSON object has no errors.  
-Check the console if you suspect your JSON object has errors. 
+Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. 
