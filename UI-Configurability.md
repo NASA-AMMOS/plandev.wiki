@@ -9,7 +9,7 @@ interface Panel {
   bands?: Band[]; // For type 'timeline'
   id: string;
   iframe?: { // For type 'iframe'
-    src: string; // Source URL for the iframe
+    src: string;
   };
   table?: { // For type 'table'
     columns: string[];
