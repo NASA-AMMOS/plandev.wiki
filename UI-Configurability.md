@@ -64,9 +64,9 @@ The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) p
 {
   "id": "panel3",
   "iframe": {
-    "src": "https://macek.github.io/google_pacman/"
+    "src": "https://www.chartjs.org/samples/latest/charts/line/basic.html"
   },
-  "title": "Pacman",
+  "title": "Line Chart",
   "type": "iframe"
 }
 ```
