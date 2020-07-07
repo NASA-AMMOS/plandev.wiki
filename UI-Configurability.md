@@ -25,7 +25,7 @@ interface Panel {
 ## Menu
 
 Each panel can have an associated menu specified with an `action`, `icon`, and `title`.  
-Currently the two actions are `restore` and `simulate`:
+The current actions we support are:
 
 1. `link` adds a link that opens a new browser tab to the specified `url` in the `data` object.
 1. `restore` is useful if the panel is type [timeline](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
