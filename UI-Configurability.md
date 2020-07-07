@@ -7,7 +7,9 @@ In order to change the configuration object, navigate to the plan page
 and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer.  
 Make your changes to the JSON object and press `⌘s (command s)`.  
 You should see the UI update with your changes as long as your JSON object has no errors.  
-Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF). Note that custom configurations are not currently saved between browser refreshes. This will change in future releases.
+Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF). 
+
+**Note that edited configurations are not currently saved between browser refreshes. This will change in future releases.**
 
 <img width="1024" src="https://github.jpl.nasa.gov/storage/user/2179/files/6a2d0380-bfa7-11ea-917e-85a7af6047c9">
 
