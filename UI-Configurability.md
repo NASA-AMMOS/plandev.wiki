@@ -46,14 +46,24 @@ export interface PanelMenuItem {
 }
 ```
 
-An example menu JSON objects looks like this:
+A couple example menu JSON objects looks like this:
 
 ```json
-{
-  "action": "restore",
-  "icon": "restore",
-  "title": "Restore Time"
-}
+[
+  {
+    "action": "link",
+    "data": {
+      "url": "https://google.com"
+    },
+    "icon": "link",
+    "title": "Google"
+  },
+  {
+    "action": "restore",
+    "icon": "restore",
+    "title": "Restore Time"
+  }
+]
 ```
 
 ## Types
