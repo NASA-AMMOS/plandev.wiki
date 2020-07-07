@@ -1,6 +1,16 @@
 Users can create custom planning views for different sub-systems    
 (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and states) for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file is the subject of this document.
 
+# Panel Editor
+
+In order to change the UI configuration JSON object, navigate to the plan page  
+and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer.  
+Make your changes to the JSON object and press `⌘s (command s)`.  
+You should see the UI update with your changes as long as your JSON object has no errors.  
+Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF).
+
+<img width="1024" src="https://github.jpl.nasa.gov/storage/user/2179/files/6a2d0380-bfa7-11ea-917e-85a7af6047c9">
+
 # Panels
 
 The planning UI consists of a list of panels, and each `Panel` has the following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
@@ -232,13 +242,3 @@ Here is the JSON for creating a band with two overlayed `state` sub-bands. The f
   ]
 }
 ```
-
-# Panel Editor
-
-In order to change the UI configuration JSON object, navigate to the plan page  
-and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer.  
-Make your changes to the JSON object and press `⌘s (command s)`.  
-You should see the UI update with your changes as long as your JSON object has no errors.  
-Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF).
-
-<img width="1024" src="https://github.jpl.nasa.gov/storage/user/2179/files/6a2d0380-bfa7-11ea-917e-85a7af6047c9">
