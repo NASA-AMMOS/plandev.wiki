@@ -25,6 +25,7 @@ interface Panel {
     src: string;
   };
   menu?: PanelMenuItem[];
+  size: number; // Size percentage of the panel
   table?: { // For type 'table'
     columns: string[];
     type: 'activity'; // Only 'activity' typed tables are allowed right now
