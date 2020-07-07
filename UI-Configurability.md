@@ -183,6 +183,7 @@ interface Axis {
   color?: string;
   label?: Label;
   scaleDomain?: number[];
+  tickCount?: number;
 }
 
 interface Label {
