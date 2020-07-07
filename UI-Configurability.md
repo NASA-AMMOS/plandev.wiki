@@ -3,7 +3,7 @@ Users can create custom planning views for different sub-systems
 
 # Panel Editor
 
-In order to change the UI configuration JSON object, navigate to the plan page  
+In order to change the configuration object, navigate to the plan page  
 and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer.  
 Make your changes to the JSON object and press `⌘s (command s)`.  
 You should see the UI update with your changes as long as your JSON object has no errors.  
