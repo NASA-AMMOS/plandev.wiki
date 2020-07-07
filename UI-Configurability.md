@@ -34,7 +34,7 @@ Currently the two actions are `restore` and `simulate`:
 More actions will be supported in the future and they will be more customizable. The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
 
 ```ts
-export type PanelMenuItemAction = 'restore' | 'simulate';
+export type PanelMenuItemAction = 'link' | 'restore' | 'simulate';
 
 export interface PanelMenuItem {
   action: PanelMenuItemAction;
