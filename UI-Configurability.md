@@ -85,7 +85,7 @@ There are currently three types of supported panels: iframe, table, and timeline
 
 ### Inline Frame (iframe)
 
-The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) panel allows you to embed a custom HTML page inside of the panel. To create an iframe panel you need to specify `type: "iframe"`, a unique `id`, a `title`, and an `iframe` object with a `src`. The `src` is a URL of the HTML page you are embedding in the panel. Here is a basic example of specifying an iframe panel:
+The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) panel allows you to embed a custom HTML page inside of the panel. To create an iframe panel you need to specify `type: "iframe"`, a unique `id`, a `size`, a `title`, and an `iframe` object with a `src`. The `src` is a URL of the HTML page you are embedding in the panel. Here is a basic example of specifying an iframe panel:
 
 ```json
 {
@@ -93,6 +93,7 @@ The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) p
   "iframe": {
     "src": "https://www.chartjs.org/samples/latest/charts/line/basic.html"
   },
+  "size": "100",
   "title": "Line Chart",
   "type": "iframe"
 }
@@ -100,11 +101,12 @@ The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) p
 
 ### Table
 
-The table panel allows you to view data as a table with columns and rows. You can currently only create table panels for activity data. To create a table panel you need to specify `type: "table"`, a unique `id`, a `title`, and a `table` object. The table object specifies the columns you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table panel:
+The table panel allows you to view data as a table with columns and rows. You can currently only create table panels for activity data. To create a table panel you need to specify `type: "table"`, a unique `id`, a `size`, a `title`, and a `table` object. The table object specifies the columns you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table panel:
 
 ```json
 {
   "id": "panel2",
+  "size": "100",
   "table": {
     "columns": [
       "select",
@@ -120,12 +122,13 @@ The table panel allows you to view data as a table with columns and rows. You ca
 
 ### Timeline
 
-The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `title`, and a list of `bands`. Here is the minimum JSON needed to specify a timeline panel:
+The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `bands`. Here is the minimum JSON needed to specify a timeline panel:
 
 ```json
 {
   "bands": [],
   "id": "panel0",
+  "size": "100",
   "title": "My First Panel",
   "type": "timeline"
 }
