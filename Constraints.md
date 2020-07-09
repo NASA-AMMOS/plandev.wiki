@@ -16,4 +16,11 @@ Here is a constraint that specifies that the camera data bits and the instrument
 `Constraint maxCombinedDataBits = cameraDataBits.whenGreaterThan(1000).and(instrumentDataBits.whenGreaterThan(1000));`
 
 ## How should I create a constraint to use in my simulation?
-Constraints are defined in the `Constraint` interface, and are implemented in the `ViolableConstraint` class.  
+Constraints are defined in the `Constraint` interface, and are implemented in the `ViolableConstraint` class.  Using a `ViolableConstraint`, additional information such as the constraint id, violation message, category, and name can be captured using builders.  A list of ViolableConstraints should be added in your adaptation.  You can reuse the file `SampleMissionStates` provided in the `sample-adaptation.states` package as a template by replacing the existing `ViolableConstraint` list with your own.  
+An example of a ViolableConstraint:   
+`ViolableConstraint socConstraint`  
+`=  new ViolableConstraint(batteryCapacity.whenLessThan(30))`   
+`.withId("minSOC")`   
+`.withName("Min Battery SoC")`   
+`.withMessage("Battery Capacity severely low")`   
+`.withCategory("severe");` 
