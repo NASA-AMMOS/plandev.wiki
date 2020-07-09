@@ -12,6 +12,7 @@ States have built in convenience methods that you can use to specify constraints
 * less than or equal to
 * greater than or equal to
 * equal to a certain value 
+
 A well configured IDE can help with discovery (via autocompletion) of the different constraint query methods available.
 
 For example, the following constraint, when evaluated, will capture the windows during which the `instrumentDataBits` state had a value greater than `100000.0`:  
