@@ -1,1 +1,19 @@
-more to come
+## What is a Constraint?
+Constraints can be used to specify undesired behavior.  These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has information such as the name of the constraint that was violated, the id, the violation message, and the windows representing the times during which the violations occurred.
+
+## What types of behavior can I specify with a state based Constraint? 
+States have build in convenience methods that you can use to specify constraints.  You can use these methods to check if the value of a state is less than, greater than, less than or equal to, greater than or equal to, or equal to a certain value. If you are using IntelliJ, you can type the name of a state and use the autocompletion to view the different methods that are available to you.
+
+For example, here is a constraint that, when evaluated, will capture the windows during which the `instrumentDataBits` state had a value greater than `100000.0`:  
+`ConsumableState instrumentDataBits = factory.createConsumableState("instrumentData", 0.0);`  
+`Constraint maxData = instrumentDataBits.whenGreaterThan(100000.0);`
+
+You can make more complex states by using `.and` and `.or` on a Constraint type.  For example, you may want a constraint to capture a range of values that are prohibited:  
+`ConsumableState batteryCapacity = factory.createConsumableState("batteryCapacity", 100);`  
+`Constraint capacityWarningRange = batteryCapacity.whenGreaterThan(30.0).and(batteryCapacity.whenLessThanOrEqualTo(50.0));`
+
+Here is a constraint that specifies that the camera data bits and the instrument data bits cannot both be greater than `1000`.
+`Constraint maxCombinedDataBits = cameraDataBits.whenGreaterThan(1000).and(instrumentDataBits.whenGreaterThan(1000));`
+
+## How should I create a constraint to use in my simulation?
+Constraints are defined in the `Constraint` interface, and are implemented in the `ViolableConstraint` class.  
