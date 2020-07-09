@@ -1,5 +1,9 @@
 ## What is a Constraint?
-Constraints can be used to specify undesired behavior.  These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has information such as the name of the constraint that was violated, the id, the violation message, and the windows representing the times during which the violations occurred.
+Constraints can be used to specify undesired behavior.  These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has information such as; 
+* the name of the constraint that was violated,
+* the id, 
+* the violation message, 
+* and the windows representing the times during which the violations occurred.
 
 ## What types of behavior can I specify with a State based Constraint? 
 States have built in convenience methods that you can use to specify constraints.  These methods provide the following queries about a state's value
@@ -46,7 +50,9 @@ If, at any point in the simulation, the behaviors specified by the constraints i
 No.  A constraint is evaluated after the both simulation and scheduling has occurred.
 
 ## What happens after a constraint is violated?
+
 _**This section doesn't make sense**_
+
 A `ConstraintViolation` object represents a violated `ViolableConstraint`.  The ConstraintViolation has the following information:
 * id
 * name
