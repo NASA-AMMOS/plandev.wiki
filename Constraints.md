@@ -1,9 +1,9 @@
 ## What is a Constraint?
-Constraints can be used to specify undesired behavior.  These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has information such as; 
-* the name of the constraint that was violated,
-* the id, 
-* the violation message, 
-* and the windows representing the times during which the violations occurred.
+Constraints can be used to specify undesired behavior.  These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has the following information: 
+* constraint name
+* constraint id, 
+* constraint violation message, 
+* a list of windows representing the times during which violations occurred
 
 ## What types of behavior can I specify with a State based Constraint? 
 States have built in convenience methods that you can use to specify constraints.  These methods provide the following queries about a state's value
