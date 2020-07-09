@@ -99,6 +99,133 @@ The `ExampleEventHandler` interface is a barebones visitor definition, declaring
 
 Together, the above class and interfaces define an adaptation's `Event`. In Aerie 0.4, these can be copied with little modification for a custom adaptation. 
 
+## Querier
+With your adaptation's event types defined, you can now define a Querier. The purpose of the Querier is to provide a connection between Merlin's simulation engine and your adaptation logic. The Querier has four basic responsibilities:
+
+1. Run activities in a provided context
+1. Provide state names
+1. Determine state values from an event history
+1. Determine constraint violations from an event history
+
+In Aerie 0.4, this is a bit complex, but we provide a template to make implementing your Querier as simple as possible. Below is an example:
+
+
+### ExampleQuerier
+```java
+public class ExampleQuerier<T> implements MerlinAdaptation.Querier<T, ExampleEvent> {
+    private final static DynamicCell<ReactionContext<?, Activity, ExampleEvent>> reactionContext = DynamicCell.create();
+    private final static DynamicCell<ExampleQuerier<?>.StateQuerier> stateContext = DynamicCell.create();
+    public static final Function<String, StateQuery<SerializedParameter>> query = (name) -> new StateQuery<>() {
+        @Override
+        public SerializedParameter get() {
+            return stateContext.get().getStateValue(name);
+        }
+
+        @Override
+        public List<Window> when(final Predicate<SerializedParameter> condition) {
+            return stateContext.get().when(name, condition);
+        }
+    };
+    public static final ReactionContext<?, Activity, ExampleEvent> ctx = new DynamicReactionContext<>(() -> reactionContext.get());
+
+    private final Set<String> stateNames = new HashSet<>();
+    private final Map<String, Query<T, ExampleEvent, RegisterState<SerializedParameter>>> settables = new HashMap<>();
+    private final Map<String, Query<T, ExampleEvent, RegisterState<Double>>> cumulables = new HashMap<>();
+
+    public ExampleQuerier(final SimulationTimeline<T, ExampleEvent> timeline) {
+        for (final var entry : ExampleStates.factory.getSettableStates().entrySet()) {
+            final var name = entry.getKey();
+            final var initialValue = entry.getValue();
+
+            if (this.stateNames.contains(name)) throw new RuntimeException("State \"" + name + "\" already defined");
+            this.stateNames.add(name);
+
+            this.settables.put(name, timeline.register(
+                    new SettableEffectEvaluator(name).filterContramap(ExampleEvent::asIndependent),
+                    new SettableStateApplicator(initialValue)));
+        }
+
+        for (final var entry : ExampleStates.factory.getCumulableStates().entrySet()) {
+            final var name = entry.getKey();
+            final var initialValue = entry.getValue();
+
+            if (this.stateNames.contains(name)) throw new RuntimeException("State \"" + name + "\" already defined");
+            this.stateNames.add(name);
+
+            this.cumulables.put(name, timeline.register(
+                    new CumulableEffectEvaluator(name).filterContramap(ExampleEvent::asIndependent),
+                    new CumulableStateApplicator(initialValue)));
+        }
+    }
+
+    @Override
+    public void runActivity(ReactionContext<T, Activity, ExampleEvent> ctx, Activity activity) {
+        reactionContext.setWithin(ctx, () ->
+                stateContext.setWithin(new StateQuerier(ctx::now), () ->
+                        activity.modelEffects()));
+    }
+
+    @Override
+    public Set<String> states() {
+        return Collections.unmodifiableSet(this.stateNames);
+    }
+
+    @Override
+    public SerializedParameter getSerializedStateAt(String name, History<T, ExampleEvent> history) {
+        if (this.settables.containsKey(name)) return this.settables.get(name).getAt(history).get();
+        else if (this.cumulables.containsKey(name)) return SerializedParameter.of(this.cumulables.get(name).getAt(history).get());
+        else throw new RuntimeException("State \"" + name + "\" is not defined");
+    }
+
+    public List<Window> whenStateUptoMatches(final String name, final History<T, ExampleEvent> history, final Predicate<SerializedParameter> condition) {
+        if (this.settables.containsKey(name)) return this.settables.get(name).getAt(history).when(condition);
+        else if (this.cumulables.containsKey(name)) return this.cumulables.get(name).getAt(history).when(x -> condition.test(SerializedParameter.of(x)));
+        else throw new RuntimeException("State \"" + name + "\" is not defined");
+    }
+
+    @Override
+    public List<ConstraintViolation> getConstraintViolationsAt(History<T, ExampleEvent> history) {
+        final List<ConstraintViolation> violations = new ArrayList<>();
+
+        final var stateQuerier = new StateQuerier(() -> history);
+        for (final var violableConstraint : ExampleStates.violableConstraints) {
+            // Set the constraint's getWindows method within the context of the history and evaluate it
+            final var violationWindows = stateContext.setWithin(stateQuerier, violableConstraint::getWindows);
+            if (!violationWindows.isEmpty()) {
+                violations.add(new ConstraintViolation(violationWindows, violableConstraint));
+            }
+        }
+
+        return violations;
+    }
+
+    public final class StateQuerier {
+        private final Supplier<History<T, ExampleEvent>> historySupplier;
+
+        public StateQuerier(final Supplier<History<T, ExampleEvent>> historySupplier) {
+            this.historySupplier = historySupplier;
+        }
+
+        public SerializedParameter getStateValue(final String name) {
+            return ExampleQuerier.this.getSerializedStateAt(name, historySupplier.get());
+        }
+
+        public List<Window> when(final String name, final Predicate<SerializedParameter> condition) {
+            return ExampleQuerier.this.whenStateUptoMatches(name, historySupplier.get(), condition);
+        }
+    }
+```
+
+It is not necessary to understand the details of this file, since our template should get you set up and you'll need not worry about it again. Thus, if you are uninterested you may skip to the next section.
+
+If you are still reading, then let's take a look at our `ExampleQuerier`. Starting at the top, we have two `DynamicCell` context variables. In short, a `DynamicCell` is a container for something, in this case context, that may change. This allows us to pass context to adaptation logic without having to pass it through the callstack. Throughout the Querier you can see `setWithin()` called on the `DynamicCells`. This is what sets the value within the `DynamicCell` before running the adaptation logic that needs the context. In the case of activity models, the `ctx` variable declared farther down provides an interface to reach the current context.
+
+The `query` field, though complex in appearance, is a public interface into the `StateQuerier` inner class defined at the bottom, which provides access to the `stateContext` to activities and states. Given an event history, the `StateQuerier` provides the ability to get a state value, as well as the ability to determine a list of windows when a condition is met by some state. After the aforementioned `ctx` variable are state information variables. These are instantiated by the constructor, and should hold all the settable and cumulable states. The constructor itself just populates these variables using the states class that should be defined (see [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/States-and-System-Models)).
+
+The `runActivity()` method takes a `ReactionContext` as well as an activity instance to run. The method body sets the `reactionContext` and provides a lambda expression. The lambda then sets the `stateContext` and runs the activity model. With both `DynamicCell`s populated, the activity can access the `reactionContext` through the public `ctx` variable, or the `stateContext` through the public `query` variable.
+
+The `getStates()` method returns a list of the available state names. Following that is `getSerializedStateAt()`, which provides the value of a named state given a history. The `whenStateUpToMatches()` method is similar, except that it returns a `List<Window>` defining windows when a state matches some condition throughout the provided history. This is used directly by the `StateQuerier` inner class. Finally the `getConstraintViolationsAt()` method processes an even history to determine any constraint violations. It is worth noting that to determine constraint violations, only the `stateContext` is needed, so only the `stateContext` is given a value.
+
 ## Labeling an Adaptation as a Service
 Merlin uses a `ServiceLoader` to load adaptations. This means an adaptation JAR needs to specify to the ServiceLoader which class defines your adaptation. To do so, start off by adding a "resources" folder to your project. Inside of the resources folder, create a META-INF directory, and inside that put another directory named "services". If your resources folder is in `src/main`, then you should have `src/main/resources/META-INF/services`. The next step is to create a file in the services directory called `gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.MerlinAdaptation`. The contents of this file should be a single line that denotes the full canonical name for your adaptation class. An example for the ExampleAdaptation class shown above would look like this:
 
