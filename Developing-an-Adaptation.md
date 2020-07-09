@@ -1,4 +1,4 @@
-An adaptation defines a set of activity types and states that make up a system model to be simulated by Merlin. To create an adaptation, the merlin-sdk must be included in your Java project. The merlin-sdk JAR file is available in [Artifactory](https://cae-artifactory.jpl.nasa.gov/) at this [location](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-develop.tar.gz).
+An adaptation defines a set of activity types and states that make up a system model to be simulated by Merlin. To create an adaptation, the merlin-sdk must be included in your Java project. The merlin-sdk JAR file is available in [Artifactory](https://cae-artifactory.jpl.nasa.gov/) at this [location](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general/gov/nasa/jpl/aerie/aerie-release-0.3.0.tar.gz). <- *Link must be udpated to 0.4.0 after the release*
 
 Note that to access the download link for the merlin-sdk, you will need to log in to Artifactory. Once downloaded, decompress the file to your desired location. The merlin-sdk.jar file is available under the merlin-sdk folder. 
 Include this JAR as a library in your Java project. Instructions how to include a library in a project for your Java IDE should be easy to find online.
@@ -9,9 +9,9 @@ Every adaptation must provide an adaptation class which satisfies the following:
 1. Use `@Adaptation` annotation on the class, declaring adaptation name and version
 1. Implement the `MerlinAdaptation` interface
 1. Provide activity mappers by implementing the `getActivityMapper()` method
-1. Register states with Merlin by implementing the `newSimulationState()` method
+1. Provide a Querier by implementing the `makeQuerier()` method
 
-Below is an example of an Adaptation class which uses a state model class to encapsulate state data (shown further below):
+Below is an example of an Adaptation class which uses a custom Querier class to define its Querier, which will be discussed later:
 
 
 ### Adaptation Class
@@ -32,46 +32,8 @@ public class ExampleAdaptation implements MerlinAdaptation {
     }
 
     @Override
-    public SimulationState newSimulationState(Instant instant) {
-        return new SimulationState() {
-            StateModel model = new StateModel(instant);
-
-            @Override
-            public void applyInScope(Runnable runnable) {
-                StateModel.modelRef.setWithin(model, runnable::run);
-            }
-
-            @Override
-            public Map<String, State<?>> getStates() {
-                return model.getStateMap();
-            }
-        };
-    }
-}
-```
-
-### State Model Class
-```java
-public class StateModel {
-    private static final Double MAX_BATTERY_CAPACITY = 50000.0;
-
-    public final SettableState<Boolean> heaterPoweredOn = new HeaterPoweredOn();
-    public final CumulativeState.Double batteryCapacity = new CumulativeState.Double("batteryCapacity", MAX_BATTERY_CAPACITY);
-
-    public StateModel(final Instant startTime) {
-        this.heaterPoweredOn.initialize(startTime);
-    }
-
-    public static final DynamicCell<StateModel> modelRef = DynamicCell.inheritableCell();
-    public static StateModel get() {
-        return modelRef.get();
-    }
-
-    public Map<String, State<?>> getStateMap() {
-        return Map.of(
-                "heaterPoweredOn", heaterPoweredOn,
-                "batteryCapacity", batteryCapacity
-                );
+    public <T> Querier<T, ExampleEvent> makeQuerier(final SimulationTimeline<T, BananaEvent> database) {
+        return new ExampleQuerier<>(database);
     }
 }
 ```
