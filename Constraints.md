@@ -32,3 +32,19 @@ ViolableConstraint socConstraint
         .withMessage("Battery Capacity severely low")   
         .withCategory("severe");
 ``` 
+
+## How is a constraint violated?
+If, at any point in the simulation, the behaviors specified by the constraints in the adaptation occur, the constraint has been violated.  A constraint can be violated at multiple times during the simulation.  These times are reported as ranges using windows. 
+
+## Is this related to scheduling?
+No.  A constraint is evaluated after the simulation of the schedule has occurred.
+
+## What happens after a constraint is violated?
+A `ConstraintViolation` object represents a violated `ViolableConstraint`.  The ConstraintViolation has the following information:
+* id
+* name
+* violation message
+* violation category
+* associated state IDs
+* associated activity IDs
+* a list of windows during which the violations occurred 
