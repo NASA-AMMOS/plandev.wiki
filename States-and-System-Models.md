@@ -64,5 +64,11 @@ public enum InstrumentMode { ON, OFF }
 public static final SettableState<InstrumentMode> instrumentState = factory.enumerated("instrumentState", InstrumentMode.OFF);
 ```
 
+### Custom Settable States
+In addition to the pre-defined settable state types, `IndependentStateFactory` provides a `settable()` method to define a custom settable state. This method works similarly to the above factory methods, but it takes an additional parameter, `ParameterMapper<T> mapper`. This method allows adaptation engineers to provide a `ParameterMapper` (documented [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activity-Mappers#parameter-mappers)) to create a settable state of a custom type. The following example demonstrates how to create such a state, assuming the adaptation engineer has defined a `CustomType` class along with a `CustomTypeParameterMapper`:
+```
+public static final SettableState<CustomType> customState = factory.settable("customState", new CustomType(...), new CustomTypeParameterMapper());
+```
+
 ## Using External Models with Merlin
 Not available in Aerie 0.4.
