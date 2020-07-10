@@ -69,6 +69,3 @@ In addition to the pre-defined settable state types, `IndependentStateFactory` p
 ```
 public static final SettableState<CustomType> customState = factory.settable("customState", new CustomType(...), new CustomTypeParameterMapper());
 ```
-
-## Using External Models with Merlin
-Not available in Aerie 0.4.
