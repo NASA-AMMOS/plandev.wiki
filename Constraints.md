@@ -33,7 +33,7 @@ Constraint maxCombinedDataBits = cameraDataBits.whenGreaterThan(1000).and(instru
 ```
 
 ## How should I create a constraint to use in my simulation?
-Constraints are implemented as a `ViolableConstraint` class.  Using a `ViolableConstraint`, additional information such as the constraint id, violation message, category, and name can be captured using builders.  A list of `ViolableConstraints` should be added in to an Adaptation.  One may reuse the file `SampleMissionStates` provided in the `sample-adaptation.states` package as a template by replacing the existing `ViolableConstraint` list with a custom list.  
+Constraints that can be violated during a simulation can be defined using the `ViolableConstraint` class.  In addition to defining a violable condition, the `ViolableConstraint` class includes additional information such as the constraint id, violation message, category, and name.  A list of all `ViolableConstraints` should be included in the states file such that the Querier (seen [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier)) can easily get all `ViolableConstraints` to determine constraint violations for a simulation.  
 An example of a ViolableConstraint:   
 ```
 ViolableConstraint socConstraint  
@@ -45,20 +45,10 @@ ViolableConstraint socConstraint
 ``` 
 
 ## How is a constraint violated?
-If, at any point in the simulation, the behaviors specified by the constraints in the adaptation occur, the constraint has been violated.  A constraint can be violated at multiple times during the simulation.  These times are reported as ranges using windows. 
+If, at any point in the simulation, a violable constraint's condition is met, the constraint has been violated.  A constraint can be violated at multiple times during the simulation.  These times are reported as ranges using windows. 
 
 ## Is this related to scheduling?
 No.  A constraint is evaluated after the both simulation and scheduling has occurred.
 
 ## What happens after a constraint is violated?
-
-_**This section doesn't make sense**_
-
-A `ConstraintViolation` object represents a violated `ViolableConstraint`.  The ConstraintViolation has the following information:
-* id
-* name
-* violation message
-* violation category
-* associated state IDs
-* associated activity IDs
-* a list of windows during which the violations occurred 
+Whereas a `ViolableConstraint` defines a condition that _may_ be violated, a `ConstraintViolation` object is used to represent actual violations of a `ViolableConstraint` for a given simulation. The `ConstraintViolation` class largely contains the same information as a `ViolableConstraint`, with an additional field specifying windows of violation. In fact, a `ConstraintViolation` object can be created by simply passing in a `ViolableConstraint` as well as the list of violation windows.
