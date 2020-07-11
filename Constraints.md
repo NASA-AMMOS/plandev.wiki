@@ -32,6 +32,8 @@ Here is a constraint that specifies that the camera data bits and the instrument
 Constraint maxCombinedDataBits = cameraDataBits.whenGreaterThan(1000).and(instrumentDataBits.whenGreaterThan(1000));
 ```
 
+## What types of behavior can I specify with an Activity based Constraint? 
+
 ## How should I create a constraint to use in my simulation?
 Constraints that can be violated during a simulation can be defined using the `ViolableConstraint` class.  In addition to defining a violable condition, the `ViolableConstraint` class includes additional information such as the constraint id, violation message, category, and name.  A list of all `ViolableConstraints` should be included in the states file such that the Querier (seen [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier)) can easily get all `ViolableConstraints` to determine constraint violations for a simulation.  
 An example of a ViolableConstraint:   
