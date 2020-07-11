@@ -6,7 +6,7 @@ Constraints can be used to specify undesired behavior.  These constraints can be
 * a list of windows representing the times during which violations occurred
 
 ## What types of behavior can I specify with a State based Constraint? 
-States have built in convenience methods that you can use to specify constraints.  These methods provide the following queries about a state's value
+States have built in convenience methods that you can use to specify constraints.  These methods provide the following queries about a state's value:
 * less than
 * greater than
 * less than or equal to
@@ -32,7 +32,8 @@ Here is a constraint that specifies that the camera data bits and the instrument
 Constraint maxCombinedDataBits = cameraDataBits.whenGreaterThan(1000).and(instrumentDataBits.whenGreaterThan(1000));
 ```
 
-## What types of behavior can I specify with an Activity based Constraint? 
+## What types of behavior can I specify with an Activity based Constraint?
+...tbd convenience methods for activity constraints
 
 ## How should I create a constraint to use in my simulation?
 Constraints that can be violated during a simulation can be defined using the `ViolableConstraint` class.  In addition to defining a violable condition, the `ViolableConstraint` class includes additional information such as the constraint id, violation message, category, and name.  A list of all `ViolableConstraints` should be included in the states file such that the Querier (seen [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier)) can easily get all `ViolableConstraints` to determine constraint violations for a simulation.  
