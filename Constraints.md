@@ -17,13 +17,13 @@ A well configured IDE can help with discovery (via autocompletion) of the differ
 
 For example, the following constraint, when evaluated, will capture the windows during which the `instrumentDataBits` state had a value greater than `100000.0`:  
 ```
-ConsumableState instrumentDataBits = factory.createConsumableState("instrumentData", 0.0);   
+DoubleState instrumentDataBits = factory.cumulative("instrumentData", 0.0);   
 Constraint maxData = instrumentDataBits.whenGreaterThan(100000.0);
 ```
 
-One can compose complex constraint queries by using `.and` and `.or` on a Constraint type.  The following example deomnstrates a constraint which captures a range of prohibited values.  
+One can compose complex constraint queries by using `.and` and `.or` on a Constraint type.  The following example demonstrates a constraint which captures a range of prohibited values.  
 ```
-ConsumableState batteryCapacity = factory.createConsumableState("batteryCapacity", 100);  
+DoubleState batteryCapacity = factory.cumulative("batteryCapacity", 100);  
 Constraint capacityWarningRange = batteryCapacity.whenGreaterThan(30.0).and(batteryCapacity.whenLessThanOrEqualTo(50.0));
 ```
 
