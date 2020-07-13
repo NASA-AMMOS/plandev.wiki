@@ -1,5 +1,7 @@
 Falcon editor is a web-based [Visual Studio Code](https://code.visualstudio.com/) (VS Code) text editor that supports sequence command code completion, error diagnostics, tooltips, syntax highlighting, snippets, bracket-matching, auto-indentation, and [many more](https://code.visualstudio.com/docs/editor/whyvscode) robust features.
 
+## Basic Usage
+
 The editor can be integrated with mission SEQGEN adaptations by adding an SMF file to the editor workspace. The editor will parse this file and use it to validate sequences. The editor also outputs sequences in both the SASF and SATF formats, which can be ingested by SEQGEN to create an SSF file. In Figure 1 below, the SMF file can be seen in the workspace. As users start typing valid command stems, an autocomplete popover appears, filtering and listing all commands starting with that stem.
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%207.png)  
@@ -10,12 +12,17 @@ Additionally, Figure 2 shows the support for real-time sequence validation as us
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%208.png)  
 *Figure 2: Hinting and linting of wrong parameter names for a command. Similar tooltip error messages will be shown for wrong parameter types and ranges.*
 
+## Git Integration
 All the files created in this application live on the installation machine at the moment. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git user guide](https://code.visualstudio.com/docs/editor/versioncontrol). 
+
+## Source Explorer
 
 Users can easily create, delete, rename files and folders as shown below in Figure 3. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%209.png)  
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%2010.png)  
 *Figure 3: To create files and folders use the icons shown at the upper right corner of the first image. To rename any file or folder double click on the name, which will turn name field into an input box.*
+
+## SEQGEN Integration
 
 To invoke SEQGEN users need to click a button that shows up at the bottom of the Falcon editor window that says “run Seqgen”. Note that the button will only show up if SEQGEN is installed on the machine that the editor is installed on. After running SEGEN, the SSF file will be added to the editor workspace. If the workspace is a Git repository then the output files will be added to the repo as changed files but not as commits. To push them to the repo, users need to do a commit and push.
