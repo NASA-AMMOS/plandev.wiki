@@ -20,9 +20,11 @@ All files in the workspace live on the editor installation machine. However, the
 
 Users can create, delete, and rename files and directories via the file explorer. For a more detailed explanation   see the [VS Code Explorer documentation](https://code.visualstudio.com/docs/getstarted/userinterface#_explorer).
 
-![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%209.png)  
+![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%209.png) 
+*Figure 3: To create files and folders use the icons shown at the upper right corner of the explorer.*
+ 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%2010.png)  
-*Figure 3: To create files and folders use the icons shown at the upper right corner of the first image. To rename any file or folder double click on the name, which will turn name field into an input box.*
+*Figure 4: To rename any file or folder double click on the name, which will turn name field into an input box.*
 
 ## SEQGEN Integration
 
