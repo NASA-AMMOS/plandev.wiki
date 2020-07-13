@@ -10,7 +10,7 @@ The editor can be integrated with mission SEQGEN adaptations by adding an SMF fi
 Additionally, Figure 2 shows the support for real-time sequence validation as users type commands. For wrong command stems, missing parameters, or wrong parameter names, the incorrect area will be underlined in red and an error message tooltip will be displayed upon hover.
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%208.png)  
-*Figure 2: Hinting and linting of wrong parameter names for a command. Similar tooltip error messages will be shown for wrong parameter types and ranges.*
+*Figure 2: Error diagnostics of incorrect parameter names for a command.*
 
 ## Git Integration
 All the files created in this application live on the installation machine at the moment. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git documentation](https://code.visualstudio.com/docs/editor/versioncontrol#_git-support). 
