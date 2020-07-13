@@ -13,7 +13,7 @@ Additionally, Figure 2 shows the support for real-time sequence validation as us
 *Figure 2: Hinting and linting of wrong parameter names for a command. Similar tooltip error messages will be shown for wrong parameter types and ranges.*
 
 ## Git Integration
-All the files created in this application live on the installation machine at the moment. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git user guide](https://code.visualstudio.com/docs/editor/versioncontrol). 
+All the files created in this application live on the installation machine at the moment. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git documentation](https://code.visualstudio.com/docs/editor/versioncontrol#_git-support). 
 
 ## Source Explorer
 
