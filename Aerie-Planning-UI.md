@@ -17,7 +17,7 @@ To navigate to the [plans page](https://aerie-develop.jpl.nasa.gov/#/plans), cli
 Existing plans are listed in the table on the right. Use right click on the table to reveal a drop down menu to delete and view plans. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%203.png)
-*Figure 2: Create plans and view existing plans.*
+*Figure 2: Create plans, and view existing plans.*
 
 ## View and Edit Plans
 
