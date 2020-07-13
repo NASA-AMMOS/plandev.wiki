@@ -14,7 +14,7 @@ For example, if the adaptation is defined in code as
 ## Creating Plans 
 
 To navigate to the [plans page](https://aerie-develop.jpl.nasa.gov/#/plans), click the `Plans` icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A start and end date has to be specified to create a plan.
-Existing plans are listed in the table on the right. In the future there will be search and filter capabilities to facilitate finding plans. Use right click on the table to reveal a drop down menu to delete and view plans. 
+Existing plans are listed in the table on the right. Use right click on the table to reveal a drop down menu to delete and view plans. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%203.png)
 *Figure 2 - Create plans and view existing plans.*
