@@ -18,7 +18,7 @@ All files in the workspace live on the editor installation machine. However, the
 
 ## File Explorer
 
-Users can easily create, delete, and rename files and directories via the file [explorer](https://code.visualstudio.com/docs/getstarted/userinterface#_explorer).
+Users can create, delete, and rename files and directories via the file explorer. For a more detailed explanation   see the [VS Code Explorer documentation](https://code.visualstudio.com/docs/getstarted/userinterface#_explorer).
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%209.png)  
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%2010.png)  
