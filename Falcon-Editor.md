@@ -13,11 +13,12 @@ Additionally, Figure 2 shows the support for real-time sequence validation as us
 *Figure 2: Error diagnostics of incorrect parameter names for a command.*
 
 ## Git Integration
-All the files created in this application live on the installation machine at the moment. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git documentation](https://code.visualstudio.com/docs/editor/versioncontrol#_git-support). 
 
-## Source Explorer
+All files in the workspace live on the editor installation machine. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git documentation](https://code.visualstudio.com/docs/editor/versioncontrol#_git-support). 
 
-Users can easily create, delete, rename files and folders as shown below in Figure 3. 
+## File Explorer
+
+Users can easily create, delete, and rename files and directories via the file [explorer](https://code.visualstudio.com/docs/getstarted/userinterface#_explorer).
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%209.png)  
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%2010.png)  
