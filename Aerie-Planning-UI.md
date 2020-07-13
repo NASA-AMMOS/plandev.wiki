@@ -44,3 +44,5 @@ Aerie UI provides a flexible arrangement where users can hide any of these panel
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%206.png)
 *Figure 5: The bottom panels are dragged to the top edge completely leaving only one panels in view.*
+
+Note that all the default panels outlined here can be configured and changed based on the needs of a mission. You can read about how to do that in the [UI Configurability](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability) documentation.
