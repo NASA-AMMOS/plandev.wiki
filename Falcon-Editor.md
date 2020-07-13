@@ -1,4 +1,4 @@
-Falcon editor is a web-based [Visual Studio Code](https://code.visualstudio.com/) (VS Code) text editor that supports sequence command code completion, error diagnostics, tooltips, syntax highlighting, snippets, bracket-matching, auto-indentation, and [many more](https://code.visualstudio.com/docs/editor/whyvscode) robust features.
+Falcon editor is a web-based [Visual Studio Code](https://code.visualstudio.com/) (VS Code) text editor that supports code completion, error diagnostics, tooltips, syntax highlighting, snippets, bracket-matching, auto-indentation, and [many more](https://code.visualstudio.com/docs/editor/whyvscode) robust features.
 
 ## Installation
 
