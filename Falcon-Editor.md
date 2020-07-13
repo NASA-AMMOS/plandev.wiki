@@ -6,7 +6,7 @@ The editor needs to be installed on a machine for each user in their home direct
 
 ## Basic Usage
 
-The editor can be integrated with mission SEQGEN adaptations by adding an SMF file to the editor [workspace](https://code.visualstudio.com/docs/editor/multi-root-workspaces). The editor parses this file and uses it to validate sequences. The editor also outputs sequences in both the SASF and SATF formats, which can be ingested by SEQGEN to create an SSF file. In Figure 1 below, the SMF file can be seen in the workspace. As users start typing valid command stems, an autocomplete popover appears, filtering and listing all commands starting with that stem.
+The editor can be integrated with mission SEQGEN adaptations by adding an SMF file to the editor [workspace](https://code.visualstudio.com/docs/editor/multi-root-workspaces). The editor parses SMF files in the workspace and uses them to validate sequences. The editor also outputs sequences in both the SASF and SATF formats, which can be ingested by SEQGEN to create an SSF file. In Figure 1 below, the SMF file can be seen in the workspace. As users start typing valid command stems, an autocomplete popover appears, filtering and listing all commands starting with that stem.
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%207.png)  
 *Figure 1: Code completion of commands based on SMF file in the workspace.*
