@@ -3,20 +3,21 @@ https://aerie-develop.jpl.nasa.gov
 
 ## Uploading Adaptations
 
-Adaptations can be uploaded to the adaptation service through the UI. To navigate to the [adaptations page](https://aerie-develop.jpl.nasa.gov/#/adaptations), click  the `Adaptations` icon on the navigation bar on the left. Once an [adaptation jar](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation) is prepared, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match (in case and form) the name and version specified in the adaptation. 
+Adaptations can be uploaded to the adaptation service through the UI. To navigate to the [adaptations page](https://aerie-develop.jpl.nasa.gov/#/adaptations), click  the `Adaptations` icon on the on the left navigation bar. Once an [adaptation jar](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation) is prepared, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match (in case and form) the name and version specified in the adaptation. 
 
 For example, if the adaptation is defined in code as  
 `@Adaptation(​​name=​"Banananation", v​ersion​="0.0.1")`, then the name field must be entered as `Banananation` and the version as `0.0.1`. Once the adaptation is uploaded it will be listed in the table shown in Figure 1. Adaptations can be deleted from this table using the context menu by right clicking on the adaptation. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%202.png)  
-*Figure 1: UI for creating new adaptations, and viewing a list of existing adaptations available in the adaptation service.*
+*Figure 1: UI for creating new adaptations, and viewing a table of existing adaptations available in the adaptation service.*
 
-## Create Plans 
-To navigate to the planning section, click on the top icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A start and end date has to be specified to create a plan.
-Existing plans are listed on the plan list view. In the future there will be search and filter capabilities to facilitate finding plans. Use right click to reveal a drop down menu to delete and view plans. 
+## Creating Plans 
+
+To navigate to the [plans page](https://aerie-develop.jpl.nasa.gov/#/plans), click the `Plans` icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A start and end date has to be specified to create a plan.
+Existing plans are listed in the table on the right. In the future there will be search and filter capabilities to facilitate finding plans. Use right click on the table to reveal a drop down menu to delete and view plans. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%203.png)
-Figure 2 - Create plans and view existing plans. 
+*Figure 2 - Create plans and view existing plans.*
 
 ## View and Edit Plans
 
