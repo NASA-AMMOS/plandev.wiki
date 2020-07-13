@@ -9,11 +9,11 @@ For example, if the adaptation is defined in code as
 `@Adaptation(​​name=​"Banananation", v​ersion​="0.0.1")`, then the name field must be entered as `Banananation` and the version as `0.0.1`. Once the adaptation is uploaded it will be listed in the table shown in Figure 1. Adaptations can be deleted from this table using the context menu by right clicking on the adaptation. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%202.png)  
-*Figure 1: UI for creating new adaptations, and viewing a table of existing adaptations available in the adaptation service.*
+*Figure 1: Upload adaptations, and view existing adaptations.*
 
 ## Creating Plans 
 
-To navigate to the [plans page](https://aerie-develop.jpl.nasa.gov/#/plans), click the `Plans` icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A start and end date has to be specified to create a plan.
+To navigate to the [plans page](https://aerie-develop.jpl.nasa.gov/#/plans), click the `Plans` icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A `start` and `end` date has to be specified to create a plan.
 Existing plans are listed in the table on the right. Use right click on the table to reveal a drop down menu to delete and view plans. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%203.png)
