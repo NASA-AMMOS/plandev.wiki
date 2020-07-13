@@ -1,7 +1,7 @@
 Once Aerie services are installed on a mission server the Aerie planning web application will be available, which provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of the UI available at:  
 https://aerie-develop.jpl.nasa.gov
 
-## Upload Adaptations
+## Uploading Adaptations
 
 Adaptations can be uploaded to the adaptation service through the UI. To navigate to the [adaptations page](https://aerie-develop.jpl.nasa.gov/#/adaptations), click  the `Adaptations` icon on the navigation bar on the left. Once an [adaptation jar](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation) is prepared, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match (in case and form) the name and version specified in the adaptation. 
 
