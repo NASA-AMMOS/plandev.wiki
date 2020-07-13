@@ -43,5 +43,3 @@ Aerie UI provides a flexible arrangement where users can hide any of these panel
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%206.png)
 *Figure 5: The bottom panels are dragged to the top edge completely leaving only one panels in view.*
-	
-Note that the existing planning UI is missing key information including but not limited to activity decomposition, activity constraints, global plan constraints, and scheduling rules. Once the Aerie backend provides mature simulation and scheduling capabilities, these UI elements will be revisited.
