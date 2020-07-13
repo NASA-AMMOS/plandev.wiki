@@ -5,7 +5,7 @@ Falcon editor is a web-based [Visual Studio Code](https://code.visualstudio.com/
 The editor can be integrated with mission SEQGEN adaptations by adding an SMF file to the editor workspace. The editor will parse this file and use it to validate sequences. The editor also outputs sequences in both the SASF and SATF formats, which can be ingested by SEQGEN to create an SSF file. In Figure 1 below, the SMF file can be seen in the workspace. As users start typing valid command stems, an autocomplete popover appears, filtering and listing all commands starting with that stem.
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%207.png)  
-*Figure 1: Auto completion of commands based on SMF file uploaded to the workspace.*
+*Figure 1: Auto completion of commands based on SMF file in the workspace.*
 
 Additionally, Figure 2 shows the support for real-time sequence validation as users type commands. For wrong command stems, missing parameters, or wrong parameter names, the incorrect area will be underlined in red and an error message tooltip will be displayed upon hover.
 
