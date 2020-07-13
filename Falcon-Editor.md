@@ -1,5 +1,9 @@
 Falcon editor is a web-based [Visual Studio Code](https://code.visualstudio.com/) (VS Code) text editor that supports sequence command code completion, error diagnostics, tooltips, syntax highlighting, snippets, bracket-matching, auto-indentation, and [many more](https://code.visualstudio.com/docs/editor/whyvscode) robust features.
 
+## Installation
+
+The editor needs to be installed on a machine for each user in their home directory. This ensures the users files are available for editing in the file explorer and are not exposed to other users on the system. You can find more complete installation instructions [here](https://github.jpl.nasa.gov/Aerie/aerie-editor/blob/develop/README.md).
+
 ## Basic Usage
 
 The editor can be integrated with mission SEQGEN adaptations by adding an SMF file to the editor workspace. The editor will parse this file and use it to validate sequences. The editor also outputs sequences in both the SASF and SATF formats, which can be ingested by SEQGEN to create an SSF file. In Figure 1 below, the SMF file can be seen in the workspace. As users start typing valid command stems, an autocomplete popover appears, filtering and listing all commands starting with that stem.
