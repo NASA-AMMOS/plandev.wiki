@@ -21,25 +21,26 @@ Existing plans are listed in the table on the right. Use right click on the tabl
 
 ## View and Edit Plans
 
-Once a user clicks on an existing plan, they can view contents, add remove activity instances, edit activity instance parameters in the plan. Plan view is split into the following four panels:
-* Plan schedule visualization
-* Plan Simulation visualization
-* Activity Instances list 
-* Side menu containing
-* Activity Dictionary
-* Activity instance details 
+Once a user clicks on an existing plan, they can view contents, add/remove activity instances, and edit activity instance parameters. The plan view is split into the following default panels:
 
-In the side menu panel, the activity dictionary is displayed. Once a type or instance is selected, users can view details such as metadata and parameters by turning the arrow keys down. Activities can be dragged into the timeline from the activity dictionary. Once instances are added they will appear in the Activity Instances list panel. 
+* Schedule Visualization
+* Simulation Visualization
+* Activity Instances Table 
+* Side drawer containing:
+  * Activity Dictionary
+  * Activity Instance Details 
+
+In the default side drawer the activity dictionary is displayed. Once a type or instance is selected, users can view details such as metadata and parameters by moving the arrow keys down. Activities can be dragged into the timeline from the activity dictionary. Once instances are added they will appear in the Activity Instances Table panel.
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%204.png)
 *Figure 3: Default panels.*
 
-When a user clicks on an activity instance in the plan, the form to update activity parameters and start time will appear on the rightmost panel as shown in figure 5. Users can use this form view to remove instances from the plan. 
+When a user clicks on an activity instance in the plan, the form to update activity parameters and start time will appear on the right drawer as shown in Figure 4. Users can use this form view to remove instances from the plan. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%205.png)
-*Figure 4: When an activity instance in plan is selected, its details will appear in the right panel.*
+*Figure 4: When an activity instance in plan is selected, its details will appear in the right drawer.*
 
-Aerie UI provides a flexible arrangement where users can hide any of these panels by simply dragging dividers vertically. In Figure 6 this feature of the UI is illustrated. 
+Aerie UI provides a flexible arrangement where users can hide any of these panels by simply dragging dividers vertically. In Figure 5 this feature of the UI is illustrated. 
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%206.png)
 *Figure 5: The bottom panels are dragged to the top edge completely leaving only one panels in view.*
