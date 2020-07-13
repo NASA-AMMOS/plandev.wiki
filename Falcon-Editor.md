@@ -20,12 +20,12 @@ Additionally, Figure 2 shows the support for real-time sequence validation as us
 
 All files in the workspace live on the editor installation machine. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git](https://code.visualstudio.com/docs/editor/versioncontrol#_git-support) documentation. 
 
-## File Explorer
+## Explorer
 
-Users can create, delete, and rename files and directories via the file explorer. For a more detailed explanation   see the [VS Code Explorer](https://code.visualstudio.com/docs/getstarted/userinterface#_explorer) documentation.
+Users can create, delete, and rename files and directories via the Explorer. For a more detailed explanation   see the [VS Code Explorer](https://code.visualstudio.com/docs/getstarted/userinterface#_explorer) documentation.
 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%209.png) 
-*Figure 3: To create files and folders use the icons shown at the upper right corner of the explorer.*
+*Figure 3: To create files and folders use the icons shown at the upper right corner of the Explorer.*
  
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%2010.png)  
 *Figure 4: To rename any file or folder double click on the name, which will turn name field into an input box.*
