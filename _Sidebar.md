@@ -11,7 +11,7 @@
   * [Merlin Activity Plans](https://github.jpl.nasa.gov/MPS/aerie/wiki/Merlin-Activity-Plans)
   * [Aerie Command Line Interface](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Command-Line-Interface)
   * [Aerie Planning UI](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Planning-UI)
-  * [Falcon Editor](https://github.jpl.nasa.gov/MPS/aerie/wiki/Falcon-Sequence-Editor)
+  * [Falcon Editor](https://github.jpl.nasa.gov/MPS/aerie/wiki/Falcon-Editor)
   * [User Guide Appendix](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide-Appendix)
   * [UI Configurability](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability)
 
