@@ -11,10 +11,10 @@ Viewable at (must be logged-in)
 **Docker Containers**
 
 ```
-docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie/adaptation/release-0.3.0
-docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie/plan/release-0.3.0
-docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie-apollo/release-0.3.0
-docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie-ui/release-0.3.0
+docker-release-local/gov/nasa/jpl/aerie/adaptation/release-0.3.0
+docker-release-local/gov/nasa/jpl/aerie/plan/release-0.3.0
+docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.3.0
+docker-release-local/gov/nasa/jpl/aerie-ui/release-0.3.0
 ```
 **JARs**
 
