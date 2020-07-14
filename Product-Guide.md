@@ -66,24 +66,24 @@ This product is using Docker containers to run the application. There are total 
 Aerie software does not have any environment variables at this point in time. 
 		
 ## Network Communications
-The following ports are required for the application to run. The ports can be changed inside docker-compose.yaml file. Note in docker-compose file, there is an entry for each docker container which is called Port. The number that is needed to change is the first port number. The second number represents the port number within the container itself.  An example of this would be ports: ["8080:80"]. The number that needs to be changed is the first port which is 8080. 
+The Aerie deployment configures the port numbers for each container via docker-compose. The port numbers must match those declared within the services' config.json. In a large majority of Aerie deployments no change to these port numbers will be needed, nor should one be made. The only port number that might be desired to change is the Aerie-UI port (8080). in this case the number to change is the first port number of the pair [XXXX:XXXX]. The second number represents the port number within the container itself.  An example of this would be ports: ["8080:80"]. The number that needs to be changed is the first port which is 8080. 
 
 ## Environment Variables
 Port Type | Default Port Number | Description
 --- | --- | ---
 TCP | 8080 | UI Port
-TCP | 27182 | Adaptation
-TCP | 27183 | Plan
 
 ## Administration Procedures
-Aerie is architected and orchestrated in Docker environment. Each of the software components are packaged and run in an isolated Docker Container independently from another. Currently, we have five docker containers for Aerie. 
-- Aerie-UI: Hosts the web application and communicated via REST API with Adaptation and Plan Docker Containers. 
+Aerie is orchestrated as a set of Docker containers. Each of the software components are packaged and run in an isolated docker container independently from one another. There exists seven docker containers: 
+- Aerie-UI: Hosts the web application and communicates with Aerie via the GraphQL Apollo Server. 
+- Aerie-Apollo: The GraphQL Apollo Server which functions as the Aerie API Gateway against which clients can submit GraphQL queries and mutations. 
 - Adaptation: Handles all the logic and functionality for the model Adaptation for activity planning.
 - Adaptation-mongo: Holds the data for Adaptation container.
 - Plan: Handles all the logic and functionality for activity planning. 
 - Plan-mongo: Holds the data for Plan container.
+- RabbitMQ: The Aerie services' message bus message exchange instance.
 
-The main three Docker Containers, Aerie-UI, Adaptation and Plan communicate to each other via rest API with the ports specified in the Docker Compose file. The database containers, Adaptation-mongo and Plan-mongo are isolated to only with the respected container, Adaptation or Plan.
+The Adaptation, Plan, and Apollo servers communicate to each other via a REST API (internal to Aerie) with the ports specified in the docker-compose file. The database containers, Adaptation-mongo and Plan-mongo are isolated to connect only with their respective service container (Adaptation or Plan).
 
 # Product Support
 
