@@ -6,7 +6,7 @@ Installation instructions are found in the Aerie repository at [Deployment Docum
 ## Current Release
 
 Viewable at (must be logged-in)
-[Artifactory Aerie repository](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/ammos/mpsa/aerie)
+[Artifactory Aerie repository](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie)
 
 **Docker Containers**
 
@@ -18,11 +18,11 @@ docker-release-local/gov/nasa/jpl/aerie-ui/release-0.3.0
 ```
 **JARs**
 
-```general/gov/nasa/jpl/ammos/mpsa/aerie/aerie-release-0.3.0.tar.gz```
+```general/gov/nasa/jpl/aerie/aerie-release-0.3.0.tar.gz```
 
 **Example Docker-Compose** file (not part of release, recently added to develop)
 
-```general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-docker-compose.tar.gz```
+```general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz```
 
 # System Requirements
 ## Software Requirements 
