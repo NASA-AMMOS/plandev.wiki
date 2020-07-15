@@ -37,9 +37,31 @@ For example, consider the adaptation includes the following states and activitie
 
 All of the following are examples of `Atomic Constraints`:
 * `batterySOC` below 30
-* `distnaceFromSun` less than 0.5
+* `distanceFromSun` less than 0.5
 * `cameraStatus` is `on`
 * `downlinkData` is occurring
+
+### Behavior Specified by Atomic Constraints
+The evaluation of a constraint can be thought of as the answer to the following query: when in the schedule does this behavior occur? The type of behavior in question is specified by the adapter. Depending on the object being referenced by the `Atomic Constraint`, there are different types of behavior that can be expressed.
+
+There are different types of queries that an `Atomic Constraint` can be used to answer depending on the object the `Atomic Constraint` is referencing.
+#### States
+A `State` has built in convenience methods that can be used to specify constraints. These following methods provide the following queries about a state's value.  A well configured IDE can help with discovery (via autocompletion) of the different constraint query methods available.
+
+* `whenLessThan(Double x)`
+* `whenGreaterThan(Double x)`
+* `whenLessThanOrEqualTo(Double x)`
+* `whenGreaterThanOrEqualTo(Double x)`
+* `whenEqualWithin(Double x, Double tolerance)`
+
+Adapters can also specify their own condition:
+* `when(Predicate<Double> condition)`
+
+For example, an adapter could create a constraint that, when evaluated, will provide the windows during which the battery state of charge is below 30% with the following code:
+```Constraint socMin = batterySOC.whenLessThan(30);```
+
+Alternatively, an adapter could chose not to use the convenience methods and supply their own lambda:
+```Constraint socMin = batterySOC.when(x -> x < 30);```
 
 ### The Evaluation of Atomic Constraints & Windows
 A constraint is evaluated against the schedule that is produced by a simulation. The schedule describes the simulated effects of activities, and captures when activity instances started and ended and and how the value represented by a state changes over time. When an atomic constraint is evaluated, it is evaluated over the entire duration of a schedule. In other words, the constraint will be evaluated from time t=0, or the beginning of the plan, to time t=schedule end. 
