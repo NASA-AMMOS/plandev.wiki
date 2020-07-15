@@ -1,6 +1,7 @@
 1. _**Try and have section titles that are not questions. For those which are questions maybe create a Constraints FAQ section at the end of this**_
 2. _**Remove any use of personal pronouns**_
-3. _**We must try to approach documentation as writing a detailed guidebook/cookbook. We need to think of this material through the eyes and level of understanding of a JPL intern new to Planning. As such we need to offer more description and hand holding. We need to help people learn how to reason about Constraints in an Aerie fashion.**_
+3. _**Let's use lists and other devices to conceptually break up content. If you find yourself writing multiple paragraphs of detail, let's flag this as needing a diagram or some sort of visual aid in the future.**_
+4. _**We must try to approach documentation as writing a detailed guidebook/cookbook. We need to think of this material through the eyes and level of understanding of a JPL intern new to Planning. As such we need to offer more description and hand holding. We need to help people learn how to reason about Constraints in an Aerie fashion.**_
 
 ## Constraints
 Constraints can be used to specify undesired behavior. These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has the following information: 
