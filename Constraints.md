@@ -16,36 +16,31 @@ For example, the mission a user is working on may mandate that the battery state
 
 ## Defining Constraints
 _**Can we expand this description of how constraints are composed, the various options, descriptions of each of the logical operators, how compound/complex constraints are composed of windows. I think this will really help users understand how what they are composing are going to be reasoned about/evaluated.**_
+### Introduction
+Constraints can be uesd to express simple undesired behavior, such as the following:   
+```The battery state of charge should be above 30% of its full capacity at all times.```
+
+They can also be used to express more complicated undesired behavior, such as the following:   
+```When the S/C is less than 0.5AU from the Sun, the maximum rate in the x direction cannot exceed 2mrad/sec, the camera instrument must be off, and a downlink activity should not occur.```
+
+This section describes how to represent these types of behavior using the tools in the Merlin-SDK.
+
+### Atomic Constraints
+`Atomic Constraints` are constraints that describe the behavior of one State or one Activity. These constraints can be used as building blocks to create `Compound Constraints`. Alternatively, `Atomic Constraints` can be thought of as constraints that can not be "broken down" any further. 
+
+For example, consider the adaptation includes the following states and activities:
+* `batterySOC`: a `State` that represents battery state of charge as a percentage
+* `distanceFromSun`: a `State` represents the S/C distance from the sun in AU
+* `cameraStatus`: a `State` that represents the camera status as an enum with the following values: `on, off, standby`
+* `downlinkData`: an `Activity` that represents the downlink of data from the S/C
+
+
+All of the following are examples of `Atomic Constraints`:
+* `batterySOC` below 30
+* `distnaceFromSun` less than 0.5
+* `cameraStatus` is `on`
+* `downlinkData` is occurring
  
-States have built in convenience methods that you can use to specify constraints.  These methods provide the following queries about a state's value:
-* less than
-* greater than
-* less than or equal to
-* greater than or equal to
-* equal to a certain value 
-
-A well configured IDE can help with discovery (via autocompletion) of the different constraint query methods available.
-
-For example, the following constraint, when evaluated, will capture the windows during which the `instrumentDataBits` state had a value greater than `100000.0`:  
-```
-DoubleState instrumentDataBits = factory.cumulative("instrumentData", 0.0);   
-Constraint maxData = instrumentDataBits.whenGreaterThan(100000.0);
-```
-
-One can compose complex constraint queries by using `.and` and `.or` on a Constraint type.  The following example demonstrates a constraint which captures a range of prohibited values.  
-_We need to explain in more detail examples such as the following_
-```
-DoubleState batteryCapacity = factory.cumulative("batteryCapacity", 100);  
-Constraint capacityWarningRange = batteryCapacity.whenGreaterThan(30.0).and(batteryCapacity.whenLessThanOrEqualTo(50.0));
-```
-
-Here is a constraint that specifies that the camera data bits and the instrument data bits cannot both be greater than `1000`.
-```
-Constraint maxCombinedDataBits = cameraDataBits.whenGreaterThan(1000).and(instrumentDataBits.whenGreaterThan(1000));
-```
-
-## What types of behavior can I specify with an Activity based Constraint?
-...tbd convenience methods for activity constraints
 
 ## How should I create a constraint to use in my simulation?
 Constraints that can be violated during a simulation can be defined using the `ViolableConstraint` class.  In addition to defining a violable condition, the `ViolableConstraint` class includes additional information such as the constraint id, violation message, category, and name.  A list of all `ViolableConstraints` should be included in the states file such that the Querier (seen [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier)) can easily get all `ViolableConstraints` to determine constraint violations for a simulation.  
