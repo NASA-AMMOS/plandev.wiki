@@ -1,6 +1,6 @@
 1. _Try and have section titles that are not questions. For those which are questions maybe create a Constraints FAQ section at the end of this_
 2. _Remove any use of personal pronouns_
-3. _We must try to approach documentation as writing a detailed guidebook/cookbook. We need to thing of this material through the eyes and understanding of a JPL intern new to Planning. Let's offer more description.
+3. _We must try to approach documentation as writing a detailed guidebook/cookbook. We need to thing of this material through the eyes and understanding of a JPL intern new to Planning. Let's offer more description._
 
 ## Constraints
 Constraints can be used to specify undesired behavior. These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has the following information: 
