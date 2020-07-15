@@ -5,10 +5,10 @@
 
 ## Constraints
 Constraints can be used to specify undesired behavior. These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has the following information: 
-* constraint name
-* constraint id, 
-* constraint violation message, 
-* a list of windows representing the times during which violations occurred
+* constraint name - a user provided name
+* constraint id - a user provided id 
+* constraint violation message - a user provided message the should describe the violation that occurred
+* a list of windows representing the times during which violations occurred - this list is a result of constraint evaluation
 
 ## Defining Constraints
 _**Can we expand this description of how constraints are composed, the various options, descriptions of each of the logical operators, how compound/complex constraints are composed of windows. I think this will really help users understand how what they are composing are going to be reasoned about/evaluated.**_
