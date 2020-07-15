@@ -4,11 +4,15 @@
 4. _**We must try to approach documentation as writing a detailed guidebook/cookbook. We need to think of this material through the eyes and level of understanding of a JPL intern new to Planning. As such we need to offer more description and hand holding. We need to help people learn how to reason about Constraints in an Aerie fashion.**_
 
 ## Constraints
-Constraints can be used to specify undesired behavior. These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has the following information: 
+Constraints can be used to specify undesired behavior. These constraints can be expressed in relation to a `State` or an `Activity`. At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints. A constraint is violated if the behavior it specifies occurs.
+
+The results of an execution of a simulation will include a list of constraint violations.  Constraint violations can be reviewed in the UI. A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has the following information: 
 * constraint name - a user provided name
 * constraint id - a user provided id 
 * constraint violation message - a user provided message the should describe the violation that occurred
 * a list of windows representing the times during which violations occurred - this list is a result of constraint evaluation
+
+For example, the mission a user is working on may mandate that the battery state of charge for the spacecraft should never be less than 30% of its full charge. In this case, the adapter can represent this unwanted behavior with a constraint. They can provide information such as the name of the constraint, the id, and the violation message. After simulation, the adapter can review the UI to see if when the battery state of charge dips below 30% in their plan.
 
 ## Defining Constraints
 _**Can we expand this description of how constraints are composed, the various options, descriptions of each of the logical operators, how compound/complex constraints are composed of windows. I think this will really help users understand how what they are composing are going to be reasoned about/evaluated.**_
