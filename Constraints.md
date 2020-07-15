@@ -1,11 +1,17 @@
+1. _Try and have section titles that are not questions. For those which are questions maybe create a Constraints FAQ section at the end of this_
+2. _Remove any use of personal pronouns_
+3. _We must try to approach documentation as writing a detailed guidebook/cookbook. We need to thing of this material through the eyes and understanding of a JPL intern new to Planning. Let's offer more description.
+
 ## Constraints
-Constraints can be used to specify undesired behavior.  These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has the following information: 
+Constraints can be used to specify undesired behavior. These constraints can be expressed in relation to a `State` or an `Activity`.  At the end of the execution of a simulation, the results of the simulation will be used to evaluate the constraints.  A constraint is violated if the behavior it specifies occurs.  The execution of a simulation will result in a list of constraint violations.  A constraint violation is represented by a `ConstraintViolation` type in the Merlin-SDK, and has the following information: 
 * constraint name
 * constraint id, 
 * constraint violation message, 
 * a list of windows representing the times during which violations occurred
 
-## What types of behavior can I specify with a State based Constraint? 
+## Defining Constraints
+_Can we expand this description of how constraints are composed, the various options, descriptions of each of the logical operators, how compound/complex constraints are composed of windows. I think this will really help users understand how what they are composing are going to be reasoned about/evaluated._
+ 
 States have built in convenience methods that you can use to specify constraints.  These methods provide the following queries about a state's value:
 * less than
 * greater than
@@ -22,6 +28,7 @@ Constraint maxData = instrumentDataBits.whenGreaterThan(100000.0);
 ```
 
 One can compose complex constraint queries by using `.and` and `.or` on a Constraint type.  The following example demonstrates a constraint which captures a range of prohibited values.  
+_We need to explain in more detail examples such as the following_
 ```
 DoubleState batteryCapacity = factory.cumulative("batteryCapacity", 100);  
 Constraint capacityWarningRange = batteryCapacity.whenGreaterThan(30.0).and(batteryCapacity.whenLessThanOrEqualTo(50.0));
