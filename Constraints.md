@@ -40,7 +40,13 @@ All of the following are examples of `Atomic Constraints`:
 * `distnaceFromSun` less than 0.5
 * `cameraStatus` is `on`
 * `downlinkData` is occurring
- 
+
+### The Evaluation of Atomic Constraints & Windows
+A constraint is evaluated against the schedule that is produced by a simulation. The schedule describes the simulated effects of activities, and captures when activity instances started and ended and and how the value represented by a state changes over time. When an atomic constraint is evaluated, it is evaluated over the entire duration of a schedule. In other words, the constraint will be evaluated from time t=0, or the beginning of the plan, to time t=schedule end. 
+
+The violation of a constraint is captured by a `Window`.  A `Window` is a Merlin-SDK object that has a start and an end duration.  The evaluation of a constraint produces a list of disjoint `Window`s, where each `Window` represents the duration of a violation.  The start and end times of a violation can be produced by adding the start and end durations with the start time of the schedule.  A user can use the Aerie Planning UI to visualize these violation windows. 
+
+For example, consider a constraint representing `batterySOC` below 30, and a schedule that starts at time 0μs and ends at 100μs. In this hypothetical schedule, the `batterySOC` starts at 100, and is set to 25 at 75μs, and then set to 35 at 80μs.  The evaluation of this constraint will produce one violation, which the Merlin-SDK will represent as a `Window` with the `start` duration as 75μs and the `end` duration as 80μs.
 
 ## How should I create a constraint to use in my simulation?
 Constraints that can be violated during a simulation can be defined using the `ViolableConstraint` class.  In addition to defining a violable condition, the `ViolableConstraint` class includes additional information such as the constraint id, violation message, category, and name.  A list of all `ViolableConstraints` should be included in the states file such that the Querier (seen [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier)) can easily get all `ViolableConstraints` to determine constraint violations for a simulation.  
