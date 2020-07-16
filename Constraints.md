@@ -144,6 +144,8 @@ static {
   }
 ```
 
+A mission modeler can fork the Aerie repo, and replace the ViolableConstraints in [SampleMissionStates](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/sample-adaptation/src/main/java/gov/nasa/jpl/ammos/mpsa/aerie/sampleadaptation/states/SampleMissionStates.java referenced by the `List<ViolableConstraint> violableConstraints` variable to incorporate their constraints in their simulation. 
+
 ### Constraint Violations
 Whereas a `ViolableConstraint` defines a condition that _may_ be violated, a `ConstraintViolation` object is used to represent actual violations of a `ViolableConstraint` for a given simulation. At the end of the execution of a simulation, the results of the simulation will be used to evaluate the `ViolableConstraints`. A constraint is violated if the behavior it specifies occurs.
 
