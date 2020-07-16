@@ -15,7 +15,7 @@ They can also be used to express more complicated behavior, such as the followin
 This section describes how to represent these types of behavior with constraints using the tools in the Merlin-SDK.
 
 ### Atomic Constraints
-`Atomic Constraints` are constraints that describe the *a* behavior of *one* State or *one* Activity. These constraints can be used as building blocks to create `Compound Constraints`. Alternatively, `Atomic Constraints` can be thought of as constraints that can not be "broken down" any further. 
+`Atomic Constraints` are constraints that describe *a* condition for *one* State or *one* Activity. These constraints can be used as building blocks to create `Compound Constraints`. Alternatively, `Atomic Constraints` can be thought of as constraints that cannot be "broken down" any further. 
 
 For example, consider an adaptation that includes the following states and activities:
 * `batterySOC`: a `State` that represents battery state of charge as a percentage
