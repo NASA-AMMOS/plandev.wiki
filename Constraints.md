@@ -100,7 +100,7 @@ Currently, this `exists` method *must* be used when creating constraints referen
 ```
         ViolableConstraint downlinkDataOccurring =
                 new ViolableConstraint(activities
-                        .ofType("downlinkData")
+                        .ofType(downlinkData.class)
                         .exists(act -> act.whenActive()))
                         .withId("downlinking")
                         .withName("Downlinking of data occurring")
@@ -114,7 +114,7 @@ A more realistic Compound Constraint involving an activity type may describe the
 ```
         ViolableConstraint downlinkingWithCameraOn =
                 new ViolableConstraint(activities
-                        .ofType("downlinkData")
+                        .ofType(downlinkData.class)
                         .exists(act -> Constraint.and(
                                 act.whenActive(),
                                 cameraStatus.when(m -> m.equals("on")))))
