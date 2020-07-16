@@ -51,15 +51,15 @@ Alternatively, an adapter could chose not to use the convenience methods and sup
 ```Constraint socMin = batterySOC.when(x -> x < 30);```
 
 ### Activities
-The `ActivityTypeStateFactory` provides the `ofType` method, which can be used to specify the activity type of interest and returns an `ActivityTypeState`.  The `ActivityTypeState` provides the `whenActive()` method, which returns a `Constraint`.  Consider an adaptation that has a instantiated the variable `activities` to be an `ActivityTypeStateFactory` and a `downlinkData` activity.  This `ActivityTypeStateFactory` and `ActivityTypeState` can be used to specify an activity type and create a constraint referencing that type, respectively:
+The `ActivityTypeStateFactory` provides the `ofType` method, which can be used to specify the activity type of interest and returns an `ActivityTypeState`.  The `ActivityTypeState` provides the `whenActive()` method, which returns a `Constraint`.  Consider an adaptation that has a instantiated the variable `activities` to be an `ActivityTypeStateFactory` and includes a `downlinkData` activity.  This `ActivityTypeStateFactory` and `ActivityTypeState` can be used to specify an activity type and create a constraint referencing that type, respectively:
 
 ```Constraint whenDownlinkingData = activities.ofType("downlinkData").whenActive();```
 
-This constraint, when evaluated, will provide a list containing data which represents the start time and end time of each actvitiy instance.
+This constraint, when evaluated, will provide data which represents the start time and end time of each activity instance.
 
 
 ### The Evaluation of Atomic Constraints & Windows
-A constraint is evaluated against the schedule that is produced by a simulation. The schedule describes the simulated effects of activities, and captures when activity instances started and ended and and how the value represented by a state changes over time. When an atomic constraint is evaluated, it is evaluated over the entire duration of a schedule. In other words, the constraint will be evaluated from time t=0, or the beginning of the schedule, to time t=schedule end. If at any point during the schedule the behavior described by the constraint occurs, the constraint has been violated.
+A constraint is evaluated against the schedule that is produced by a simulation. The schedule describes the simulated effects of activities, and captures when activity instances started and ended and how the value represented by a state changes over time. When an `Atomic Constraint` is evaluated, it is evaluated over the entire duration of a schedule. In other words, the constraint will be evaluated the beginning of the schedule, to the end of the schedule. If at any point during the schedule the behavior described by the constraint occurs, the constraint has been violated.
 
 The violation of a constraint is captured by a `Window`.  A `Window` is a Merlin-SDK object that has a start and an end duration.  The evaluation of a constraint produces a list of disjoint (non-overlapping) `Window`s, where each `Window` represents the duration of a violation.  The start and end times of a violation can be produced by adding the start and end durations with the start time of the schedule.  A user can use the Aerie Planning UI to visualize these violation windows. 
 
