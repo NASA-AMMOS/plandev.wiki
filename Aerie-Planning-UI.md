@@ -42,6 +42,7 @@ When a user clicks on an activity instance in the plan, the form to update activ
 
 In the schedule and simulation elements, violations are shown as red regions in their respective bands as well as the corresponding time axis.
 
+![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%204.1.png)
 *Figure 4.1: When violations occur, they will be represented as red areas on the timeline, with an accompanying hover state.*
 
 
