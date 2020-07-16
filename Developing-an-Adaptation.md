@@ -226,13 +226,6 @@ The `runActivity()` method takes a `ReactionContext` as well as an activity inst
 
 The `getStates()` method returns a list of the available state names. Following that is `getSerializedStateAt()`, which provides the value of a named state given a history. The `whenStateUpToMatches()` method is similar, except that it returns a `List<Window>` defining windows when a state matches some condition throughout the provided history. This is used directly by the `StateQuerier` inner class. Finally the `getConstraintViolationsAt()` method processes an even history to determine any constraint violations. It is worth noting that to determine constraint violations, only the `stateContext` is needed, so only the `stateContext` is given a value.
 
-## Labeling an Adaptation as a Service
-Merlin uses a `ServiceLoader` to load adaptations. This means an adaptation JAR needs to specify to the ServiceLoader which class defines your adaptation. To do so, start off by adding a "resources" folder to your project. Inside of the resources folder, create a META-INF directory, and inside that put another directory named "services". If your resources folder is in `src/main`, then you should have `src/main/resources/META-INF/services`. The next step is to create a file in the services directory called `gov.nasa.jpl.ammos.mpsa.aerie.merlinsdk.MerlinAdaptation`. The contents of this file should be a single line that denotes the full canonical name for your adaptation class. An example for the ExampleAdaptation class shown above would look like this:
-
-```
-gov.nasa.jpl.example.ExampleAdaptation
-```
-
 ## Building a Model
 With your basic adaptation setup, you will be ready to begin defining your mission model. A mission model consists of three main pieces: [activities](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activities), [states](https://github.jpl.nasa.gov/MPS/aerie/wiki/States-and-System-Models) and [constraints](https://github.jpl.nasa.gov/MPS/aerie/wiki/Constraints). In a typical adaptation, states are used to track available resources, and other system state. Activities define actions that the system can perform, which usually have effects on system state. Constraints serve a variety of purposes, including flagging undesirable (or unacceptable) conditions when they occur, and determining appropriate windows of opportunity for scheduling activities.
 
