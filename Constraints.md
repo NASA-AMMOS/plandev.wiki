@@ -63,7 +63,7 @@ A constraint is evaluated against the schedule that is produced by a simulation.
 
 The violation of a constraint is captured by a `Window`.  A `Window` is a Merlin-SDK object that has a start and an end duration.  The evaluation of a constraint produces a list of disjoint (non-overlapping) `Window`s, where each `Window` represents the duration of a violation.  The start and end times of a violation can be produced by adding the start and end durations with the start time of the schedule.  A user can use the Aerie Planning UI to visualize these violation windows. 
 
-For example, consider a constraint representing `batterySOC` below 30, and a schedule that starts at time 0μs and ends at 100μs. In this hypothetical schedule, the `batterySOC` starts at 100, and is set to 25 at 75μs, and then set to 35 at 80μs.  The evaluation of this constraint will produce one violation, which the Merlin-SDK will represent as a `Window` with the `start` duration as 75μs and the `end` duration as 80μs.
+For example, consider a constraint representing `batterySOC` below 30, and a schedule that starts at time 0μs and ends at 100μs. In this hypothetical schedule, the `batterySOC` starts at 100, and is set to 25 at 75μs, and is then set to 35 at 80μs.  The evaluation of this constraint will produce one violation, which the Merlin-SDK will represent as a `Window` with the `start` duration as 75μs and the `end` duration as 80μs.
 
 ### Compound Constraints and Logical Operators
 `Atomic Constraints` can be used as building blocks to create more complicated constraints, `Compound Constraints`.  Consider the following description of behavior that can be represented by a `Compound Constraint`:
