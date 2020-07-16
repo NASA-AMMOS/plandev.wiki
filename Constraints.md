@@ -135,7 +135,7 @@ In Aerie 0.4, it is necessary to have a unique name for each `ViolableConstraint
 ```
 List<ViolableConstraint> violableConstraints = List.of( ... );
 static {
-    Set<String> constraintNames = new HashSet<>();
+    final var constraintNames = new java.util.HashSet<>();
     for (final var violableConstraint : violableConstraints) {
       if (!constraintNames.add(violableConstraint.name)) {
         throw new Error("More than one violable constraint with name \"" + violableConstraint.name + "\". Each name must be unique.");
