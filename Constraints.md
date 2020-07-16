@@ -1,8 +1,3 @@
-1. _**Try and have section titles that are not questions. For those which are questions maybe create a Constraints FAQ section at the end of this**_
-2. _**Remove any use of personal pronouns**_
-3. _**Let's use lists and other devices to conceptually break up content. If you find yourself writing multiple paragraphs of detail, let's flag this as needing a diagram or some sort of visual aid in the future.**_
-4. _**We must try to approach documentation as writing a detailed guidebook/cookbook. We need to think of this material through the eyes and level of understanding of a JPL intern new to Planning. As such we need to offer more description and hand holding. We need to help people learn how to reason about Constraints in an Aerie fashion.**_
-
 ## Constraints
 
 ### Introduction
@@ -128,6 +123,8 @@ A more realistic Compound Constraint involving an activity type may describe the
                         .withMessage("Potential for lost images")
                         .withCategory("moderate");
 ```
+### Adding ViolableConstraints to a Merlin-SDK Simulation
+A mission modeler can fork the Aerie repo, and replace the ViolableConstraints in [SampleMissionStates](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/sample-adaptation/src/main/java/gov/nasa/jpl/ammos/mpsa/aerie/sampleadaptation/states/SampleMissionStates.java) referenced by the `List<ViolableConstraint> violableConstraints` variable to incorporate their constraints in their simulation. 
 
 #### Ensuring Unique Constraint Names
 In Aerie 0.4, it is necessary to have a unique name for each `ViolableConstraint`. This can easily be checked by adding the following code snippet under your `violableConstraints` list:
@@ -143,8 +140,6 @@ static {
     }
   }
 ```
-
-A mission modeler can fork the Aerie repo, and replace the ViolableConstraints in [SampleMissionStates](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/sample-adaptation/src/main/java/gov/nasa/jpl/ammos/mpsa/aerie/sampleadaptation/states/SampleMissionStates.java) referenced by the `List<ViolableConstraint> violableConstraints` variable to incorporate their constraints in their simulation. 
 
 ### Constraint Violations
 Whereas a `ViolableConstraint` defines a condition that _may_ be violated, a `ConstraintViolation` object is used to represent actual violations of a `ViolableConstraint` for a given simulation. At the end of the execution of a simulation, the results of the simulation will be used to evaluate the `ViolableConstraints`. A constraint is violated if the behavior it specifies occurs.
