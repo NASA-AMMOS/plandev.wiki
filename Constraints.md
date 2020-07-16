@@ -19,8 +19,8 @@ This section describes how to represent these types of behavior with constraints
 
 For example, consider an adaptation that includes the following states and activities:
 * `batterySOC`: a `State` that represents battery state of charge as a percentage
-* `distanceFromSun`: a `State` represents the S/C distance from the sun in AU
-* `cameraStatus`: a `State` that represents the camera status as an String with the following values: `on, off, standby`
+* `distanceFromSun`: a `State` that represents the S/C distance from the sun in AU
+* `cameraStatus`: a `State` that represents the camera status as a String with the following expected values: `on, off, standby`
 * `downlinkData`: an `Activity` that represents the downlink of data from the S/C
 
 All of the following are examples of `Atomic Constraints`:
@@ -30,7 +30,7 @@ All of the following are examples of `Atomic Constraints`:
 * `downlinkData` is occurring
 
 ### Behavior Specified by Atomic Constraints
-The evaluation of a constraint can be thought of as the answer to the following query: when in the schedule does this behavior occur? The type of behavior in question is specified by the mission modeler. Depending on the object being referenced by the `Atomic Constraint`, there are different types of behavior that can be expressed.
+The evaluation of a constraint can be thought of as the answer to the following query: when in the schedule is this condition satisfied? The condition in question is specified by the mission modeler. Depending on the object being referenced by the `Atomic Constraint`, there are different types of conditions that can be expressed.
 
 #### States
 A `State` has built in convenience methods that can be used to specify constraints. The following methods provide the following queries about a state's value. A well configured IDE can help with discovery (via autocompletion) of the different constraint query methods available.
@@ -44,10 +44,10 @@ A `State` has built in convenience methods that can be used to specify constrain
 Mission modelers can also specify their own condition using the method:
 * `when(Predicate<Double> condition)`
 
-For example, a mission modeler could create a constraint that, when evaluated, will provide the windows during which the battery state of charge is below 30% with the following code:
+For example, a mission modeler could create a constraint that, when evaluated, will provide the occurrences when the battery state of charge is below 30% with the following code:   
 ```Constraint socMin = batterySOC.whenLessThan(30);```
 
-Alternatively, an adapter could chose not to use the convenience methods and supply their own lambda:
+Alternatively, an adapter could chose not to use the convenience methods and supply their own lambda:   
 ```Constraint socMin = batterySOC.when(x -> x < 30);```
 
 ### Activities
