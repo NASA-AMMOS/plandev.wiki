@@ -127,7 +127,7 @@ A more realistic `Compound Constraint` involving an activity type may describe t
                         .withName("Downlinking with Camera On")
                         .withMessage("Potential for lost images")
                         .withCategory("moderate");
-                        ```
+```
 
 ### Constraint Violations
 Whereas a `ViolableConstraint` defines a condition that _may_ be violated, a `ConstraintViolation` object is used to represent actual violations of a `ViolableConstraint` for a given simulation. At the end of the execution of a simulation, the results of the simulation will be used to evaluate the `ViolableConstraints`. A constraint is violated if the behavior it specifies occurs.
