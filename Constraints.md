@@ -86,7 +86,7 @@ The `ViolableConstraint` object in the Merlin-SDK should be used to create const
 * constraint id: a user provided id
 * violation message: a user provided message describing the violation if it occurs
 * violation category: e.g. "severe", "moderate", etc.
-* name: a user provided name
+* name: a user provided name (Note violable constraint names must be unique)
 
  A list of all `ViolableConstraints` should be included in the states file such that the Querier (seen [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier)) can easily get all ViolableConstraints to determine constraint violations for a simulation.  
 
@@ -127,6 +127,21 @@ A more realistic Compound Constraint involving an activity type may describe the
                         .withName("Downlinking with Camera On")
                         .withMessage("Potential for lost images")
                         .withCategory("moderate");
+```
+
+#### Ensuring Unique Constraint Names
+In Aerie 0.4, it is necessary to have a unique name for each `ViolableConstraint`. This can easily be checked by adding the following code snippet under your `violableConstraints` list:
+
+```
+List<ViolableConstraint> violableConstraints = List.of( ... );
+static {
+    Set<String> constraintNames = new HashSet<>();
+    for (final var violableConstraint : violableConstraints) {
+      if (!constraintNames.add(violableConstraint.name)) {
+        throw new Error("More than one violable constraint with name \"" + violableConstraint.name + "\". Each name must be unique.");
+      }
+    }
+  }
 ```
 
 ### Constraint Violations
