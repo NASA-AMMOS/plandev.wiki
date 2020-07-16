@@ -140,4 +140,4 @@ The results of an execution of a simulation will include a list of constraint vi
 
 The Merlin-SDK `SimpleSimulator` will return `SimulationResults` after executing a simulation, which contain a list of `ConstraintViolation` objects.  The information contained by the list of constraint violations is serialized into a JSON format, and this data is then sent to the [Aerie Planning UI](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Planning-UI). The UI can be used to inspect the windows of violated constraints.  The UI visualizes a constraint with a transparent red box superimposed on a timeline. For example, the image below displays when a constraint on the `batterCapacity` state is being violated.
 
-[[images/ConstraintUI]]
+[[images/ConstraintUI.png]]
