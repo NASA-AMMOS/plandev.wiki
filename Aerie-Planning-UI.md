@@ -45,6 +45,10 @@ In the schedule and simulation elements, violations are shown as red regions in 
 ![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%204.1.png)
 *Figure 4.1: When violations occur, they will be represented as red areas on the timeline, with an accompanying hover state.*
 
+Horizontal guides may be added to any simulation or activity schedule band. The horizontal guides control UI may be accessed through each band's three dots more menu.
+
+![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%204.2.png)
+*Figure 4.2: Horizontal guides may be added to each activity schedule or simulation bands
 
 Aerie UI provides a flexible arrangement where users can hide any of these panels by simply dragging dividers vertically. In Figure 5 this feature of the UI is illustrated. 
 
