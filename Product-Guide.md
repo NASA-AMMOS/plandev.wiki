@@ -24,6 +24,9 @@ docker-release-local/gov/nasa/jpl/aerie-ui/release-0.3.0
 
 ```general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz```
 
+# Known Issues
+1. When using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
+
 # System Requirements
 ## Software Requirements 
 
