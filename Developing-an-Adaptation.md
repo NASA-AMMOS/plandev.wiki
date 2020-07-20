@@ -58,6 +58,16 @@ public abstract class ExampleEvent {
         };
     }
 
+    public static ExampleEvent activity(final ActivityEvent event) {
+        Objects.requireNonNull(event);
+        return new ExampleEvent() {
+            @Override
+            public <Result> Result visit(final ExampleEventHandler<Result> visitor) {
+                return visitor.activity(event);
+            }
+        };
+    }
+
     public final Optional<IndependentStateEvent> asIndependent() {
         return this.visit(new DefaultExampleEventHandler<>() {
             @Override
@@ -71,16 +81,31 @@ public abstract class ExampleEvent {
             }
         });
     }
+
+    public final Optional<ActivityEvent> asActivity() {
+        return this.visit(new DefaultExampleEventHandler<>() {
+            @Override
+            public Optional<ActivityEvent> unhandled() {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<ActivityEvent> activity(final ActivityEvent event) {
+                return Optional.of(event);
+            }
+        });
+    }
 }
 ```
 
-In short, the use of the visitor pattern here allows any event to be easily interpreted as the appropriate type. In this example, there is only one type of event, and in Aerie 0.4, since only independent states are present, this is all that is needed.
+In short, the use of the visitor pattern here allows any event to be easily interpreted as the appropriate type. In this example, there are two types of events, independent state and activity events.
 
 The careful observer may have noticed that there are two types referenced in the above example which have not yet been defined: `ExampleEventHandler` and `DefaultExampleEventHandler`. These types provide the second half of the visitor pattern, the actual visitor that interprets events. Both are shown below:
 
 ```java
 public interface ExampleEventHandler<Result> {
     Result independent(IndependentStateEvent event);
+    Result activity(ActivityEvent event);
 }
 ```
 
@@ -92,10 +117,15 @@ public interface DefaultExampleEventHandler<Result> extends ExampleEventHandler<
     default Result independent(IndependentStateEvent event) {
         return unhandled();
     }
+
+    @Override
+    default Result activity(ActivityEvent event) {
+        return unhandled();
+    }
 }
 ```
 
-The `ExampleEventHandler` interface is a barebones visitor definition, declaring a method for each type of Event that may be visited. `DefaultExampleEventHandler` extends `ExampleEventHandler` by adding an `unhandled()` method, and defining a default implementation of the `independent()` method that calls it. This allows `ExampleEventHandlers` to be created on the fly without having to define every method. This is especially useful when creating an event handler for a known subset of event types.
+The `ExampleEventHandler` interface is a barebones visitor definition, declaring a method for each type of Event that may be visited. `DefaultExampleEventHandler` extends `ExampleEventHandler` by adding an `unhandled()` method, and defining a default implementation of the `independent()` method that calls it. This allows instances of `ExampleEventHandler` to be created on the fly without having to define every method. This is especially useful when creating an event handler for a known subset of event types.
 
 Together, the above class and interfaces define an adaptation's `Event`. In Aerie 0.4, these can be copied with little modification for a custom adaptation. 
 
