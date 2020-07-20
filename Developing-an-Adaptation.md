@@ -115,24 +115,28 @@ In Aerie 0.4, this is a bit complex, but we provide a template to make implement
 public class ExampleQuerier<T> implements MerlinAdaptation.Querier<T, ExampleEvent> {
     private final static DynamicCell<ReactionContext<?, Activity, ExampleEvent>> reactionContext = DynamicCell.create();
     private final static DynamicCell<ExampleQuerier<?>.StateQuerier> stateContext = DynamicCell.create();
-    public static final Function<String, StateQuery<SerializedParameter>> query = (name) -> new StateQuery<>() {
-        @Override
-        public SerializedParameter get() {
-            return stateContext.get().getStateValue(name);
-        }
 
-        @Override
-        public List<Window> when(final Predicate<SerializedParameter> condition) {
-            return stateContext.get().when(name, condition);
-        }
-    };
+    public static final Function<String, StateQuery<SerializedParameter>> query = (name) ->
+            new DynamicStateQuery<>(() -> stateContext.get().getRegisterQuery(name));
+    public static final ActivityModelQuerier activityQuerier =
+            new DynamicActivityModelQuerier(() -> stateContext.get().getActivityQuery());
+    
     public static final ReactionContext<?, Activity, ExampleEvent> ctx = new DynamicReactionContext<>(() -> reactionContext.get());
 
+    private final ActivityMapper activityMapper;
+    private final Query<T, ExampleEvent, ActivityModel> activityModel;
     private final Set<String> stateNames = new HashSet<>();
     private final Map<String, Query<T, ExampleEvent, RegisterState<SerializedParameter>>> settables = new HashMap<>();
     private final Map<String, Query<T, ExampleEvent, RegisterState<Double>>> cumulables = new HashMap<>();
 
-    public ExampleQuerier(final SimulationTimeline<T, ExampleEvent> timeline) {
+    public ExampleQuerier(final ActivityMapper activityMapper, final SimulationTimeline<T, ExampleEvent> timeline) {
+        this.activityMapper = activityMapper;
+
+        this.activityModel = timeline.register(
+                new ActivityEffectEvaluator().filterContramap(ExampleEvent::asActivity),
+                new ActivityModelApplicator());
+
+        // Register a Query object for each settable state
         for (final var entry : ExampleStates.factory.getSettableStates().entrySet()) {
             final var name = entry.getKey();
             final var initialValue = entry.getValue();
@@ -140,11 +144,14 @@ public class ExampleQuerier<T> implements MerlinAdaptation.Querier<T, ExampleEve
             if (this.stateNames.contains(name)) throw new RuntimeException("State \"" + name + "\" already defined");
             this.stateNames.add(name);
 
-            this.settables.put(name, timeline.register(
+            final var query = timeline.register(
                     new SettableEffectEvaluator(name).filterContramap(ExampleEvent::asIndependent),
-                    new SettableStateApplicator(initialValue)));
+                    new SettableStateApplicator(initialValue));
+
+            this.settables.put(name, query);
         }
 
+        // Register a Query object for each cumulable state
         for (final var entry : ExampleStates.factory.getCumulableStates().entrySet()) {
             final var name = entry.getKey();
             final var initialValue = entry.getValue();
@@ -152,14 +159,16 @@ public class ExampleQuerier<T> implements MerlinAdaptation.Querier<T, ExampleEve
             if (this.stateNames.contains(name)) throw new RuntimeException("State \"" + name + "\" already defined");
             this.stateNames.add(name);
 
-            this.cumulables.put(name, timeline.register(
+            final var query = timeline.register(
                     new CumulableEffectEvaluator(name).filterContramap(ExampleEvent::asIndependent),
-                    new CumulableStateApplicator(initialValue)));
+                    new CumulableStateApplicator(initialValue));
+
+            this.cumulables.put(name, query);
         }
     }
 
     @Override
-    public void runActivity(ReactionContext<T, Activity, ExampleEvent> ctx, Activity activity) {
+    public void runActivity(ReactionContext<T, Activity, ExampleEvent> ctx, String activityId, Activity activity) {
         reactionContext.setWithin(ctx, () ->
                 stateContext.setWithin(new StateQuerier(ctx::now), () ->
                         activity.modelEffects()));
@@ -174,12 +183,6 @@ public class ExampleQuerier<T> implements MerlinAdaptation.Querier<T, ExampleEve
     public SerializedParameter getSerializedStateAt(String name, History<T, ExampleEvent> history) {
         if (this.settables.containsKey(name)) return this.settables.get(name).getAt(history).get();
         else if (this.cumulables.containsKey(name)) return SerializedParameter.of(this.cumulables.get(name).getAt(history).get());
-        else throw new RuntimeException("State \"" + name + "\" is not defined");
-    }
-
-    public List<Window> whenStateUptoMatches(final String name, final History<T, ExampleEvent> history, final Predicate<SerializedParameter> condition) {
-        if (this.settables.containsKey(name)) return this.settables.get(name).getAt(history).when(condition);
-        else if (this.cumulables.containsKey(name)) return this.cumulables.get(name).getAt(history).when(x -> condition.test(SerializedParameter.of(x)));
         else throw new RuntimeException("State \"" + name + "\" is not defined");
     }
 
@@ -199,6 +202,12 @@ public class ExampleQuerier<T> implements MerlinAdaptation.Querier<T, ExampleEve
         return violations;
     }
 
+    public StateQuery<SerializedParameter> getRegisterQueryAt(final String name, final History<T, ExampleEvent> history) {
+        if (this.settables.containsKey(name)) return this.settables.get(name).getAt(history);
+        else if (this.cumulables.containsKey(name)) return StateQuery.from(this.cumulables.get(name).getAt(history), SerializedParameter::of);
+        else throw new RuntimeException("State \"" + name + "\" is not defined");
+    }
+
     public final class StateQuerier {
         private final Supplier<History<T, ExampleEvent>> historySupplier;
 
@@ -206,25 +215,26 @@ public class ExampleQuerier<T> implements MerlinAdaptation.Querier<T, ExampleEve
             this.historySupplier = historySupplier;
         }
 
-        public SerializedParameter getStateValue(final String name) {
-            return ExampleQuerier.this.getSerializedStateAt(name, historySupplier.get());
+        public StateQuery<SerializedParameter> getRegisterQuery(final String name) {
+            return ExampleQuerier.this.getRegisterQueryAt(name, this.historySupplier.get());
         }
 
-        public List<Window> when(final String name, final Predicate<SerializedParameter> condition) {
-            return ExampleQuerier.this.whenStateUptoMatches(name, historySupplier.get(), condition);
+        public ActivityModelQuerier getActivityQuery() {
+            return ExampleQuerier.this.activityModel.getAt(this.historySupplier.get());
         }
     }
+}
 ```
 
 It is not necessary to understand the details of this file, since our template should get you set up and you'll need not worry about it again. Thus, if you are uninterested you may skip to the next section.
 
-If you are still reading, then let's take a look at our `ExampleQuerier`. Starting at the top, we have two `DynamicCell` context variables. In short, a `DynamicCell` is a container for something, in this case context, that may change. This allows us to pass context to adaptation logic without having to pass it through the callstack. Throughout the Querier you can see `setWithin()` called on the `DynamicCells`. This is what sets the value within the `DynamicCell` before running the adaptation logic that needs the context. In the case of activity models, the `ctx` variable declared farther down provides an interface to reach the current context.
+If you are still reading, then let's take a look at our `ExampleQuerier`. Starting at the top, we have two `DynamicCell` context variables. In short, a `DynamicCell` is a container for something, in this case context, that may change. This allows us to pass context to adaptation logic without having to pass it through the callstack by inserting it into the cell prior to calling the adaptation. Throughout the Querier you can see `setWithin()` called on the `DynamicCells`. This is what sets the value in the `DynamicCell` before running the adaptation logic that needs the context. In the case of activity models, the `ctx` variable declared farther down provides an interface to reach the current context.
 
-The `query` field, though complex in appearance, is a public interface into the `StateQuerier` inner class defined at the bottom, which provides access to the `stateContext` to activities and states. Given an event history, the `StateQuerier` provides the ability to get a state value, as well as the ability to determine a list of windows when a condition is met by some state. After the aforementioned `ctx` variable are state information variables. These are instantiated by the constructor, and should hold all the settable and cumulable states. The constructor itself just populates these variables using the states class that should be defined (see [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/States-and-System-Models)).
+The `query` field provides an interface into the `StateQuerier` inner class defined at the bottom, which provides access to the `stateContext` to activities and states. Given an event history, the `StateQuerier` provides the ability to get a state value, as well as the ability to determine windows when a condition is met by some state. After the previously mentioned `ctx` variable are activity and state information variables. These are instantiated by the constructor, and should hold the activity mapper and model tools, as well as all the settable and cumulable states. The constructor itself just populates these variables using the states class that should be defined (see [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/States-and-System-Models)).
 
 The `runActivity()` method takes a `ReactionContext` as well as an activity instance to run. The method body sets the `reactionContext` and provides a lambda expression. The lambda then sets the `stateContext` and runs the activity model. With both `DynamicCell`s populated, the activity can access the `reactionContext` through the public `ctx` variable, or the `stateContext` through the public `query` variable.
 
-The `getStates()` method returns a list of the available state names. Following that is `getSerializedStateAt()`, which provides the value of a named state given a history. The `whenStateUpToMatches()` method is similar, except that it returns a `List<Window>` defining windows when a state matches some condition throughout the provided history. This is used directly by the `StateQuerier` inner class. Finally the `getConstraintViolationsAt()` method processes an even history to determine any constraint violations. It is worth noting that to determine constraint violations, only the `stateContext` is needed, so only the `stateContext` is given a value.
+The `states()` method returns a set of the available state names. Following that is `getSerializedStateAt()`, which provides the value of a named state given a history. The `getConstraintViolationsAt()` method processes an even history to determine any constraint violations. It is worth noting that to determine constraint violations, only the `stateContext` is needed, so only the `stateContext` is given a value. Finally, `getRegisterQueryAt()` provides a `StateQuery` over a given parameter. This is used by the `StateQuerier` inner class for the `getRegisterQuery()` method.
 
 ## Building a Model
 With your basic adaptation setup, you will be ready to begin defining your mission model. A mission model consists of three main pieces: [activities](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activities), [states](https://github.jpl.nasa.gov/MPS/aerie/wiki/States-and-System-Models) and [constraints](https://github.jpl.nasa.gov/MPS/aerie/wiki/Constraints). In a typical adaptation, states are used to track available resources, and other system state. Activities define actions that the system can perform, which usually have effects on system state. Constraints serve a variety of purposes, including flagging undesirable (or unacceptable) conditions when they occur, and determining appropriate windows of opportunity for scheduling activities.
