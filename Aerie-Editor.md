@@ -32,4 +32,4 @@ Users can create, delete, and rename files and directories via the Explorer. For
 
 ## SEQGEN Integration
 
-To invoke SEQGEN, click the button that shows up at the bottom of the editor window that says `run Seqgen`. Note that the button will only show up if SEQGEN is installed on the machine that the editor is installed on. After running SEGEN, the SSF file will be added to the editor workspace. If the workspace is a Git repository then the output files will be added to the repo as changed files but not as commits. To add them to the repo, users need to do a commit and push.
+To invoke SEQGEN, click the button that shows up at the bottom of the editor window that says `run Seqgen`. Note that the button will only show up if SEQGEN and [eurcseq](https://github.jpl.nasa.gov/Europa-PESS/sequencing) is installed on the machine that the editor is installed on. After running SEGEN, the SSF file will be added to the editor workspace. If the workspace is a Git repository then the output files will be added to the repo as changed files but not as commits. To add them to the repo, users need to do a commit and push.
