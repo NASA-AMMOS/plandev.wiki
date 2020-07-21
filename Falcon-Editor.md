@@ -2,7 +2,7 @@ Falcon editor is a web-based [Visual Studio Code](https://code.visualstudio.com/
 
 ## Installation
 
-The editor needs to be installed on a machine for each user in their home directory. This ensures the users files are available for editing in the explorer and are not exposed to other users on the system. You can find more complete installation instructions [here](https://github.jpl.nasa.gov/Aerie/aerie-editor/blob/develop/README.md).
+The editor needs to be installed on a machine for each user in their home directory. This ensures the users files are available for editing in the explorer and are not exposed to other users on the system. You can find more complete installation instructions [here](https://github.jpl.nasa.gov/Aerie/aerie-editor/blob/develop/docs/DEPLOYMENT.md).
 
 ## Basic Usage
 
