@@ -6,7 +6,7 @@ Installation instructions are found in the Aerie repository [deployment document
 
 ## Docker Containers
 
-Goto the [Artifactory Aerie Docker repository](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are as follows:
+Goto the [Artifactory Aerie Docker repository](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are:
 
 ```
 docker-release-local/gov/nasa/jpl/aerie/adaptation/release-0.4.0
