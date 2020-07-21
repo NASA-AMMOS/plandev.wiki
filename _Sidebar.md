@@ -18,3 +18,4 @@
 ## [Product Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide)
   * [Product Installation](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide#product-installation)
   * [System Requirements](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide#system-requirements)
+  * [Administration](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide#administration)
