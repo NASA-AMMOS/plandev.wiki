@@ -8,7 +8,7 @@ Installation instructions are found in the Aerie repository [deployment document
 
 Goto the [Artifactory Aerie repository](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials
 
-### Docker Containers
+## Docker Containers
 
 ```
 docker-release-local/gov/nasa/jpl/aerie/adaptation/release-0.4.0
@@ -16,18 +16,19 @@ docker-release-local/gov/nasa/jpl/aerie/plan/release-0.4.0
 docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.4.0
 docker-release-local/gov/nasa/jpl/aerie-ui/release-0.4.0
 ```
-### JARs and TARs
+
+## Example Docker-Compose
+
+```general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz```
+
+## JARs and TARs
 
 ```
 general/gov/nasa/jpl/aerie/aerie-release-0.4.0.tar.gz
 general/gov/nasa/jpl/aerie/aerie-editor-release-0.4.0.tar.gz
 ```
 
-### Example Docker-Compose
-
-```general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz```
-
-# Known Issues
+### Known Issues
 
 1. When using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
 
