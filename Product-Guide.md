@@ -23,8 +23,15 @@ An example Docker Compose file is available for deployment. You can use [these i
 
 ## TARs
 
+If you just want the Aerie JAR files you can find them at:
+
 ```
 general/gov/nasa/jpl/aerie/aerie-release-0.4.0.tar.gz
+```
+
+The Aerie Editor can be found at:
+
+```
 general/gov/nasa/jpl/aerie/aerie-editor-release-0.4.0.tar.gz
 ```
 
