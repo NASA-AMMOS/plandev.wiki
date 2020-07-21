@@ -16,3 +16,4 @@
   * [User Guide Appendix](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide-Appendix)
 
 ## [Product Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide)
+  * [Product Installation](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide#product-installation)
