@@ -21,18 +21,19 @@ docker-release-local/gov/nasa/jpl/aerie-ui/release-0.4.0
 
 ```general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz```
 
-## JARs and TARs
+## TARs
 
 ```
 general/gov/nasa/jpl/aerie/aerie-release-0.4.0.tar.gz
 general/gov/nasa/jpl/aerie/aerie-editor-release-0.4.0.tar.gz
 ```
 
-### Known Issues
+## Known Issues
 
 1. When using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
 
 # System Requirements
+
 ## Software Requirements 
 
 Name | Version 
@@ -45,12 +46,14 @@ DOCKER | 19.X
 *For build purposes only. Not needed for installing the application.
 
 ## Supported Browsers
+
 Name | Version 
 --- | --- 
 CHROME | LATEST
 FIREFOX | LATEST
 
 ## Hardware Requirements
+
 Hardware | Details 
 --- | --- 
 CPU | 2 GIGAHERTZ (GHZ) FREQUENCY OR ABOVE
