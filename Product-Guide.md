@@ -11,14 +11,14 @@ Viewable at (must be logged-in)
 **Docker Containers**
 
 ```
-docker-release-local/gov/nasa/jpl/aerie/adaptation/release-0.3.0
-docker-release-local/gov/nasa/jpl/aerie/plan/release-0.3.0
-docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.3.0
-docker-release-local/gov/nasa/jpl/aerie-ui/release-0.3.0
+docker-release-local/gov/nasa/jpl/aerie/adaptation/release-0.4.0
+docker-release-local/gov/nasa/jpl/aerie/plan/release-0.4.0
+docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.4.0
+docker-release-local/gov/nasa/jpl/aerie-ui/release-0.4.0
 ```
 **JARs**
 
-```general/gov/nasa/jpl/aerie/aerie-release-0.3.0.tar.gz```
+```general/gov/nasa/jpl/aerie/aerie-release-0.4.0.tar.gz```
 
 **Example Docker-Compose** file (not part of release, recently added to develop)
 
