@@ -74,17 +74,21 @@ Aerie Apollo | 27184
 This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 8080 from the UI container is exposed to outside. 
 
 ## Environment Variables
+
 Aerie software does not have any environment variables at this point in time. 
 		
 ## Network Communications
+
 The Aerie deployment configures the port numbers for each container via docker-compose. The port numbers must match those declared within the services' config.json. In a large majority of Aerie deployments no change to these port numbers will be needed, nor should one be made. The only port number that might be desired to change is the Aerie-UI port (8080). in this case the number to change is the first port number of the pair [XXXX:XXXX]. The second number represents the port number within the container itself.  An example of this would be ports: ["8080:80"]. The number that needs to be changed is the first port which is 8080. 
 
 ## Environment Variables
+
 Port Type | Default Port Number | Description
 --- | --- | ---
 TCP | 8080 | UI Port
 
 ## Administration Procedures
+
 Aerie is orchestrated as a set of Docker containers. Each of the software components are packaged and run in an isolated docker container independently from one another. There exists seven docker containers: 
 - Aerie-UI: Hosts the web application and communicates with Aerie via the GraphQL Apollo Server. 
 - Aerie-Apollo: The GraphQL Apollo Server which functions as the Aerie API Gateway against which clients can submit GraphQL queries and mutations. 
@@ -99,9 +103,11 @@ The Adaptation, Plan, and Apollo servers communicate to each other via a REST AP
 # Product Support
 
 ## Defect Reporting Procedure
+
 All defect reports should go to aerie_support@jpl.nasa.gov. 
 
 ## Points of Contact
+
 - Adaptation: Kenneally, Patrick W, Development Lead
 - Administration: Kenneally, Patrick W, Development Lead
 - General Help: Alper Ramaswamy, Emine Basak, Product Lead
