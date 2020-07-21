@@ -12,7 +12,7 @@
   * [Aerie Command Line Interface](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Command-Line-Interface)
   * [Aerie Planning UI](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Planning-UI)
   * [UI Configurability](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability)
-  * [Falcon Editor](https://github.jpl.nasa.gov/MPS/aerie/wiki/Falcon-Editor)
+  * [Aerie Editor (Falcon)](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Editor)
   * [User Guide Appendix](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide-Appendix)
 
 ## [Product Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/Product-Guide)
