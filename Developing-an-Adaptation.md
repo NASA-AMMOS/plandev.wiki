@@ -11,7 +11,7 @@ Every adaptation must provide an adaptation class which satisfies the following:
 1. Provide activity mappers by implementing the `getActivityMapper()` method
 1. Provide a Querier by implementing the `makeQuerier()` method
 
-Below is an example of an Adaptation class which uses custom ExampleEvent and ExampleQuerier types, which will be discussed in the proceeding sections:
+Below is an example of an Adaptation class which uses custom ExampleEvent and ExampleQuerier types, which will be discussed in the subsequent sections:
 
 
 ### ExampleAdaptation Class
