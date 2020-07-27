@@ -36,7 +36,7 @@ To invoke SEQGEN, click the button that shows up at the bottom of the editor win
 
 ### Configuration
 
-To configure running SEQGEN, you need to create a file called `settings.json` in the `.vscode` folder in your workspace. It should have the following properties:
+To configure running SEQGEN, you need to create a file called `settings.json` in the [.vscode](https://code.visualstudio.com/docs/getstarted/settings) folder in your workspace. It should have the following properties:
 
 ```json
 {
