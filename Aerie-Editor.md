@@ -33,3 +33,22 @@ Users can create, delete, and rename files and directories via the Explorer. For
 ## SEQGEN Integration
 
 To invoke SEQGEN, click the button that shows up at the bottom of the editor window that says `run Seqgen`. Note that the button will only show up if SEQGEN and [eurcseq](https://github.jpl.nasa.gov/Europa-PESS/sequencing) is installed on the machine (on the `PATH`) that the editor is installed on. After running SEQGEN, the SSF file will be added to the editor workspace. If the workspace is a Git repository then the output files will be added to the repo as changed files but not as commits. To add them to the repo, users need to do a commit and push.
+
+### Configuration
+
+To configure running SEQGEN via `eurcseq`, you need to create file called `settings.json` in the `.vscode` folder in your workspace. It should have the following properties:
+
+```json
+{
+  "seq.seqgenInputDir": "",
+  "seq.seqgenOutputDir": "",
+  "seq.smfDirs": []
+}
+
+```
+
+| Property | Description |
+|-|-|
+| seqgenInputDir | Absolute path to the directory containing `.seq` files |
+| seqgenOutputDir | Absolute path of output directory for SEQGEN |
+| smfDirs | A list of directory absolute paths containing SMF files |
