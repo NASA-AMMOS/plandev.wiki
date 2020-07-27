@@ -1,4 +1,4 @@
-The Aerie command line interface for planning allows manipulation of plans in batch using the commands listed below. In order to use the command line interface users have run Aerie on their localhost, where the end points are hardcoded in an Aerie config file. In the future, the CLI can be configured to point to any host machine to make requests against. At that point, aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured. Example input/output JSON is given in the [appendix](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide-Appendix) for reference.
+The Aerie command line interface for planning allows manipulation of plans in batch using the commands listed below. In order to use the command line interface users have run Aerie on their localhost, where the end points are hardcoded in an Aerie config file. In the future, the CLI can be configured to point to any host machine to make requests against. At that point, aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured. Example input/output JSON is given in the [appendix](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide-Appendix) for reference.
 
 ## Installation
 
@@ -41,7 +41,7 @@ Runtime only recognizes class file versions up to 52.0
 If this error occurs, the cause is likely due to a mismatch in the version of Java being run and the version the JAR was compiled with. The CLI uses Java 11, so Java 11 should be used to run the CLI. Your java version can be checked by entering `java -version` at the command prompt.
 
 ## Usage
-The CLI is currently designed to automatically connect to a local deployment of the Aerie services (see [here](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/deployment.md)). In the future, the CLI will be configurable to connect to remote services, but at this time only use with a local deployment is possible.
+The CLI is currently designed to automatically connect to a local deployment of the Aerie services (see [here](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md)). In the future, the CLI will be configurable to connect to remote services, but at this time only use with a local deployment is possible.
 
 ### Create a single adaptation
 Create an adaptation from a JAR file and metadata, returns an adaptation ID. 
