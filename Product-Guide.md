@@ -118,3 +118,4 @@ All defect reports should go to aerie_support@jpl.nasa.gov.
 - Adaptation: Kenneally, Patrick W, Development Lead
 - Administration: Kenneally, Patrick W, Development Lead
 - General Help: Alper Ramaswamy, Emine Basak, Product Lead
+- [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF): User help Slack channel
