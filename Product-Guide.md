@@ -2,7 +2,7 @@
 
 ## Installation Instructions
 
-Installation instructions are found in the Aerie repository [deployment documentation](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md).
+Installation instructions are found in the Aerie repository [deployment documentation](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md). If you have any questions or issues, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF).
 
 ## Docker Containers
 
