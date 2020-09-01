@@ -67,7 +67,16 @@ public static final SettableState<InstrumentMode> instrumentState = factory.enum
 ```
 
 ### Custom Settable States
-In addition to the pre-defined settable state types, `IndependentStateFactory` provides a `settable()` method to define a custom settable state. This method works similarly to the above factory methods, but it takes an additional parameter, `ParameterMapper<T> mapper`. This method allows adaptation engineers to provide a `ParameterMapper` (documented [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activity-Mappers#parameter-mappers)) to create a settable state of a custom type. The following example demonstrates how to create such a state, assuming the adaptation engineer has defined a `CustomType` class along with a `CustomTypeParameterMapper`:
+In addition to the pre-defined settable state types, `IndependentStateFactory` provides a `settable()` method to define a custom settable state. This method works similarly to the above factory methods, but it takes an additional parameter, `ValueMapper<T> mapper`. This method allows adaptation engineers to provide a `ValueMapper` (documented [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activity-Mappers#value-mappers)) to create a settable state of a custom type. The following example demonstrates how to create such a state, assuming the adaptation engineer has defined a `CustomType` class along with a `CustomTypeValueMapper`:
 ```
-public static final SettableState<CustomType> customState = factory.settable("customState", new CustomType(...), new CustomTypeParameterMapper());
+public static final SettableState<CustomType> customState = factory.settable("customState", new CustomType(...), new CustomTypeValueMapper());
 ```
+
+#### Custom Settable State Example
+One example of a custom settable state exists in the sample-adaptation: the `cameraPointing` state. The `cameraPointing` state is a settable `Vector3D` as defined by `org.apache.commons.math3.geometry.euclidean.threed.Vector3D`. Using a custom value mapper, `Vector3DValueMapper`, the `cameraPointing` state is defined according to the specification given above, as shown below:
+
+```
+public static final SettableState<Vector3D> cameraPointing = factory.settable("cameraPointing", new Vector3D(1, 0, 0), new Vector3DValueMapper());
+```
+
+In this case, the `Vector3DValueMapper` exists in the merlin contrib module (where independent states are defined as well), so it can be imported from there. This may serve as an example, should a new custom `ValueMapper` be required.
