@@ -1,7 +1,7 @@
-- To include: Documentation on `SerializedParameter` for assistance with creating
-custom Activity Mappers. We should expand on `ParameterSchema` as well, though
+- To include: Documentation on `SerializedValue` for assistance with creating
+custom Activity Mappers. We should expand on `ValueSchema` as well, though
 we will likely want to change the way we approach the topic once we add support
-for generating Activity Mappers that use custom Parameter Mappers.
+for generating Activity Mappers that use custom Value Mappers.
 
 ## What is an Activity Mapper
 
@@ -34,13 +34,13 @@ Each Activity Mapper must describe the structure of its associated Activity Type
 by implementing the `getActivitySchemas()` method whose signature is shown below:
 
 ```java
-Map<String, Map<String, ParameterSchema>> getActivitySchemas();
+Map<String, Map<String, ValueSchema>> getActivitySchemas();
 ```
 
 The `Map` returned by this method should contain a schema for each associated
 Activity Type, indexed by Activity Type name. Each activity schema is represented
 by another `Map`, supplying parameter names as keys, and the corresponding
-`ParameterSchemas` as values.
+`ValueSchema`s as values.
 
 ## Serialization
 
@@ -88,10 +88,10 @@ custom parameter types, adaptation engineers will need to supply custom activity
 mappers (we are planning to add support for custom activity mappers in the future,
 though some work by the adaptation engineer will still be required).
 ### Using Custom Parameter Types in Activity Types 
-If a custom parameter type needed to be utilized in an Activity Type, custom mappers has to be created. This is a two step process:
-1. Custom activity mapper has to be created for the activity in which you want to add the custom parameter.
-2. Custom parameter mapper has to be created.
-To expedite the first mapper generation, adapters can rely on the automatic activity mapper generator by excluding the custom parameters in a first pass, and then manually edit the mapper to include the custom parameters. Entities with custom mappers should not include annotations to avoid conflict between automatic generation process. In the future, mapper generation for custom parameters will be automated.  
+If a custom parameter type is needed in an Activity Type, a custom mapper must be created. This is a two step process:
+1. Custom activity mapper must be created for the activity in which you want to add the custom parameter.
+2. Custom value mapper has to be created.
+To expedite the first mapper generation, adaptation engineers can rely on the automatic activity mapper generator by excluding the custom parameters in a first pass, and then manually edit the mapper to include the custom parameters. Entities with custom mappers should not include annotations to avoid conflict between automatic generation process.
 
 To create a custom Activity Mapper, a Java class meeting the criteria for Activity
 Mappers should be created. A skeleton for all Activity Mappers is given below:
@@ -101,7 +101,7 @@ Mappers should be created. A skeleton for all Activity Mappers is given below:
 public class ExampleMapper implements ActivityMapper {
 
     @Override
-    public Map<String, Map<String, ParameterSchema>> getActivitySchemas() {
+    public Map<String, Map<String, ValueSchema>> getActivitySchemas() {
         ...
     }
 
@@ -111,7 +111,7 @@ public class ExampleMapper implements ActivityMapper {
     }
 
     @Override
-    public Optional<SerializedActivity serializeActivity(Activity activity) {
+    public Optional<SerializedActivity> serializeActivity(Activity activity) {
         ...
     }
 }
@@ -128,43 +128,43 @@ using the generated code as a guide. Note that when using this procedure, the
 `@generated` annotation should be removed from the Activity Mapper, and the
 temporary changes to the Activity Type should be removed.
 
-## Parameter Mappers
+## Value Mappers
 
-In creating an Activity Mapper, it may be useful to use Parameter Mappers.
-A `ParameterMapper` is similar to an `ActivityMapper` in, but focuses on a
-single Activity Parameter. Properly used, Parameter Mappers can make Activity
+In creating an Activity Mapper, it may be useful to use Value Mappers.
+A `ValueMapper` is similar to an `ActivityMapper`, but can be used to focus on a
+single Activity Parameter. Properly used, Value Mappers can make Activity
 Mappers quite simple, handling all the dirty work at the parameter level. In fact,
-Merlin's generated Activity Mappers work exclusively using Parameter Mappers.
+Merlin's generated Activity Mappers work exclusively using Value Mappers.
 
-One of the most convenient things about using Parameter Mappers is the fact that
+One of the most convenient things about using Value Mappers is the fact that
 Merlin comes with them already defined for all supported parameter types.
-Furthermore, Parameter Mappers for combinations of supported types can easily
-be created by passing one `ParameterMapper` into another during instantiation.
+Furthermore, Value Mappers for combinations of supported types can easily
+be created by passing one `ValueMapper` into another during instantiation.
 
-Although we provide Parameter Mappers for supported parameter types, it is
-entirely acceptable to create custom Parameter Mappers for use in custom Activity
+Although we provide Value Mappers for supported parameter types, it is
+entirely acceptable to create custom Value Mappers for use in custom Activity
 Mappers. This can be done by writing a Java class which implements the
-`ParameterMapper` interface. Below is a Parameter Mapper for a String type
+`ValueMapper` interface. Below is a Value Mapper for a String type
 parameter as an example:
 
 ```java
-public final class StringParameterMapper implements ParameterMapper<String> {
+public final class StringValueMapper implements ValueMapper<String> {
     @Override
-    public ParameterSchema getParameterSchema() {
-        return ParameterSchema.STRING;
+    public ValueSchema getValueSchema() {
+        return ValueSchema.STRING;
     }
 
     @Override
-    public Result<String, String> deserializeParameter(final SerializedParameter serializedParameter) {
-        return serializedParameter
+    public Result<String, String> deserializeValue(final SerializedValue serializedValue) {
+        return serializedValue
             .asString()
             .map(Result::<String, String>success)
-            .orElseGet(() -> Result.failure("Expected string, got " + serializedParameter.toString()));
+            .orElseGet(() -> Result.failure("Expected string, got " + serializedValue.toString()));
     }
 
     @Override
-    public SerializedParameter serializeParameter(final String parameter) {
-        return SerializedParameter.of(parameter);
+    public SerializedValue serializeValue(final String value) {
+        return SerializedValue.of(value);
     }
 }
 ```
@@ -194,21 +194,21 @@ public class RunHeatersActivity {
 @ActivitiesMapped({RunHeatersActivity.class})
 public class RunHeatersMapper implements ActivityMapper {
 
-    // Instantiate a ParameterMapper for each parameter of the RunHeater activity
-    // These allow us to delegate to ParameterMappers for parameter-specific work
-    private static final ParameterMapper<Double> mapper_heatDuration = new NullableParameterMapper<>(new DoubleParameterMapper());
-    private static final ParameterMapper<Integer> mapper_heatIntensity = new NullableParameterMapper<>(new IntegerParameterMapper());
+    // Instantiate a ValueMapper for each parameter of the RunHeater activity
+    // These allow us to delegate to ValueMappers for parameter-specific work
+    private static final ValueMapper<Double> mapper_heatDuration = new NullableValueMapper<>(new DoubleValueMapper());
+    private static final ValueMapper<Integer> mapper_heatIntensity = new NullableValueMapper<>(new IntegerValueMapper());
 
     @Override
-    public Map<String, Map<String, ParameterSchema>> getActivitySchemas() {
+    public Map<String, Map<String, ValueSchema>> getActivitySchemas() {
 
         // Instantiate the Activity Schemas map
-        Map<String, Map<String, ParameterSchema>> activitySchemas = new HashMap<>();
+        Map<String, Map<String, ValueSchema>> activitySchemas = new HashMap<>();
 
         // Build the Activity Schema for the RunHeaters activity
-        Map<String, ParameterSchema> runHeatersSchema = new HashMap<>();
-        runHeatersSchema.put("heatDuration", ParameterSchema.DOUBLE);
-        runHeatersSchema.put("heatIntensity", ParameterSchema.INTEGER);
+        Map<String, ValueSchema> runHeatersSchema = new HashMap<>();
+        runHeatersSchema.put("heatDuration", ValueSchema.DOUBLE);
+        runHeatersSchema.put("heatIntensity", ValueSchema.INTEGER);
 
         // Populate the Activity Schemas map
         // Note that the Activity Type name is used for the Activity Schema map
@@ -230,10 +230,10 @@ public class RunHeatersMapper implements ActivityMapper {
         for (final var entry : serializedActivity.getParameters().entrySet()) {
             switch (entry.getKey()) {
                 case "heatDuration":
-                    activity.heatDuration = this.mapper_heatDuration.deserializeParameter(entry.getValue()).getSuccessOrThrow();
+                    activity.heatDuration = this.mapper_heatDuration.deserializeValue(entry.getValue()).getSuccessOrThrow();
                     break;
                 case "heatIntensity":
-                    activity.heatIntensity = this.mapper_heatIntensity.deserializeParameter(entry.getValue()).getSuccessOrThrow();
+                    activity.heatIntensity = this.mapper_heatIntensity.deserializeValue(entry.getValue()).getSuccessOrThrow();
                     break;
                 default:
                     // Unexpected parameter key present, return empty optional
@@ -245,16 +245,16 @@ public class RunHeatersMapper implements ActivityMapper {
     }
 
     @Override
-    public Optional<SerializedActivity serializeActivity(Activity activity) {
+    public Optional<SerializedActivity> serializeActivity(Activity activity) {
 
         // If activity is not suppoorted, return empty Optional
         if (!(activity instanceof RunHeatersActivity)) return Optional.empty();
 
         final RunHeatersActivity activity = (RunHeatersActivity)activity;
 
-        final var parameters = new HashMap<String, SerializedParameter>();
-        parameters.put("heatDuration", this.mapper_heatDuration.serializeParameter(activity.heatDuration));
-        parameters.put("heatIntensity", this.mapper_heatIntensity.serializeParameter(activity.heatIntensity));
+        final var parameters = new HashMap<String, SerializedValue>();
+        parameters.put("heatDuration", this.mapper_heatDuration.serializeValue(activity.heatDuration));
+        parameters.put("heatIntensity", this.mapper_heatIntensity.serializeValue(activity.heatIntensity));
 
         return Optional.of(new SerializedActivity(ACTIVITY_TYPE, parameters));
     }
