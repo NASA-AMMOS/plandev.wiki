@@ -144,28 +144,50 @@ be created by passing one `ValueMapper` into another during instantiation.
 Although we provide Value Mappers for supported parameter types, it is
 entirely acceptable to create custom Value Mappers for use in custom Activity
 Mappers. This can be done by writing a Java class which implements the
-`ValueMapper` interface. Below is a Value Mapper for a String type
-parameter as an example:
+`ValueMapper` interface. Below is a Value Mapper for an apache `Vector3D` type as an example:
 
 ```java
-public final class StringValueMapper implements ValueMapper<String> {
-    @Override
-    public ValueSchema getValueSchema() {
-        return ValueSchema.STRING;
-    }
+public class Vector3DValueMapper implements ValueMapper<Vector3D> {
 
-    @Override
-    public Result<String, String> deserializeValue(final SerializedValue serializedValue) {
-        return serializedValue
-            .asString()
-            .map(Result::<String, String>success)
-            .orElseGet(() -> Result.failure("Expected string, got " + serializedValue.toString()));
-    }
+  @Override
+  public ValueSchema getValueSchema() {
+    return ValueSchema.ofSequence(ValueSchema.REAL);
+  }
 
-    @Override
-    public SerializedValue serializeValue(final String value) {
-        return SerializedValue.of(value);
-    }
+  @Override
+  public Result<Vector3D, String> deserializeValue(final SerializedValue serializedValue) {
+    return serializedValue
+        .asList()
+        .map(Result::<List<SerializedValue>, String>success)
+        .orElseGet(() -> Result.failure("Expected list, got " + serializedValue.toString()))
+        .match(
+            serializedElements -> {
+              if (serializedElements.size() != 3) return Result.failure("Expected 3 components, got " + serializedElements.size());
+              final var components = new double[3];
+              final var mapper = new DoubleValueMapper();
+              for (int i=0; i<3; i++) {
+                final var result = mapper.deserializeValue(serializedElements.get(i));
+                if (result.getKind() == Result.Kind.Failure) return result.mapSuccess(_left -> null);
+
+                // SAFETY: `result` must be a Success variant.
+                components[i] = result.getSuccessOrThrow();
+              }
+              return Result.success(new Vector3D(components));
+            },
+            Result::failure
+        );
+  }
+
+  @Override
+  public SerializedValue serializeValue(final Vector3D value) {
+    return SerializedValue.of(
+        List.of(
+            SerializedValue.of(value.getX()),
+            SerializedValue.of(value.getY()),
+            SerializedValue.of(value.getZ())
+        )
+    );
+  }
 }
 ```
 
