@@ -6,85 +6,85 @@ Details on how to write a query and mutation can be found [here](https://graphql
 ### 1.  Query Schema for Plan
 ```
 type Query {
-	...
-	plan(id: ID!): Plan
-	plans: [Plan]!
-	...
+  ...
+  plan(id: ID!): Plan
+  plans: [Plan]!
+  ...
 }
 ```
 #### Plan's Schema
 ```
 type Plan {
-	activityInstances: [ActivityInstance]!
-	adaptation: Adaptation
-	adaptationId: String!
-	startTimestamp: String!
-	endTimestamp: String!
-	id: ID!
-	name: String!
+  activityInstances: [ActivityInstance]!
+  adaptation: Adaptation
+  adaptationId: String!
+  startTimestamp: String!
+  endTimestamp: String!
+  id: ID!
+  name: String!
 }
 ```
 ####  Activity Instance's Schema
 ```
 type ActivityInstance {
-	id: ID!
-	parameters: [ActivityInstanceParameter]!
-	startTimestamp: String!
-	type: String!
+  id: ID!
+  parameters: [ActivityInstanceParameter]!
+  startTimestamp: String!
+  type: String!
 }
 type ActivityInstanceParameter {
-	name: String!
-	value: ActivityInstanceParameterValue!
+  name: String!
+  value: ActivityInstanceParameterValue!
 }
 
 ```
 #### Adaptation's Schema
 ```
 type Adaptation {
-	activityType(name: String!): ActivityType
-	activityTypes: [ActivityType]
-	id: ID!
-	mission: String!
-	name: String!
-	owner: String!
-	version: String!
+  activityType(name: String!): ActivityType
+  activityTypes: [ActivityType]
+  id: ID!
+  mission: String!
+  name: String!
+  owner: String!
+  version: String!
 }
 ```
 #### Activity type's Schema
 ```
 type ActivityType {
-	name: String!
-	parameter(name: String!): ActivityTypeParameter
-	parameters: [ActivityTypeParameter]!
+  name: String!
+  parameter(name: String!): ActivityTypeParameter
+  parameters: [ActivityTypeParameter]!
 }
 type ActivityTypeParameter {
-	default: ActivityTypeParameterDefault
-	name: String!
-	schema: ActivityTypeParameterSchema
+  default: ActivityTypeParameterDefault
+  name: String!
+  schema: ActivityTypeParameterSchema
 }
 ```
 ### 2. Query Schema for Simulation
 ```
 type  Query {
-	simulate(planId: String!, samplingPeriod: Float!): SimulationResponse
+  simulate(planId: String!, samplingPeriod: Float!): SimulationResponse
 }
 ```
 #### Simulation Response & Result's Schema
 ```
 type SimulationResponse {
-	message: String
-	results: [SimulationResult!]
-	success: Boolean!
-	violations: [Violation!]
+  message: String
+  results: [SimulationResult!]
+  success: Boolean!
+  violations: [Violation!]
 }
 type SimulationResult {
-	name: String!
-	start: String!
-	values: [SimulationResultValue!]!
+  name: String!
+  start: String!
+  values: [SimulationResultValue!]!
 }
 type SimulationResultValue {
-	x: Float!
-	y: SimulationResultValueY!
+  x: Float!
+  y: SimulationResultValueY!
 }
 ```
 ### 3. Mutation Schema
