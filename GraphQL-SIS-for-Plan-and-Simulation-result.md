@@ -313,12 +313,12 @@ mutation {
 ### Updating an activity instance
 ```
 mutation {
-	updateActivityInstance(activityInstance:{
-	  id:"5f4e7c596d2c237b61fca4c6",
-	  parameters:{name:""}, 
-	  startTimestamp:"2020-116T00:00:00", 
-	  type: "TurnInstrumentOff"}, 
-	  planId:"5f492c60ae0dec17320e5bed" )
+  updateActivityInstance(activityInstance:{
+    id:"5f4e7c596d2c237b61fca4c6",
+    parameters:{name:""}, 
+    startTimestamp:"2020-116T00:00:00", 
+    type: "TurnInstrumentOff"}, 
+    planId:"5f492c60ae0dec17320e5bed" )
   {
     success
     message
