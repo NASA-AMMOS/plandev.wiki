@@ -295,7 +295,7 @@ mutation {
 ### Deleting an adaptation
 ```
 mutation {
-  deleteAdaptation(id:"5f492c3b8d1d733cf46f498e"){
+  deleteAdaptation(id:"5f492c3b8d1d733cf46f498e") {
     message
     success
   }
@@ -304,7 +304,7 @@ mutation {
 ### Deleting a plan
 ```
 mutation {
-  deletePlan(id:"5f5cef46a88a0b4299b501c7"){
+  deletePlan(id:"5f5cef46a88a0b4299b501c7") {
     message
     success
   }
@@ -313,7 +313,7 @@ mutation {
 ### Updating an activity instance
 ```
 mutation {
-  updateActivityInstance(activityInstance:{
+  updateActivityInstance(activityInstance: {
     id:"5f4e7c596d2c237b61fca4c6",
     parameters:{name:""}, 
     startTimestamp:"2020-116T00:00:00", 
