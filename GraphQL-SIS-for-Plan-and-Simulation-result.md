@@ -1,5 +1,5 @@
 Aerie uses GraphQL as the API to interact with the system.  One way to interact with Aerie is to use [Apollo Client](https://www.apollographql.com/docs/react/).  Users can also use the [playground](https://aerie-develop.jpl.nasa.gov:27184) to try out different queries.  Note, some of the multations that require a unique input scalar (Upload) might not work using the playground.    
-Details on how to write a query and mutation can be found [here](https://graphql.org/learn/queries/)  
+Details on how to write a query and mutation can be found [here](https://graphql.org/learn/queries/).  
 
 ## Schema (as of Sep. 15th 2020)
 
@@ -292,7 +292,7 @@ mutation {
   }
 }
 ```
-### Deleing an adaptation
+### Deleting an adaptation
 ```
 mutation {
   deleteAdaptation(id:"5f492c3b8d1d733cf46f498e"){
@@ -301,7 +301,7 @@ mutation {
   }
 }
 ```
-### Deleing a plan
+### Deleting a plan
 ```
 mutation {
   deletePlan(id:"5f5cef46a88a0b4299b501c7"){
