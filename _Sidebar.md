@@ -10,6 +10,7 @@
 ## [User Guide](https://github.jpl.nasa.gov/MPS/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.jpl.nasa.gov/MPS/aerie/wiki/Merlin-Activity-Plans)
   * [Aerie Command Line Interface](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Command-Line-Interface)
+  * [GraphQL SIS for Plan and Simulation Result](https://github.jpl.nasa.gov/Aerie/aerie/wiki/GraphQL-SIS-for-Plan-and-Simulation-result)
   * [Aerie Planning UI](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Planning-UI)
   * [UI Configurability](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability)
   * [Aerie Editor (Falcon)](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Editor)
