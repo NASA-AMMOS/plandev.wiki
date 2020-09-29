@@ -8,26 +8,26 @@ The editor needs to be installed on a machine for each user in their home direct
 
 The editor can be integrated with mission SEQGEN adaptations by adding an SMF file to the editor [workspace](https://code.visualstudio.com/docs/editor/multi-root-workspaces). The editor parses SMF files in the workspace and uses them to validate sequences. The editor also outputs sequences in both the SASF and SATF formats, which can be ingested by SEQGEN to create an SSF file. In Figure 1 below, the SMF file can be seen in the workspace. As users start typing valid command stems, an autocomplete popover appears, filtering and listing all commands starting with that stem.
 
-![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%207.png)  
+![](images/fig-7.png)
 *Figure 1: Code completion of commands based on SMF file in the workspace.*
 
 Additionally, Figure 2 shows the support for real-time sequence validation as users type commands. For wrong command stems, missing parameters, or wrong parameter names, the incorrect area will be underlined in red and an error message tooltip will be displayed upon hover.
 
-![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%208.png)  
+![](images/fig-8.png)
 *Figure 2: Error diagnostics of incorrect parameter names for a command.*
 
 ## Git Integration
 
-All files in the workspace live on the editor installation machine. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git](https://code.visualstudio.com/docs/editor/versioncontrol#_git-support) documentation. 
+All files in the workspace live on the editor installation machine. However, there is inherent support for pointing the application to a [Git](https://git-scm.com/) repository where files may be shared and stored for the whole mission. Git is available if the workspace is pointed to a directory that contains a [.git](https://githowto.com/git_internals_git_directory) directory. For more advanced integration on VS Code and Git, please refer to the [VS Code Git](https://code.visualstudio.com/docs/editor/versioncontrol#_git-support) documentation.
 
 ## Explorer
 
 Users can create, delete, and rename files and directories via the Explorer. For a more detailed explanation   see the [VS Code Explorer](https://code.visualstudio.com/docs/getstarted/userinterface#_explorer) documentation.
 
-![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%209.png) 
+![](images/fig-9.png)
 *Figure 3: To create files and folders use the icons shown at the upper right corner of the Explorer.*
- 
-![](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/docs/UserGuideImages/fig%2010.png)  
+
+![](images/fig-10.png)
 *Figure 4: To rename any file or folder double click on the name, which will turn name field into an input box.*
 
 ## SEQGEN Integration
