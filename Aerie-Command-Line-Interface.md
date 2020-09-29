@@ -1,11 +1,11 @@
-The Aerie command line interface for planning allows manipulation of plans in batch using the commands listed below. In order to use the command line interface users have run Aerie on their localhost, where the end points are hardcoded in an Aerie config file. In the future, the CLI can be configured to point to any host machine to make requests against. At that point, aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured. Example input/output JSON is given in the [appendix](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide-Appendix) for reference.
+The Aerie command line interface (CLI) for planning allows manipulation of plans in batch using the commands listed below. In order to use the CLI users have must run Aerie on their localhost, where the CLI will reference Aerie interface end-points that are hard-coded in an Aerie config file. In the future, the CLI can be configured to point to any host machine to make requests against. At that point, Aerie services can run anywhere, and the CLI will work from any other machine as long as it has the proper host configured. Example input/output JSON is given in the [appendix](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide-Appendix) for reference.
 
 ## Installation
 
-The CLI is contained in a JAR file that can be downloaded from [Artifactory](https://cae-artifactory.jpl.nasa.gov/). To install it, download the tar file located [here](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general-develop/gov/nasa/jpl/ammos/mpsa/aerie/aerie-develop.tar.gz). Note that you may need to log in to Artifactory to reach the download link. Decompress the file to your desired location. This can be done manually by going to your desired location in a terminal and entering
+The CLI is contained in a JAR file that can be downloaded from [Artifactory](https://cae-artifactory.jpl.nasa.gov/). To install it, download the [Aerie tar file](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/general/gov/nasa/jpl/aerie/aerie-release-0.4.0.tar.gz). Note that you will need to log in to Artifactory to reach the download link. Decompress the file to your desired location. This can be done manually by going to your desired location in a terminal and entering
 
 ```sh
-tar -xzf ~/Downloads/aerie-develop.tar.gz
+tar -xzf ~/Downloads/aerie-release-X.X.X.tar.gz
 ```
 
 The JAR will now be located at `<installation-path>/merlin-cli/merlin-cli.jar`. The CLI can now be run by executing
@@ -14,7 +14,7 @@ The JAR will now be located at `<installation-path>/merlin-cli/merlin-cli.jar`. 
 java -jar <installation-path>/merlin-cli/merlin-cli.jar
 ```
 
-but this is cumbersome, so we suggest setting up an alias to run the cli. For shells such as Bash and Zsh (the default shells for recent Macintosh computers), this can be done as such:
+but this is cumbersome, so we suggest setting up an alias to run the CLI. For shells such as Bash and Zsh (the default shells for recent Macintosh computers), this can be done as such:
 
 ```sh
 alias merlin-cli="java -jar <installation-path>/merlin-cli/merlin-cli.jar"
@@ -26,7 +26,7 @@ Below is an example of how to install the merlin CLI to `~/opt` after downloadin
 
 ```sh
 cd ~/opt
-tar -xzf ~/Downloads/aerie-develop.tar.gz
+tar -xzf ~/Downloads/aerie-release-X.X.X.tar.gz
 alias merlin-cli="java -jar ~/opt/merlin-cli/merlin-cli.jar"
 ```
 
