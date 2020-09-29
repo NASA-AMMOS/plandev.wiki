@@ -1,5 +1,5 @@
-Aerie uses GraphQL as the API to interact with the system.  One way to interact with Aerie is to use [Apollo Client](https://www.apollographql.com/docs/react/).  Users can also use the [playground](https://aerie-develop.jpl.nasa.gov:27184) to try out different queries.  Note, some of the multations that require a unique input scalar (Upload) might not work using the playground.    
-Details on how to write a query and mutation can be found [here](https://graphql.org/learn/queries/).  
+Aerie uses GraphQL as the API to interact with the system. One way to interact with Aerie is to use [Apollo Client](https://www.apollographql.com/docs/react/).  Users can also use the [playground](https://aerie-develop.jpl.nasa.gov:27184) to try out different queries.  Note, some of the mutations that require a unique input scalar (file upload) might not work using the playground.    
+Details on how to write GraphQL queries and mutations is found on the [GraphQL website](https://graphql.org/learn/queries/).  
 
 ## Schema (as of Sep. 15th 2020)
 
