@@ -1,13 +1,9 @@
-Users can create custom planning views for different sub-systems    
-(e.g. science, engineering, thermal, etc.), where only data (e.g. activities and states) for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file and how to update it is the subject of this document.
+Users can create custom planning views for different sub-systems (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and states) for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file and how to update it is the subject of this document.
 
 # Panel Editor
 
-In order to change the configuration object, navigate to the plan page  
-and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer.  
-Make your changes to the JSON object and press `⌘s (command s)`.  
-You should see the UI update with your changes as long as your JSON object has no errors.  
-Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF). 
+In order to change the configuration object, navigate to the plan page and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer. Make your changes to the JSON object and press `⌘s (command s)`.  
+You should see the UI update with your changes as long as your JSON object has no errors. Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF). 
 
 **Note that edited configurations are not currently saved between browser refreshes. This will be added in future releases.**
 
