@@ -2,7 +2,7 @@ Aerie Editor (Falcon) is a web-based [Visual Studio Code](https://code.visualstu
 
 ## Installation
 
-The editor needs to be installed on a machine for each user in their home directory. This ensures the users files are available for editing in the explorer and are not exposed to other users on the system. You can find more complete installation instructions [here](https://github.jpl.nasa.gov/Aerie/aerie-editor/blob/develop/docs/DEPLOYMENT.md).
+The editor needs to be installed on a machine for each user in their home directory. This ensures the users files are available for editing in the explorer and are not exposed to other users on the system. Complete [installation instructions](https://github.jpl.nasa.gov/Aerie/aerie-editor/blob/develop/docs/DEPLOYMENT.md).
 
 ## Basic Usage
 
@@ -11,7 +11,7 @@ The editor can be integrated with mission SEQGEN adaptations by adding an SMF fi
 ![](images/fig-7.png)
 *Figure 1: Code completion of commands based on SMF file in the workspace.*
 
-Additionally, Figure 2 shows the support for real-time sequence validation as users type commands. For wrong command stems, missing parameters, or wrong parameter names, the incorrect area will be underlined in red and an error message tooltip will be displayed upon hover.
+Additionally, Figure 2 shows the support for real-time sequence validation as users type commands. For wrong command stems, missing parameters, or wrong parameter names, the incorrect area will be underlined in red and an error message tool-tip will be displayed upon hover.
 
 ![](images/fig-8.png)
 *Figure 2: Error diagnostics of incorrect parameter names for a command.*
@@ -32,7 +32,7 @@ Users can create, delete, and rename files and directories via the Explorer. For
 
 ## SEQGEN Integration
 
-To invoke SEQGEN, click the button that shows up at the bottom of the editor window that says `run Seqgen`. Note that the button will only show up if SEQGEN and [eurcseq](https://github.jpl.nasa.gov/Europa-PESS/sequencing) is installed on the machine (on the `PATH`) that the editor is installed on. After running SEQGEN, the SSF file will be added to the editor workspace. If the workspace is a Git repository then the output files will be added to the repo as changed files but not as commits. To add them to the repo, users need to do a commit and push.
+To invoke SEQGEN, click the button that shows up at the bottom of the editor window that says `run Seqgen`. Note that the button will only show up if SEQGEN and [eurcseq](https://github.jpl.nasa.gov/Europa-PESS/sequencing) is installed on the machine (on the `PATH`) that the editor is installed on. After running SEQGEN, the SSF file will be added to the editor workspace. If the workspace is a Git repository then the output files will be added to the repository as changed files but not as commits. To add them to the repository, users need to do a commit and push.
 
 ### Configuration
 
