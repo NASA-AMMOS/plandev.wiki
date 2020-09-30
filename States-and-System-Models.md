@@ -1,10 +1,10 @@
 ## Merlin States
-In Merlin, a state is any value that is tracked during the course of a simulation. Merlin states can be used for a myriad of purposes, including tracking of finite resources, various geometric attributes, ground and flight events, spacecraft states that are altered by activities, and more. In Aerie 0.4, we provide two types of states that can be used in adaptations: settable and cumulable. 
+In Merlin, a state is any value that is tracked during the course of a simulation. Merlin states can be used for a myriad of purposes, including tracking of finite resources, various geometric attributes, ground and flight events, spacecraft states that are altered by activities, and more. In Aerie provides two types of states that can be used in adaptations: settable and cumulable. 
 
-Settable states are states whose value can be changed by setting it directly to a desired value. An very common example of a settable state would be a spacecraft or instrument mode. Cumulable states are states whose value can be changed by adding a value to the current value. Examples of cumulable states include remaining battery capacity and volume in a data channel.
+Settable states are states whose value can be changed by setting its value directly. A common example of a settable state would be a spacecraft or instrument mode. Cumulable states are states whose value can be changed by adding a value to the current value. Examples of cumulable states include remaining battery capacity and volume in a data channel.
 
 ## Creating States
-To create states in Merlin, the first thing you will need is an instance of our `IndependentStateFactory`. This factory hides away the details of settable and cumulable states so adaptation engineers only need declare the states they want to include in their adaptation. Let's take a look at an example state declaration class:
+To create states in Merlin, the first thing you will need is an instance of the `IndependentStateFactory`. This factory hides the details of settable and cumulable states so adaptation engineers only need declare the states they want to include in their adaptation. An example state declaration class follows:
 
 ExampleStates
 ```java
@@ -25,14 +25,14 @@ public class ExampleStates {
 }
 ```
 
-Here the `activities` and `factory` variables are created using the `activityQuerier`, `query` and `ctx` variables from the Querier shown on the [Developing an Adaptation](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation) page. The `activities` variable can be used to construct [activity constraints](https://github.jpl.nasa.gov/MPS/aerie/wiki/Constraints#activities).With the factory instantiated, states can be created by simply calling the appropriate method for the desired state type. References to these states are kept `public static final` so that activity models may easily access states while keeping them safe from reassignment, which would surely cause issues. The `violableConstraints` list at the bottom should be used to declare `ViolableConstraints`, for which more information can be found on the [Constraints](https://github.jpl.nasa.gov/MPS/aerie/wiki/Constraints) page.
+In this example the `activities` and `factory` variables are created using the `activityQuerier`, `query` and `ctx` variables from the Querier shown on the [Developing an Adaptation](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation) page. The `activities` variable can be used to construct [activity constraints](https://github.jpl.nasa.gov/MPS/aerie/wiki/Constraints#activities). With the factory instantiated, states can be created by simply calling the appropriate method for the desired state type. References to these states are kept `public static final` so that activity models may easily access states while keeping them safe from reassignment. The `violableConstraints` list at the bottom should be used to declare `ViolableConstraints`, for which more information can be found on the [Constraints](https://github.jpl.nasa.gov/MPS/aerie/wiki/Constraints) section.
 
 It may be desirable, especially for large adaptations, to organize state declarations into separate files. In this case, you should keep a "master" state file, which instantiates the `IndependentStateFactory`. Each state declaration file should then refer to the master factory when declaring states, thus all states will be registered with the factory, and be tracked during simulation runs. 
 
-With an instance of an `IndependentStateFactory` in hand, states can now be added to your adaptation. In this section we will go over the types of states available in Aerie 0.4:
+The following section lists the types of states available in Aerie:
 
 ### Cumulable States
-In Aerie 0.4, cumulable states must have `Double` values. These can be created by supplying a name and initial value to the factory's `cumulative()` method:
+Cumulable states must have `Double` values. These can be created by supplying a name and initial value to the factory's `cumulative()` method:
 ```
 public static final DoubleState batteryCapacity = factory.cumulative("batteryCapacity", 1000000.0);
 ```
@@ -79,4 +79,4 @@ One example of a custom settable state exists in the sample-adaptation: the `cam
 public static final SettableState<Vector3D> cameraPointing = factory.settable("cameraPointing", new Vector3D(1, 0, 0), new Vector3DValueMapper());
 ```
 
-In this case, the `Vector3DValueMapper` exists in the merlin contrib module (where independent states are defined as well), so it can be imported from there. This may serve as an example, should a new custom `ValueMapper` be required.
+In this case, the `Vector3DValueMapper` exists in the Merlin contrib module (where independent states are defined as well), so it can be imported from there. This may serve as an example, should a new custom `ValueMapper` be required.
