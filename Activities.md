@@ -16,7 +16,7 @@ An activity type definition should be annotated with the `@ActivityType` tag. An
 @ActivityType(name="TurnInstrumentOff", generateMapper=True)
 ```
 
-By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are unique. The `generateMapper` flag tells Merlin to generate an activity mapper for the activity. If this is left out, or set to false, you will need to provide your own custom activity mapper. See [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activity-Mappers) for more information on activity mappers.
+By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are unique. The `generateMapper` flag tells Merlin to generate an activity mapper for the activity. If this is left out, or set to false, you will need to provide your own custom [activity mapper](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activity-Mappers).
 
 ## Activity Metadata
 Metadata of activities are structured such that the Merlin annotation processor can extract this metadata given particular keywords. Currently, the Merlin annotation processor recognizes the following tags: `contact, subsystem, brief_description, `and` verbose_description.`
@@ -67,11 +67,11 @@ The Merlin simulation engine is decoupled from the other areas of Merlin, such a
 - `delay(duration)`: Delay the currently-running activity for the given duration. On resumption, it will observe effects caused by other activities over the intervening timespan.
 - `waitForActivity(activityId)`: Delay the currently-running activity until the activity with specified ID has completed. On resumption, it will observe effects caused by other activities over the intervening timespan.
 - `waitForChildren()`: Delay the currently-running activity until all child activities have completed. On resumption, it will observe effects caused by other activities over the intervening timespan.
-- `spawn(activity)`: Spawn a new activity as a child of the currently-running activity at the current point in time. The child will initially see any effects caused by its parent up to this point. The parent will continue execution uninterrupted, and will not intially see any effects caused by its child.
-- `spawnAfter(duration, activity)`: Asynchronously spawn a new activity as a child of the currently-running activity at the specired duration after the current point in time. The child will initially see any effects caused by its parent up to that point. The parent will continue execution from the current time point uninterrupted, and will not initially see any effects caused by its child.
+- `spawn(activity)`: Spawn a new activity as a child of the currently-running activity at the current point in time. The child will initially see any effects caused by its parent up to this point. The parent will continue execution uninterrupted, and will not initially see any effects caused by its child.
+- `spawnAfter(duration, activity)`: Asynchronously spawn a new activity as a child of the currently-running activity at the specified duration after the current point in time. The child will initially see any effects caused by its parent up to that point. The parent will continue execution from the current time point uninterrupted, and will not initially see any effects caused by its child.
 - `call(activity)`: Spawn a new activity as a child of the currently-running activity at the current point in time. The child will initially see any effects caused by its parent up to this point. The parent will halt execution until the child activity has completed. This is equivalent to calling `waitForActivity(spawn(activity))`.
 
-This context is provided from the Merlin simulation engine to an adaptation's Querier (see [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier)) such that it can be imported directly into your activity models from your Querier. Below is an example of an activity which imports the `ctx` context variable from the Querier shown [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier).
+This context is provided from the Merlin simulation engine to an [adaptation's Querier](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier) such that it can be imported directly into your activity models from your Querier. Below is an example of an activity which imports the `ctx` context variable from the Querier shown [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier).
 
 ```java
 import static gov.nasa.jpl.example.states.ExampleQuerier.ctx;
