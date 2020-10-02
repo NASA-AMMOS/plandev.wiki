@@ -79,7 +79,7 @@ The `ViolableConstraint` object in the Merlin framework should be used to create
 * violation category: e.g. "severe", "moderate", etc.
 * name: a user provided name (Note violable constraint names must be unique)
 
- A list of all `ViolableConstraints` should be included in the states file such that the [adaptation Querier](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier) can easily get all ViolableConstraints to determine constraint violations for a simulation.
+ A list of all `ViolableConstraints` should be included in the states file such that the [adaptation Querier](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation#querier) can easily get all ViolableConstraints to determine constraint violations for a simulation.
 
 Example of a ViolableConstraint:
 ```
@@ -120,7 +120,7 @@ A more realistic Compound Constraint involving an activity type may describe the
                         .withCategory("moderate");
 ```
 ## Adding ViolableConstraints to a Merlin Framework Simulation
-A mission modeler can fork the Aerie repository, and replace the ViolableConstraints in [SampleMissionStates](https://github.jpl.nasa.gov/MPS/aerie/blob/develop/sample-adaptation/src/main/java/gov/nasa/jpl/ammos/mpsa/aerie/sampleadaptation/states/SampleMissionStates.java) referenced by the `List<ViolableConstraint> violableConstraints` variable to incorporate their constraints in their simulation.
+A mission modeler can fork the Aerie repository, and replace the ViolableConstraints in [SampleMissionStates](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/sample-adaptation/src/main/java/gov/nasa/jpl/ammos/mpsa/aerie/sampleadaptation/states/SampleMissionStates.java) referenced by the `List<ViolableConstraint> violableConstraints` variable to incorporate their constraints in their simulation.
 
 ### Ensuring Unique Constraint Names
 It is necessary to have a unique name for each `ViolableConstraint`. This can easily be checked by adding the following code snippet under your `violableConstraints` list:
@@ -146,6 +146,6 @@ The results of an execution of a simulation will include a list of constraint vi
 * constraint violation message - a user provided message the should describe the violation that occurred
 * a list of windows representing the times during which violations occurred - this list is a result of constraint evaluation
 
-The Merlin framework `SimpleSimulator` will return `SimulationResults` after executing a simulation, which contain a list of `ConstraintViolation` objects.  The information contained by the list of constraint violations is serialized into a JSON format, and this data is then sent to the [Aerie Planning UI](https://github.jpl.nasa.gov/MPS/aerie/wiki/Aerie-Planning-UI). The UI can be used to inspect the windows of violated constraints.  The UI visualizes a constraint with a transparent red box superimposed on a timeline. For example, the image below displays when a constraint on the `batteryCapacity` state is being violated.
+The Merlin framework `SimpleSimulator` will return `SimulationResults` after executing a simulation, which contain a list of `ConstraintViolation` objects.  The information contained by the list of constraint violations is serialized into a JSON format, and this data is then sent to the [Aerie Planning UI](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Planning-UI). The UI can be used to inspect the windows of violated constraints.  The UI visualizes a constraint with a transparent red box superimposed on a timeline. For example, the image below displays when a constraint on the `batteryCapacity` state is being violated.
 
 ![](images/ConstraintUI.png)

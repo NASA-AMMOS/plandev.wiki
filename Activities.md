@@ -1,4 +1,4 @@
-- To include: workarounds for activity and parameter mappers 
+- To include: workarounds for activity and parameter mappers
 
 The mission system's behavior is modeled as a series of activities that emit discrete events. These events are manifested by the real mission system as the schedule of tasks of ground based assets and a spacecraft's onboard sequences, commands, or flight software. Activities in Merlin are entities whose role is to emit stimuli (events) to which the mission model will react. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen".
 
@@ -9,14 +9,14 @@ Activity Type consist of:
 -   parameters that describe the range in execution and effects of the activity
 -   effect model that describes how the system will be perturbed when the activity is executed.
 
-## Activity Annotation 
+## Activity Annotation
 An activity type definition should be annotated with the `@ActivityType` tag. An activity type is declared with its name using the following annotation:
 
 ```java
 @ActivityType(name="TurnInstrumentOff", generateMapper=True)
 ```
 
-By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are unique. The `generateMapper` flag tells Merlin to generate an activity mapper for the activity. If this is left out, or set to false, you will need to provide your own custom [activity mapper](https://github.jpl.nasa.gov/MPS/aerie/wiki/Activity-Mappers).
+By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are unique. The `generateMapper` flag tells Merlin to generate an activity mapper for the activity. If this is left out, or set to false, you will need to provide your own custom [activity mapper](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers).
 
 ## Activity Metadata
 Metadata of activities are structured such that the Merlin annotation processor can extract this metadata given particular keywords. Currently, the Merlin annotation processor recognizes the following tags: `contact, subsystem, brief_description, `and` verbose_description.`
@@ -60,7 +60,7 @@ public List<String>  validateParameters() {
 ```
 
 ## Activity Effects
-Effects of activity types should be defined in the `modelEffects()` method of the activity. The `modelEffects()` method is called by the simulation engine when the activity is executed. 
+Effects of activity types should be defined in the `modelEffects()` method of the activity. The `modelEffects()` method is called by the simulation engine when the activity is executed.
 
 The Merlin simulation engine is decoupled from the other areas of Merlin, such as states and activities. The simulation context is an implicit (behind the scenes) provider of semantic simulation control and provides a number of functions which allow for specific manipulation of activities within the simulation:
 
@@ -71,7 +71,7 @@ The Merlin simulation engine is decoupled from the other areas of Merlin, such a
 - `spawnAfter(duration, activity)`: Asynchronously spawn a new activity as a child of the currently-running activity at the specified duration after the current point in time. The child will initially see any effects caused by its parent up to that point. The parent will continue execution from the current time point uninterrupted, and will not initially see any effects caused by its child.
 - `call(activity)`: Spawn a new activity as a child of the currently-running activity at the current point in time. The child will initially see any effects caused by its parent up to this point. The parent will halt execution until the child activity has completed. This is equivalent to calling `waitForActivity(spawn(activity))`.
 
-This context is provided from the Merlin simulation engine to an [adaptation's Querier](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier) such that it can be imported directly into your activity models from your Querier. Below is an example of an activity which imports the `ctx` context variable from the Querier shown [here](https://github.jpl.nasa.gov/MPS/aerie/wiki/Developing-an-Adaptation#querier).
+This context is provided from the Merlin simulation engine to an [adaptation's Querier](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation#querier) such that it can be imported directly into your activity models from your Querier. Below is an example of an activity which imports the `ctx` context variable from the Querier shown [here](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation#querier).
 
 ```java
 import static gov.nasa.jpl.example.states.ExampleQuerier.ctx;

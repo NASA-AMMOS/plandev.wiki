@@ -1,3 +1,9 @@
+
+* [Product Installation](#product-installation)
+* [System Requirements](#system-requirements)
+* [Administration](#administration)
+* [Product Support](#product-support)
+
 # Product Installation
 
 ## Installation Instructions
@@ -41,11 +47,11 @@ general/gov/nasa/jpl/aerie/aerie-editor-release-0.4.0.tar.gz
 
 # System Requirements
 
-## Software Requirements 
+## Software Requirements
 
-Name | Version 
---- | --- 
-DOCKER | 19.X 
+Name | Version
+--- | ---
+DOCKER | 19.X
 *NODEJS	| 12.X LTS
 *NPM | 6.X
 *OPEN JDK | 11.X
@@ -54,23 +60,23 @@ DOCKER | 19.X
 
 ## Supported Browsers
 
-Name | Version 
---- | --- 
+Name | Version
+--- | ---
 CHROME | LATEST
 FIREFOX | LATEST
 
 ## Hardware Requirements
 
-Hardware | Details 
---- | --- 
+Hardware | Details
+--- | ---
 CPU | 2 GIGAHERTZ (GHZ) FREQUENCY OR ABOVE
 RAM | 4 GB AT MINIMUM
 DISPLAY RESOLUTION | 2560-BY-1600, RECOMMENDED
 INTERNET CONNECTION | HIGH-SPEED CONNECTION, AT LEAST 10MBPS
 
 ## TCP Port Requirements
-Service | Port 
---- | --- 
+Service | Port
+--- | ---
 Aerie UI | 8080
 Adapataion | 27182
 Plan | 27183
@@ -78,15 +84,15 @@ RabittMQ | 15762
 Aerie Apollo | 27184
 
 # Administration
-This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 8080 from the UI container is exposed to outside. 
+This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 8080 from the UI container is exposed to outside.
 
 ## Environment Variables
 
-Aerie software does not have any environment variables at this point in time. 
-		
+Aerie software does not have any environment variables at this point in time.
+
 ## Network Communications
 
-The Aerie deployment configures the port numbers for each container via docker-compose. The port numbers must match those declared within the services' config.json. In a large majority of Aerie deployments no change to these port numbers will be needed, nor should one be made. The only port number that might be desired to change is the Aerie-UI port (8080). in this case the number to change is the first port number of the pair [XXXX:XXXX]. The second number represents the port number within the container itself.  An example of this would be ports: ["8080:80"]. The number that needs to be changed is the first port which is 8080. 
+The Aerie deployment configures the port numbers for each container via docker-compose. The port numbers must match those declared within the services' config.json. In a large majority of Aerie deployments no change to these port numbers will be needed, nor should one be made. The only port number that might be desired to change is the Aerie-UI port (8080). in this case the number to change is the first port number of the pair [XXXX:XXXX]. The second number represents the port number within the container itself.  An example of this would be ports: ["8080:80"]. The number that needs to be changed is the first port which is 8080.
 
 ## Environment Variables
 
@@ -96,12 +102,12 @@ TCP | 8080 | UI Port
 
 ## Administration Procedures
 
-Aerie is orchestrated as a set of Docker containers. Each of the software components are packaged and run in an isolated docker container independently from one another. There exists seven docker containers: 
-- Aerie-UI: Hosts the web application and communicates with Aerie via the GraphQL Apollo Server. 
-- Aerie-Apollo: The GraphQL Apollo Server which functions as the Aerie API Gateway against which clients can submit GraphQL queries and mutations. 
+Aerie is orchestrated as a set of Docker containers. Each of the software components are packaged and run in an isolated docker container independently from one another. There exists seven docker containers:
+- Aerie-UI: Hosts the web application and communicates with Aerie via the GraphQL Apollo Server.
+- Aerie-Apollo: The GraphQL Apollo Server which functions as the Aerie API Gateway against which clients can submit GraphQL queries and mutations.
 - Adaptation: Handles all the logic and functionality for the model Adaptation for activity planning.
 - Adaptation-mongo: Holds the data for Adaptation container.
-- Plan: Handles all the logic and functionality for activity planning. 
+- Plan: Handles all the logic and functionality for activity planning.
 - Plan-mongo: Holds the data for Plan container.
 - RabbitMQ: The Aerie services' message bus message exchange instance.
 
@@ -111,7 +117,7 @@ The Adaptation, Plan, and Apollo servers communicate to each other via a REST AP
 
 ## Defect Reporting Procedure
 
-All defect reports should go to aerie_support@jpl.nasa.gov. 
+All defect reports should go to aerie_support@jpl.nasa.gov.
 
 ## Points of Contact
 

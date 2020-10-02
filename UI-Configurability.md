@@ -2,8 +2,8 @@ Users can create custom planning views for different sub-systems (e.g. science, 
 
 # Panel Editor
 
-In order to change the configuration object, navigate to the plan page and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer. Make your changes to the JSON object and press `⌘s (command s)`.  
-You should see the UI update with your changes as long as your JSON object has no errors. Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF). 
+In order to change the configuration object, navigate to the plan page and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer. Make your changes to the JSON object and press `⌘s (command s)`.
+You should see the UI update with your changes as long as your JSON object has no errors. Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF).
 
 **Note that edited configurations are not currently saved between browser refreshes. This will be added in future releases.**
 
@@ -33,12 +33,12 @@ interface Panel {
 
 ## Menu
 
-Each panel can have an associated menu specified with an `action`, `icon`, and `title`.  
+Each panel can have an associated menu specified with an `action`, `icon`, and `title`.
 The current actions we support are:
 
 1. `link` adds a link that opens a new browser tab to the specified `url` in the `data` object.
-1. `restore` is useful if the panel is type [timeline](https://github.jpl.nasa.gov/MPS/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
-1. `simulate` runs a simulation. Any state bands with simulation result states will be updated after a simulation. 
+1. `restore` is useful if the panel is type [timeline](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
+1. `simulate` runs a simulation. Any state bands with simulation result states will be updated after a simulation.
 
 More actions will be supported in the future and they will be more customizable. The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
 
