@@ -1,0 +1,1 @@
+Please see the Aerie Editor Userguide [here](https://github.jpl.nasa.gov/Aerie/aerie-editor/blob/develop/docs/USERGUIDE.md).
