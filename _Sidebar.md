@@ -13,7 +13,7 @@
   * [GraphQL SIS for Plan and Simulation Result](https://github.jpl.nasa.gov/Aerie/aerie/wiki/GraphQL-SIS-for-Plan-and-Simulation-result)
   * [Aerie Planning UI](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Planning-UI)
   * [UI Configurability](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability)
-  * [Aerie Editor (Falcon)](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Editor)
+  * [Aerie Editor](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Editor)
   * [User Guide Appendix](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide-Appendix)
 
 ## [Product Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Product-Guide)
