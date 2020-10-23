@@ -493,6 +493,7 @@ mutation {
 ```
 
 # Schema Version 0.5
+The Aerie GraphQL as copied at the time of the Aerie 0.5 release.
 ```graphql
 type ActivityInstanceParameter {
   name: String!
