@@ -10,9 +10,9 @@ GraphQL is not a programming language capable of arbitrary computation, but is i
 ## Interface Overview
 The three key GraphQL terms are;
 
-**Schema**: a type system which defines the data graph. The schema is the data sub-space over which queries can be defined.
-**Query**: a JSON-like read-only operation to retrieve data from a GraphQL service.
-**Mutation**: An explicit operation to effect server side data mutation.
+* **Schema**: a type system which defines the data graph. The schema is the data sub-space over which queries can be defined.
+* **Query**: a JSON-like read-only operation to retrieve data from a GraphQL service.
+* **Mutation**: An explicit operation to effect server side data mutation.
 
 A REST API architecture defines a particular URL endpoint for each "resources". In contrast, GraphQL's conceptual model is an entity graph. As a result, entities in GraphQL are not identified by URL endpoints and GraphQL is not a REST architecture API. Instead, a GraphQL server operates on a single endpoint, and all GraphQL requests for a given service are directed at this endpoint. Queries are constructed using the query language and then submitted as part of a HTTP request (either GET or POST).
 
