@@ -150,7 +150,7 @@ query Session($ssoToken: String!) {
 }
 ```
 
-Make sure you set the proper `QUERY VARIABLE`:
+And make sure you set the proper `QUERY VARIABLE`:
 
 ```json
 {
