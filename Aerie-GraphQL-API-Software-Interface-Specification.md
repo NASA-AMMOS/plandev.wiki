@@ -97,6 +97,48 @@ With a JSON formatted result returned as such:
 ### GraphQL Playground
 The GraphQL API is described by a schema which describes the data graph. One can view the schema of the installed version of Aerie at https://<your_domain>:27184. The GraphQL playground allows one to compose and test queries. The playground also provides the functionality to export the composed query as a fully formed `curl`  command string.
 
+#### Playground Authentication
+
+In order to use queries in the playground, first you need to authenticate to get an authorization token. In the `QUERY VARIABLES` section of the playground, first define your JPL username and password:
+
+```json
+{
+  "username": "YOUR_JPL_USERNAME",
+  "password": "YOUR_JPL_PASSOWRD"
+}
+```
+
+Then you can use the following query to obtain your `ssoCookieValue`:
+
+```gql
+mutation Login($username: String!, $password: String!) {
+  login(username: $username, password: $password) {
+    message
+    ssoCookieName
+    ssoCookieValue
+    success
+  }
+}
+```
+
+Next, take the `ssoCookieValue` to the `HTTP HEADERS` tab and add it in the `authorization` header:
+
+```json
+{
+  "authorization": "SSO_COOKIE_VALUE_HERE"
+}
+``` 
+
+You should now be able to make queries using the playground. For example try querying for all the adaptation names:
+
+```gql
+query Adaptations {
+  adaptations {
+    name
+  }
+}
+```
+
 ### Browser Developer Console
 Requests can also be tested from the browser. Navigating to https://<your_domain>:27184, open a developer console, and paste in:
 ```javascript
