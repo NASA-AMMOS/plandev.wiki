@@ -139,7 +139,7 @@ query Adaptations {
 }
 ```
 
-Note your CAM server configuration determines how long your token is alive. If your session expires you will have to re-authenticate and put your new token in the `authorization` header. If you want to check if your session is alive before doing any other queries, you can use this query:
+Note your CAM server configuration determines how long your token is valid. If your session expires you will have to re-authenticate and put your new token in the `authorization` header. If you want to check if your session is alive before doing any other queries, you can use this query:
 
 ```gql
 query Session($ssoToken: String!) {
