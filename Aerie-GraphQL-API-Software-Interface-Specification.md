@@ -154,7 +154,7 @@ Make sure you set the proper `QUERY VARIABLE`:
 
 ```json
 {
-  "ssoTokwn": "SSO_COOKIE_VALUE_HERE"
+  "ssoToken": "SSO_COOKIE_VALUE_HERE"
 }
 ```
 
