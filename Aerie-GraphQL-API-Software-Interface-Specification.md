@@ -121,7 +121,7 @@ mutation Login($username: String!, $password: String!) {
 }
 ```
 
-Next, take the `ssoCookieValue` to the `HTTP HEADERS` tab and add it in the `authorization` header:
+Next, take the `ssoCookieValue` to the `HTTP HEADERS` section and add it in the `authorization` header:
 
 ```json
 {
