@@ -173,8 +173,8 @@ Finally if you want to terminate your session you can use this query:
 ```gql
 mutation Logout {
   logout {
-      message
-    	success
+    message
+    success
   }
 }
 ```
