@@ -151,6 +151,34 @@ query Session {
 }
 ```
 
+If you want to get user information regarding your session you can use the following query:
+
+```gql
+query User {
+  user {
+    message
+    success
+    user {
+      filteredGroupList
+      fullName
+      groupList
+      userId
+    }
+  }
+}
+```
+
+Finally if you want to terminate your session you can use this query:
+
+```gql
+mutation Logout {
+  logout {
+      message
+    	success
+  }
+}
+```
+
 ### Browser Developer Console
 Requests can also be tested from the browser. Navigating to https://<your_domain>:27184, open a developer console, and paste in:
 ```javascript
