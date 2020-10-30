@@ -75,7 +75,7 @@ One may build and send a query or mutation via any means that enable an HTTP POS
 ```bash
 curl -g 'https://aerie-develop.jpl.nasa.gov:27184?query={plans{id}}'
 -H 'Accept-Encoding: gzip, deflate, br'
--H 'Authorization: CAM_SSO_COOKIE_VALUE_HERE'
+-H 'Authorization: SSO_COOKIE_VALUE_HERE'
 -H 'Content-Type: application/json'
 -H 'Accept: application/json'
 -H 'Connection: keep-alive'
@@ -165,7 +165,7 @@ Requests can also be tested from the browser. Navigating to https://<your_domain
 fetch('', {
   method:  'POST',
   headers: {
-    'Authorization': 'CAM_SSO_COOKIE_VALUE_HERE',
+    'Authorization': 'SSO_COOKIE_VALUE_HERE',
     'Content-Type':  'application/json',
     'Accept':  'application/json',
   },
