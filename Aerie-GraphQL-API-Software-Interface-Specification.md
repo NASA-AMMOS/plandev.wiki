@@ -151,7 +151,7 @@ query Session {
 }
 ```
 
-If you want to get user information regarding your session you can use the following query:
+If you want to get user information regarding your session you can use this query:
 
 ```gql
 query User {
