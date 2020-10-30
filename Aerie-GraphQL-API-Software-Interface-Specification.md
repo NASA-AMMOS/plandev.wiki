@@ -156,14 +156,12 @@ If you want to get user information regarding your session you can use this quer
 ```gql
 query User {
   user {
+    filteredGroupList
+    fullName
+    groupList
     message
     success
-    user {
-      filteredGroupList
-      fullName
-      groupList
-      userId
-    }
+    userId
   }
 }
 ```
