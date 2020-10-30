@@ -143,19 +143,11 @@ query Adaptations {
 Note your CAM server configuration determines how long your token is valid. If your session expires you will have to re-authenticate and put your new token in the `authorization` header. If you want to check if your session is alive before doing any other queries, you can use this query:
 
 ```gql
-query Session($ssoToken: String!) {
-  session(ssoToken: $ssoToken) {
+query Session {
+  session {
     message
     success
   }
-}
-```
-
-And make sure you set the proper `QUERY VARIABLE`:
-
-```json
-{
-  "ssoToken": "SSO_COOKIE_VALUE_HERE"
 }
 ```
 
