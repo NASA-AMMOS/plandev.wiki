@@ -257,9 +257,14 @@ type Plan {
 ```graphql
 type ActivityInstance {
   id: ID!
-  parameters: [ActivityInstanceParameter]!
-  startTimestamp: String!
   type: String!
+  parameters: [ActivityInstanceParameter]!
+
+  startTimestamp: String!
+  duration: Float
+
+  parent: String
+  children: [String!]
 }
 type ActivityInstanceParameter {
   name: String!
