@@ -13,7 +13,7 @@
   * [Aerie GraphQL API](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification)
   * [Aerie Planning UI](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Planning-UI)
   * [UI Configurability](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability)
-  * [Aerie Editor (Falcon)](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Editor-(Falcon))
+  * [Aerie Editor -Falcon](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Editor-Falcon)
   * [User Guide Appendix](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide-Appendix)
 
 ## [Product Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Product-Guide)
