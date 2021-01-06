@@ -496,10 +496,23 @@ query {
 
 ### Creating a activity instances
 ```graphql
-mutation {
+mutation CreateActivityInstances {
   createActivityInstances(
-	  activityInstances:{parameters:{name:""}, startTimestamp:"2020-116T00:00:00", type: "TurnInstrumentOn"}, planId:"5f492c60ae0dec17320e5bed" ) 
-  {
+    planId: "5ff350fc63ee884f69adea27"
+    activityInstances: [
+      {
+        parameters: []
+        startTimestamp: "2020-001T00:00:01"
+        type: "PeelBanana"
+      }
+      {
+        parameters: [{ name: "peelDirection", value: "fromTip" }]
+        startTimestamp: "2020-001T00:00:03"
+        type: "PeelBanana"
+      }
+    ]
+  ) {
+    ids
     message
     success
   }
