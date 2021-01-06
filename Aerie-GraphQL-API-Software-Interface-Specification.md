@@ -594,6 +594,24 @@ mutation {
 # Schema Version 0.5
 The Aerie GraphQL as copied at the time of the Aerie 0.5 release.
 ```graphql
+scalar ActivityInstanceParameterValue
+scalar ActivityTypeParameterDefault
+scalar ActivityTypeParameterSchema
+scalar ConstraintStructure
+scalar SimulationResultValueY
+scalar StateSchema
+scalar UiPanel
+
+type ActivityInstance {
+  children: [String!]
+  duration: Float
+  id: ID!
+  parameters: [ActivityInstanceParameter]!
+  parent: String
+  startTimestamp: String!
+  type: String!
+}
+
 type ActivityInstanceParameter {
   name: String!
   value: ActivityInstanceParameterValue
@@ -603,8 +621,6 @@ input ActivityInstanceParameterInput {
   name: String!
   value: ActivityInstanceParameterValue
 }
-
-scalar ActivityInstanceParameterValue
 
 type ActivityType {
   name: String!
@@ -617,10 +633,6 @@ type ActivityTypeParameter {
   name: String!
   schema: ActivityTypeParameterSchema
 }
-
-scalar ActivityTypeParameterDefault
-
-scalar ActivityTypeParameterSchema
 
 type Adaptation {
   activityType(name: String!): ActivityType
@@ -637,18 +649,11 @@ type Associations {
   stateIds: [String!]!
 }
 
-enum CacheControlScope {
-  PUBLIC
-  PRIVATE
-}
-
 type Constraint {
   category: String!
   message: String!
   name: String!
 }
-
-scalar ConstraintStructure
 
 input CreateActivityInstance {
   parameters: [ActivityInstanceParameterInput!]!
@@ -674,16 +679,11 @@ type CreatePlanResponse {
   success: Boolean!
 }
 
-type GetUserResponse {
-  message: String
-  success: Boolean!
-  user: User
-}
-
 type LoginResponse {
+  editorUrl: String
   lbCookieName: String
   lbCookieValue: String
-  message: String
+  message: String!
   ssoCookieName: String
   ssoCookieValue: String
   success: Boolean!
@@ -711,7 +711,7 @@ type Mutation {
   deleteAdaptation(id: ID!): Response
   deletePlan(id: ID!): Response
   login(username: String!, password: String!): LoginResponse
-  logout(ssoToken: String!): Response
+  logout: Response
   updateActivityInstance(
     activityInstance: UpdateActivityInstance!
     planId: ID!
@@ -733,13 +733,17 @@ type Query {
   activityTypes(adaptationId: ID!): [ActivityType]!
   adaptation(id: ID!): Adaptation
   adaptations: [Adaptation]!
-  getUser(ssoToken: String!): GetUserResponse
-  hasSession(ssoToken: String!): Response
   plan(id: ID!): Plan
   plans: [Plan]!
-  simulate(planId: String!, samplingPeriod: Float!): SimulationResponse
+  session: Response
+  simulate(
+    adaptationId: String!
+    planId: String!
+    samplingPeriod: Float!
+  ): SimulationResponse
   stateTypes(adaptationId: ID!): [StateType!]!
   uiStates: [UiState!]!
+  user: UserResponse
   validateParameters(
     activityTypeName: String!
     adaptationId: ID!
@@ -763,6 +767,7 @@ type SimulationResponse {
 
 type SimulationResult {
   name: String!
+  schema: StateSchema!
   start: String!
   values: [SimulationResultValue!]!
 }
@@ -771,10 +776,6 @@ type SimulationResultValue {
   x: Float!
   y: SimulationResultValueY!
 }
-
-scalar SimulationResultValueY
-
-scalar StateSchema
 
 type StateType {
   name: String!
@@ -785,8 +786,6 @@ type TimeRange {
   end: Float!
   start: Float!
 }
-
-scalar UiPanel
 
 type UiState {
   id: ID!
@@ -801,13 +800,14 @@ input UpdateActivityInstance {
   type: String
 }
 
-scalar Upload
-
-type User {
-  filteredGroupList: [String!]!
-  fullName: String!
-  groupList: [String!]!
-  userId: String!
+type UserResponse {
+  editorUrl: String
+  filteredGroupList: [String!]
+  fullName: String
+  groupList: [String!]
+  message: String!
+  success: Boolean!
+  userId: String
 }
 
 type ValidationResponse {
