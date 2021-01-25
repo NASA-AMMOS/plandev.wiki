@@ -97,7 +97,7 @@ public class RunHeater {
 }
 ```
 
-This activity first places a `PowerOnHeater` activity at the start of the activity. Next the total energy used by running a heater for a parameterized duration is subtracted from the batteryCapacity state (see Merlin resources for more information [ADD LINK]). Next the activity pauses until the duration has been reached before spawning a `PowerOffHeater` activity.
+This activity first places a `PowerOnHeater` activity at the start of the activity. Next the total energy used by running a heater for a parameterized duration is subtracted from the batteryCapacity state (see [Models and Resources](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Models-and-Resources) for more information). Next the activity pauses until the duration has been reached before spawning a `PowerOffHeater` activity.
 
 ## A Note about Decomposition
 In Merlin mission models, decomposition of an activity is not an independent method, rather it is defined within the effect model by means of invoking child activities. These activities can be invoked using the `call()` method, where the rest of the modelEffects code waits for the child activity to complete; or using the `spawn()`method, where the effect model continues to execute without waiting for the child activity to complete. This method allows any arbitrary serial and parallel arrangement of child activities. This approach replaces duration estimate based wait calls with event based waits. Hence, this allows for not keeping track of estimated durations of activities, while also improving the readability of the activity procedure as a linear sequence of events.
