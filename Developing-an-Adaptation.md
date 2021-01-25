@@ -2,7 +2,7 @@ An adaptation defines a **mission model**, giving the behavior of any measurable
 
 
 ## `package-info.java`
-An adaptation must contain, at the very least, a `package-info.java` containing containing annotations that describe the highest-level features of the adaptation. For example:
+An adaptation must contain, at the very least, a `package-info.java` containing annotations that describe the highest-level features of the adaptation. For example:
 
 ```java
 // banananation/package-info.java
