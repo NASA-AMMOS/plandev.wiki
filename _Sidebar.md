@@ -3,7 +3,7 @@
   * [Developing An Adaptation](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation)
   * [Activities](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activities)
   * [Activity Mappers](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers)
-  * [States & Models](https://github.jpl.nasa.gov/Aerie/aerie/wiki/States-and-System-Models)
+  * [Models & Resources](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Models-and-Resources)
   * [Creating Plans](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Creating-Plans)
   * [Constraints](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Constraints)
 
