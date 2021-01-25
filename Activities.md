@@ -1,16 +1,16 @@
 - To include: workarounds for activity and parameter mappers
 
-The mission system's behavior is modeled as a series of activities that emit discrete events. These events are manifested by the real mission system as the schedule of tasks of ground based assets and a spacecraft's onboard sequences, commands, or flight software. Activities in Merlin are entities whose role is to emit stimuli (events) to which the mission model will react. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen".
+The mission system's behavior is modeled as a series of activities that emit discrete events. These events are manifested by the real mission system as the schedule of tasks of ground based assets and a spacecraft's onboard sequences, commands, or flight software. Activities in Merlin are entities whose role is to emit stimuli (events) to which the mission model reacts. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen".
 
-An activity type is a prototype for activity instances to be executed in a simulation. Activity types are defined by java classes that provide an `EffectModel` to Merlin, along with a set of parameters. When compiled, each Activity Type will have its own .java file. Activity types can be organized into hierarchical packages, for example as `gov.nasa.jpl.europa.clipper.gnc.TCMActivity`
+An activity type is a prototype for activity instances to be executed in a simulation. Activity types are defined by java classes that provide an `EffectModel` to Merlin, along with a set of parameters. Each activity type exists in its own .java file, though activity types can be organized into hierarchical packages, for example as `gov.nasa.jpl.europa.clipper.gnc.TCMActivity`
 
-Activity Types consist of:
+Activity types consist of:
 -   metadata
 -   parameters that describe the range in execution and effects of the activity
 -   effect model that describes how the system will be perturbed when the activity is executed.
 
 ## Activity Annotation
-In order for Merlin to pick up an activity type, its class must be annotated with the `@ActivityType` tag. An activity type is declared with its name using the following annotation:
+In order for Merlin to detect an activity type, its class must be annotated with the `@ActivityType` tag. An activity type is declared with its name using the following annotation:
 
 ```java
 @ActivityType(name="TurnInstrumentOff", generateMapper=True)
@@ -34,7 +34,7 @@ These metadata tags are placed in a JavaDocs style comment block above the Activ
 These tags are processed, at compile time, by the annotation processor to create documentation for the Activity types that are described in the mission model.
 
 ## Activity Parameters
-Activity parameters provide the ability to tailor the behavior of an activity instance's effect model without changing the activity type. These parameters can be used determine the effects of the activity, as well as it’s duration, decomposition and expansion into commands.
+Activity parameters provide the ability to tailor the behavior of an activity instance's effect model without changing the activity type. These parameters can be used to determine the effects of the activity, as well as its duration, decomposition and expansion into commands.
 
 ```java
 /**
@@ -44,21 +44,21 @@ Activity parameters provide the ability to tailor the behavior of an activity in
 public double instrumentPower_W = 100.0;
 ```
 
-The Merlin annotation processor is again used to extract and generate serialization code for parameters of activity types. The annotation processor also allows authors of a mission model to create mission specific parameter types, ensuring that they will be recognized by the Merlin framework.
+The Merlin annotation processor is used to extract and generate serialization code for parameters of activity types. The annotation processor also allows authors of a mission model to create mission specific parameter types, ensuring that they will be recognized by the Merlin framework.
 
 Parameters of an activity can be validated and restricted by providing one or more validation methods, designated by the `@Validation` annotation:
 
 ```java
 @Validation("instrument power must be between 0.0 and 1000.0")
-public List<String>  validateInstrumentPower() {
+public boolean validateInstrumentPower() {
   return instrumentPower_W >=  0.0 && instrumentPower_W <=  1000.0;
 }
 ```
 
-Such validation methods are picked up by the Merlin annotation processor, and whenever an instance of an activity type is created, each validation method for the type is run. If one of the validation methods returns false, the error is reported and activity instance creation is rejected.
+Such validation methods are picked up by the Merlin annotation processor, and whenever an instance of an activity type is created, each validation method for the type is run. If one of the validation methods returns false, the error message (provided by the annotation) is reported and activity instance creation is rejected.
 
 ## Activity Effect Model
-Effects of activity types must be defined in an inner `EffectModel` class. The `EffectModel` class must extend the Merlin `Task` class, and contain a `run()` method, to be called by the simulation engine when the activity is executed. The `run()` method should take an instance of the adaptation's `Mission` class, enabling access to resources. Extending the `Task` class allows for simple, easy calls to the following Merlin effect methods:
+Effects of activity types must be defined in an inner `EffectModel` class. The `EffectModel` class must extend the Merlin `Task` class, and contain a `run()` method, to be called by the simulation engine when an activity instance is executed. The `run()` method should take an instance of the adaptation's `Mission` class, enabling access to resources. Extending the `Task` class allows for simple, easy calls to the following Merlin effect methods:
 
 - `delay(duration)`: Delay the currently-running activity for the given duration. On resumption, it will observe effects caused by other activities over the intervening timespan.
 - `waitFor(activityId)`: Delay the currently-running activity until the activity with specified ID has completed. On resumption, it will observe effects caused by other activities over the intervening timespan.
@@ -97,9 +97,11 @@ public class RunHeater {
 }
 ```
 
-This activity first places a `PowerOnHeater` activity at the start of the activity. Next the total energy used by running a heater for a parameterized duration is subtracted from the batteryCapacity state (see [Models and Resources](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Models-and-Resources) for more information). Next the activity pauses until the duration has been reached before spawning a `PowerOffHeater` activity.
+This activity first places a `PowerOnHeater` activity at the start of the activity. Next the total energy used by running a heater for a parameterized duration is subtracted from the batteryCapacity state (see [Models and Resources](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Models-and-Resources) for more information). Next the activity pauses until the duration has been reached before spawning a `PowerOffHeater` activity, after which the activity will complete execution.
 
 ## A Note about Decomposition
-In Merlin mission models, decomposition of an activity is not an independent method, rather it is defined within the effect model by means of invoking child activities. These activities can be invoked using the `call()` method, where the rest of the modelEffects code waits for the child activity to complete; or using the `spawn()`method, where the effect model continues to execute without waiting for the child activity to complete. This method allows any arbitrary serial and parallel arrangement of child activities. This approach replaces duration estimate based wait calls with event based waits. Hence, this allows for not keeping track of estimated durations of activities, while also improving the readability of the activity procedure as a linear sequence of events.
+In Merlin mission models, decomposition of an activity is not an independent method, rather it is defined within the effect model by means of invoking child activities. These activities can be invoked using the `call()` method, where the rest of the effect model waits for the child activity to complete; or using the `spawn()`method, where the effect model continues to execute without waiting for the child activity to complete. This method allows any arbitrary serial and parallel arrangement of child activities. This approach replaces duration estimate based wait calls with event based waits. Hence, this allows for not keeping track of estimated durations of activities, while also improving the readability of the activity procedure as a linear sequence of events.
 
+<!-- COMMENTING THIS FOR NOW, BECAUSE WITHOUT spawnAfter() THIS IS NOT QUITE TRUE
 If desirable, users can choose to follow APGEN / Blackbird paradigm by simply spawning all child activities at the beginning of the modelEffects() method, and then posting effects interleaved with `waitFor(duration)` method, where the duration is the estimate for child activity durations.
+-->
