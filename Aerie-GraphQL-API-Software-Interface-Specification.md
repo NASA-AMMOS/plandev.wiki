@@ -1,5 +1,5 @@
 ## Purpose
-This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.5 release.
+This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.6.2 release.
 
 ## Terminology and Notation
 No special notation is used in this document. See Appendix A for complete GraphQL Scheme definition.
