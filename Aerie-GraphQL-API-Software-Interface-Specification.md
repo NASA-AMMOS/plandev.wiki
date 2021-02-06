@@ -591,13 +591,12 @@ mutation {
 }
 ```
 
-# Schema Version 0.6.0
+# Schema Version 0.6.2
 The Aerie GraphQL as copied at the time of the Aerie 0.6.0 release.
 ```graphql
 scalar ActivityInstanceParameterValue
 scalar ActivityTypeParameterDefault
 scalar ActivityTypeParameterSchema
-scalar ConstraintStructure
 scalar SimulationResultValueY
 scalar StateSchema
 scalar UiPanel
@@ -644,15 +643,21 @@ type Adaptation {
   version: String!
 }
 
-type Associations {
-  activityInstanceIds: [String!]!
-  stateIds: [String!]!
-}
-
 type Constraint {
   category: String!
   message: String!
   name: String!
+}
+
+type ConstraintViolation {
+  associations: ConstraintViolationAssociations!
+  constraint: Constraint!
+  windows: [TimeRange!]!
+}
+
+type ConstraintViolationAssociations {
+  activityInstanceIds: [String!]!
+  stateIds: [String!]!
 }
 
 input CreateActivityInstance {
@@ -749,7 +754,6 @@ type Query {
     adaptationId: ID!
     parameters: [ActivityInstanceParameterInput!]!
   ): ValidationResponse
-  violableConstraints(adaptationId: ID!): [ViolableConstraint]
 }
 
 type Response {
@@ -762,7 +766,7 @@ type SimulationResponse {
   message: String
   results: [SimulationResult!]
   success: Boolean!
-  violations: [Violation!]
+  violations: [ConstraintViolation!]
 }
 
 type SimulationResult {
@@ -813,20 +817,5 @@ type UserResponse {
 type ValidationResponse {
   errors: [String!]
   success: Boolean!
-}
-
-type ViolableConstraint {
-  activityTypes: [String!]!
-  category: String
-  message: String!
-  name: String!
-  stateIDs: [String!]!
-  structure: ConstraintStructure!
-}
-
-type Violation {
-  associations: Associations!
-  constraint: Constraint!
-  windows: [TimeRange!]!
 }
 ```
