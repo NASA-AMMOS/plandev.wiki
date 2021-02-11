@@ -140,42 +140,7 @@ query Adaptations {
 }
 ```
 
-Note your CAM server configuration determines how long your token is valid. If your session expires you will have to re-authenticate and put your new token in the `authorization` header. If you want to check if your session is alive before doing any other queries, you can use this query:
-
-```gql
-query Session {
-  session {
-    message
-    success
-  }
-}
-```
-
-If you want to get user information regarding your session you can use this query:
-
-```gql
-query User {
-  user {
-    filteredGroupList
-    fullName
-    groupList
-    message
-    success
-    userId
-  }
-}
-```
-
-Finally if you want to terminate your session you can use this query:
-
-```gql
-mutation Logout {
-  logout {
-    message
-    success
-  }
-}
-```
+Note your CAM server configuration determines how long your token is valid. If your session expires you will have to re-authenticate and put your new token in the `authorization` header.
 
 ### Browser Developer Console
 Requests can also be tested from the browser. Navigating to https://<your_domain>:27184, open a developer console, and paste in:
