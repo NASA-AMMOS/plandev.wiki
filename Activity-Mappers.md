@@ -5,12 +5,14 @@ for generating Activity Mappers that use custom Value Mappers.
 
 ## What is an Activity Mapper
 
-An Activity Mapper is a Java class that both implements the `ActivityMapper`
-interface, and contains the `ActivitiesMapped` annotation. It is required that
+An Activity Mapper is a Java class that implements the `ActivityMapper`
+interface for the `ActivityType` being mapped. It is required that
 each Activity Type in an adaptation have an associated Activity Mapper, to provide
-provide three capabilities:
+provide several capabilities:
 
+- Provide the name of the activity type
 - Describe the structure of an activity type
+- Construct a default activity instance
 - Serialize instances of associated Activity Types
 - Deserialize instances of associated Activity Types
 
