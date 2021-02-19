@@ -33,58 +33,71 @@ The first thing to notice is that the interface takes a type parameter (here cal
 
 - `getName()` returns the name of the activity type being mapped
 - `getParameters()` provides the named parameter fields of the activity along with their corresponding `ValueSchema`, that describes their structure
-- `getArguments()` provides the actual values for each parameter from a provided activity instance
+- `getArguments(Instance activity)` provides the actual values for each parameter from a provided activity instance
 - `instantiateDefault()` creates a default instance of the activity type without any values provided externally
-- `instantiate()` constructs an instance of the activity type from a set of arguments, if possible
-- `getValidationFailures()` provides a list of reasons a constructed activity is invalid, if any.
+- `instantiate(Map<String, SerializedValue> arguments)` constructs an instance of the activity type from a the provided arguments, if possible
+- `getValidationFailures(Instance activity)` provides a list of reasons a constructed activity is invalid, if any.
+Note that validation failures are different from instantiation errors. Validation failures occur when a constructed activity instance's parameters are outside acceptable range.
 
+## `ValueSchema` Explained
 
+The `getParameters()` method returns a `Map<String, ValueSchema>`. In this map should be a key for every parameter, with a `ValueSchema` describing the structure of that parameter. The `ValueSchema` class provides a set of values to be used for this purpose:
 
-## Activity Schema
+`ValueSchema.BOOLEAN` represents a boolean value
+`ValueSchema.INT` represents an integer value
+`ValueSchema.REAL` represents a real number, typically with a decimal part
+`ValueSchema.STRING` represents a string of characters
+`ValueSchema.DURATION` represents a duration value
 
-Each Activity Mapper must describe the structure of its associated Activity Types
-by implementing the `getActivitySchemas()` method whose signature is shown below:
+In addition to these types, `ValueSchema` also provides some more complex types. These require parameters to describe their structure in more detail, so they are provided as methods:
 
-```java
-Map<String, Map<String, ValueSchema>> getActivitySchemas();
+`ValueSchema.ofSeries(ValueSchema value)` represents a list of a single type, described by the provided `ValueSchema`
+`ValueSchema.ofStruct(Map<String, ValueSchema> map)` represents a structured value, containing named componenets, each with their own value, represented by the associated `ValueSchema` in `map`
+`ValueSchema.ofVariant(Class<? extends Enum> enumeration)` represents an enumerated value, and requires the represented enumeration be provided
+
+Using the described fields and methods of `ValueSchema`, any value's structure should be describable.
+
+### Examples of ValueSchema
+
+Below are a few examples of how `ValueSchema` might be used to describe some values:
+
+`Integer` is described by `ValueSchema.INT`
+`List<Double>` is described by `ValueSchema.ofSeries(ValueSchema.REAL)`
+`Float[]` is described by `ValueSchema.ofSeries(ValueSchema.REAL)`
+
+Note that the second and third examples are entirely different Java types, but are represented by the same `ValueSchema`. It is also important to take a look at a `Map` type, as it can be confusing at first how to represent its structure:
+
+`Map<String, Integer>` is described by 
+```
+ValueSchema.ofStruct(
+  Map.of(
+    "keys": ValueSchema.ofSeries(ValueSchema.STRING),
+    "values": ValueSchema.ofSeries(ValueSchema.INT)
+  )
+)
 ```
 
-The `Map` returned by this method should contain a schema for each associated
-Activity Type, indexed by Activity Type name. Each activity schema is represented
-by another `Map`, supplying parameter names as keys, and the corresponding
-`ValueSchema`s as values.
+Here we are taking note of the fact that a `Map` is really just a list of keys and a list of values. As a final example, consider the custom type below:
 
-## Serialization
-
-Activity Mappers must supply a `serialize()` method as specified by the following
-signature:
-
-```java
-Optional<SerializedActivity> serializeActivity(Activity activity);
+```
+public class CustomType {
+  public int foo;
+  public boolean bar;
+  public List<String> biz
+}
 ```
 
-The `Optional` returned by this method should be empty if the provided `Activity`
-is not an instance of an Activity Type mapped by this Activity Mapper. However, if
-the provided `Activity` is indeed an instance of one of the Activity Types the
-Activity Mapper handles, then a `SerializedActivity` representing the instance
-should be returned.
+A variable of type `CustomType` has structure described by:
 
-## Deserialization
-
-The `deserialize()` method must also be provided by Activity Mappers, and is
-described by the following method signature:
-
-```java
-Optional<Activity> deserializeActivity(SerializedActivity serializedActivity);
 ```
-
-The `Optional` returned by this method should be empty if no instance for any of
-the associated Activity Types can be constructed from the provided
-`SerializedActivity`. Otherwise, an instance of the associated Activity Type that
-fits the provided `SerializedActivity` should be provided.
-
-It is important to note that the result of an Activity Mapper's `serialize()` method be
-accepted by the mapper's `deserialize()` method, and vice-versa.
+ValueSchema.ofStruct(
+  Map.of(
+    "foo": ValueSchema.INT,
+    "bar": ValueSchema.BOOLEAN,
+    "biz": ValueSchema.ofSeries(ValueSchema.STRING)
+  )
+)
+```
 
 ## Creating Activity Mappers
 
