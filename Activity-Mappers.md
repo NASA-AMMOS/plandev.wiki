@@ -8,27 +8,37 @@ for generating Activity Mappers that use custom Value Mappers.
 An Activity Mapper is a Java class that implements the `ActivityMapper`
 interface for the `ActivityType` being mapped. It is required that
 each Activity Type in an adaptation have an associated Activity Mapper, to provide
-provide several capabilities:
+provide several capabilities surrounding serialization/deserialization of activity instances.
 
-- Provide the name of the activity type
-- Describe the structure of an activity type
-- Construct a default activity instance
-- Serialize instances of associated Activity Types
-- Deserialize instances of associated Activity Types
+The Merlin annotation processor can automatically generate activity mappers every activity type, even for those with custom-typed parameters (see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers)), but if it is desirable to create a custom activity mapper the interface is described below.
 
-## `@ActivitiesMapped` Annotation
+## `ActivityMapper` Interface
 
-The `@ActivitiesMapped` annotation tells what Activity Types the associated
-Activity Mapper provides the aforementioned capabilities for. Below is an example
-of the annotation as it would appear in an adaptation for an Activity Mapper
-called `ExampleMapper` that maps a single Activity Type called `ExampleActivity` (It is important to note that the Activity Types listed in the annotation be
-denoted by their class name, which may sometimes differ from the actual Activity
-Type name).
+The `ActivityMapper` interface is shown below:
 
 ```java
-@ActivitiesMapped({ExampleActivity.class})
-public class ExampleMapper implements ActivityMapper { ... }
+public interface ActivityMapper<Instance> {
+  String getName();
+  Map<String, ValueSchema> getParameters();
+  Map<String, SerializedValue> getArguments(Instance activity);
+
+  Instance instantiateDefault();
+  Instance instantiate(Map<String, SerializedValue> arguments) throws TaskSpecType.UnconstructableTaskSpecException;
+
+  List<String> getValidationFailures(Instance activity);
+}
 ```
+
+The first thing to notice is that the interface takes a type parameter (here called `Instance`). When implementing the `ActivityMapper` interface, an activity mapper must supply the `ActivityType` being mapped. With that in mind, each of the methods shown must be implemented as such:
+
+- `getName()` returns the name of the activity type being mapped
+- `getParameters()` provides the named parameter fields of the activity along with their corresponding `ValueSchema`, that describes their structure
+- `getArguments()` provides the actual values for each parameter from a provided activity instance
+- `instantiateDefault()` creates a default instance of the activity type without any values provided externally
+- `instantiate()` constructs an instance of the activity type from a set of arguments, if possible
+- `getValidationFailures()` provides a list of reasons a constructed activity is invalid, if any.
+
+
 
 ## Activity Schema
 
