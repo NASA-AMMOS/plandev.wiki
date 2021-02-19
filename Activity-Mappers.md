@@ -99,6 +99,8 @@ ValueSchema.ofStruct(
 )
 ```
 
+## RETURN HERE
+
 ## Creating Activity Mappers
 
 Even if one understands what an Activity Mapper should contain, it is another
@@ -155,20 +157,21 @@ temporary changes to the Activity Type should be removed.
 
 ## Value Mappers
 
-In creating an Activity Mapper, it may be useful to use Value Mappers.
-A `ValueMapper` is similar to an `ActivityMapper`, but can be used to focus on a
-single Activity Parameter. Properly used, Value Mappers can make Activity
-Mappers quite simple, handling all the dirty work at the parameter level. In fact,
-Merlin's generated Activity Mappers work exclusively using Value Mappers.
+Regardless of whether you create custom activity mappers or let Merlin
+generate them for you, you will likely find the need to work with a
+`ValueMapper` at some point. In fact, generating activity mappers is made
+quite simple by considering the fact that an activity instance is wholly
+defined by its parameter values.
 
 One of the most convenient things about using Value Mappers is the fact that
-Merlin comes with them already defined for all supported parameter types.
-Furthermore, Value Mappers for combinations of supported types can easily
+Merlin comes with them already defined for all basic types.
+Furthermore, Value Mappers for combinations of types can easily
 be created by passing one `ValueMapper` into another during instantiation.
 
-Although we provide Value Mappers for supported parameter types, it is
-entirely acceptable to create custom Value Mappers for use in custom Activity
-Mappers. This can be done by writing a Java class which implements the
+Although we provide Value Mappers for basic types, it is
+entirely acceptable to create custom Value Mappers for other types,
+such as those imported from external libraries.
+This can be done by writing a Java class which implements the
 `ValueMapper` interface. Below is a Value Mapper for an apache `Vector3D` type as an example:
 
 ```java
@@ -215,6 +218,16 @@ public class Vector3DValueMapper implements ValueMapper<Vector3D> {
   }
 }
 ```
+
+Notice there are just 3 methods to implement for a `ValueMapper`.
+The first is `getValueSchema()`, which should return a `ValueSchema`
+describing the structure of the value being mapped (see [here](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#valueschema-explained) for more info)
+
+The next two methods are inverses of each other: `deserializeValue()` and `serializeValue()`. It is the job of `deserializeValue()` to take a `SerializedValue` and map it, if possible, into the mapper's supported value. Meanwhile, `serializeValue()` takes an instance of the mapper's supported value and turns it into a `SerializedValue`.
+
+ADD BIT ABOUT SerializedValue OR LINK TO A SEPARARTE SECTION ABOUT IT
+
+There are plenty of examples of value mappers over in the [contrib module](https://github.jpl.nasa.gov/Aerie/aerie/tree/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/mappers).
 
 ## Example Activity Mapper
 
