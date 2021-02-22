@@ -186,7 +186,9 @@ Constructing a `SerializedValue` tends to be more straightforward, because there
 ```SerializedValue.of(value)```
 and the `SerializedValue` class will handle the rest. This can be done for values of the following types: `long`, `double`, `String`, `boolean`. Note that integers and floats can be represented by `long` and `double` respectively. For more complex types, you can also provide a `List<SerializedValue>` or `Map<String, SerializedValue>` to `SerializedValue.of()`. It is clear that these can be used to serialize lists and maps themselves, but arbitrarily complex structures can be serialized in this way. Consider the following examples:
 
-`
+`int x = 5;` is serialized by `SerializedValue.of(x);`
+
+`List<String> l = List.of("a", "b", "c")` is serialized by `SerializedValue.of(List.of(SerializedValue.of(l.get(0)), List.of(SerializedValue.of(l.get(1)), List.of(SerializedValue.of(l.get(2)));`
 
 Generally, the structure of a `SerializedValue` constructed by a `ValueMapper` should match the `ValueSchema` the `ValueMapper` provides.
 
