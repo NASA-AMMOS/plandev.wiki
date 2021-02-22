@@ -188,15 +188,9 @@ and the `SerializedValue` class will handle the rest. This can be done for value
 
 ```
 int exampleInt = 5;
-List<String> exampleList = List.of("a", "b", "c")
-Map<String, Boolean> exampleMap = Map.of(
-  "key1", true,
-  "key2", false,
-  "key3", true
-);
-Vector3D exampleVec = new Vector3D(0,0,0);
-
 SerializedValue serializedInt = SerializedValue.of(exampleInt);
+
+List<String> exampleList = List.of("a", "b", "c")
 SerializedValue serializedList = SerializedValue.of(
                                    List.of(
                                      SerializedValue.of(l.get(0)),
@@ -204,6 +198,12 @@ SerializedValue serializedList = SerializedValue.of(
                                      SerializedValue.of(l.get(2))
                                    )
                                  );
+
+Map<String, Boolean> exampleMap = Map.of(
+  "key1", true,
+  "key2", false,
+  "key3", true
+);
 SerializedValue serializedMap = SerializedValue.of(
                                   Map.of(
                                     "key1", SerializedValue.of(exampleMap.get("key1")),
@@ -211,6 +211,8 @@ SerializedValue serializedMap = SerializedValue.of(
                                     "key3", SerializedValue.of(exampleMap.get("key3"))
                                   )
                                 );
+
+Vector3D exampleVec = new Vector3D(0,0,0);
 
 SerializedValue serializedVec1 = SerializedValue.of(
                                    List.of(
