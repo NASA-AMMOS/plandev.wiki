@@ -62,7 +62,9 @@ Using the described fields and methods of `ValueSchema`, any value's structure s
 Below are a few examples of how `ValueSchema` might be used to describe some values:
 
 `Integer` is described by `ValueSchema.INT`
+
 `List<Double>` is described by `ValueSchema.ofSeries(ValueSchema.REAL)`
+
 `Float[]` is described by `ValueSchema.ofSeries(ValueSchema.REAL)`
 
 Note that the second and third examples are entirely different Java types, but are represented by the same `ValueSchema`. It is also important to take a look at a `Map` type, as it can be confusing at first how to represent its structure:
@@ -172,14 +174,21 @@ Notice there are just 3 methods to implement for a `ValueMapper`.
 The first is `getValueSchema()`, which should return a `ValueSchema`
 describing the structure of the value being mapped (see [here](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#valueschema-explained) for more info)
 
-The next two methods are inverses of each other: `deserializeValue()` and `serializeValue()`. It is the job of `deserializeValue()` to take a `SerializedValue` and map it, if possible, into the mapper's supported value. Meanwhile, `serializeValue()` takes an instance of the mapper's supported value and turns it into a `SerializedValue` (see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#SerializedValue).
-
-ADD BIT ABOUT SerializedValue OR LINK TO A SEPARARTE SECTION ABOUT IT
+The next two methods are inverses of each other: `deserializeValue()` and `serializeValue()`. It is the job of `deserializeValue()` to take a `SerializedValue` and map it, if possible, into the mapper's supported value. Meanwhile, `serializeValue()` takes an instance of the mapper's supported value and turns it into a `SerializedValue` (see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#SerializedValue)).
 
 There are plenty of examples of value mappers over in the [contrib module](https://github.jpl.nasa.gov/Aerie/aerie/tree/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/mappers).
 
-### `SerializedValue`
+### What is a `SerializedValue`
 
+When working with a `ValueMapper` it is inevitable that you will come across the `SerializedValue` type. This is the type we use for serializing all values that need serialization, such as activity parameters and resource values. In crafting a value mapper, you will have to both create a `SerializedValue` and parse one.
+
+Constructing a `SerializedValue` tends to be more straightforward, because there are no questions about the structure of the value you are starting with. For basic types, you need only call
+```SerializedValue.of(value)```
+and the `SerializedValue` class will handle the rest. This can be done for values of the following types: `long`, `double`, `String`, `boolean`. Note that integers and floats can be represented by `long` and `double` respectively. For more complex types, you can also provide a `List<SerializedValue>` or `Map<String, SerializedValue>` to `SerializedValue.of()`. It is clear that these can be used to serialize lists and maps themselves, but arbitrarily complex structures can be serialized in this way. Consider the following examples:
+
+`
+
+Generally, the structure of a `SerializedValue` constructed by a `ValueMapper` should match the `ValueSchema` the `ValueMapper` provides.
 
 
 ## Example Activity Mapper
