@@ -13,10 +13,10 @@ Activity types consist of:
 In order for Merlin to detect an activity type, its class must be annotated with the `@ActivityType` tag. An activity type is declared with its name using the following annotation:
 
 ```java
-@ActivityType(name="TurnInstrumentOff", generateMapper=True)
+@ActivityType("TurnInstrumentOff")
 ```
 
-By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, validate that activity type names are unique. The optional `generateMapper` flag tells Merlin to generate an activity mapper for the activity. If this is left out, or set to false, a custom [activity mapper](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers) must be provided for the activity type.
+By doing so, the Merlin annotation processor can discover all activity types declared in the mission model, and validate that activity type names are unique.
 
 ## Activity Metadata
 Metadata of activities are structured such that the Merlin annotation processor can extract this metadata given particular keywords. Currently, the Merlin annotation processor recognizes the following tags: `contact, subsystem, brief_description, `and` verbose_description.`
@@ -44,7 +44,7 @@ Activity parameters provide the ability to tailor the behavior of an activity in
 public double instrumentPower_W = 100.0;
 ```
 
-The Merlin annotation processor is used to extract and generate serialization code for parameters of activity types. The annotation processor also allows authors of a mission model to create mission specific parameter types, ensuring that they will be recognized by the Merlin framework.
+The Merlin annotation processor is used to extract and generate serialization code for parameters of activity types. The annotation processor also allows authors of a mission model to create mission-specific parameter types, ensuring that they will be recognized by the Merlin framework. For more information on mission-specific parameter types, see [Value Mappers](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers).
 
 Parameters of an activity can be validated and restricted by providing one or more validation methods, designated by the `@Validation` annotation:
 
