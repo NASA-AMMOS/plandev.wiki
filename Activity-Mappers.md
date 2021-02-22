@@ -201,48 +201,73 @@ public final class FooActivity {
 
 #### Activity Mapper
 ```java
-public final class PeelBananaActivityMapper implements ActivityMapper<PeelBananaActivity> {
-  private final ValueMapper<String> mapper_peelDirection;
+public final class FooActivityMapper implements ActivityMapper<FooActivity> {
+  private final ValueMapper<Integer> mapper_x;
+
+  private final ValueMapper<String> mapper_y;
+
+  private final ValueMapper<List<Vector3D>> mapper_vecs;
 
   @SuppressWarnings("unchecked")
-  public PeelBananaActivityMapper() {
-    this.mapper_peelDirection =
+  public FooActivityMapper() {
+    this.mapper_x =
+        BasicValueMappers.$int();
+    this.mapper_y =
         new NullableValueMapper<>(
             BasicValueMappers.string());
+    this.mapper_vecs =
+        new NullableValueMapper<>(
+            BasicValueMappers.list(
+                FooValueMappers.vector3d(
+                    BasicValueMappers.$double())));
   }
 
   @Override
   public String getName() {
-    return "PeelBanana";
+    return "foo";
   }
 
   @Override
   public Map<String, ValueSchema> getParameters() {
     final var parameters = new HashMap<String, ValueSchema>();
-    parameters.put("peelDirection", this.mapper_peelDirection.getValueSchema());
+    parameters.put("x", this.mapper_x.getValueSchema());
+    parameters.put("y", this.mapper_y.getValueSchema());
+    parameters.put("vecs", this.mapper_vecs.getValueSchema());
     return parameters;
   }
 
   @Override
-  public Map<String, SerializedValue> getArguments(final PeelBananaActivity activity) {
+  public Map<String, SerializedValue> getArguments(final FooActivity activity) {
     final var arguments = new HashMap<String, SerializedValue>();
-    arguments.put("peelDirection", this.mapper_peelDirection.serializeValue(activity.peelDirection));
+    arguments.put("x", this.mapper_x.serializeValue(activity.x));
+    arguments.put("y", this.mapper_y.serializeValue(activity.y));
+    arguments.put("vecs", this.mapper_vecs.serializeValue(activity.vecs));
     return arguments;
   }
 
   @Override
-  public PeelBananaActivity instantiateDefault() {
-    return new PeelBananaActivity();
+  public FooActivity instantiateDefault() {
+    return new FooActivity();
   }
 
   @Override
-  public PeelBananaActivity instantiate(final Map<String, SerializedValue> arguments) throws
+  public FooActivity instantiate(final Map<String, SerializedValue> arguments) throws
       TaskSpecType.UnconstructableTaskSpecException {
-    final var activity = new PeelBananaActivity();
+    final var activity = new FooActivity();
     for (final var entry : arguments.entrySet()) {
       switch (entry.getKey()) {
-        case "peelDirection":
-          activity.peelDirection = this.mapper_peelDirection
+        case "x":
+          activity.x = this.mapper_x
+              .deserializeValue(entry.getValue())
+              .getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
+          break;
+        case "y":
+          activity.y = this.mapper_y
+              .deserializeValue(entry.getValue())
+              .getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
+          break;
+        case "vecs":
+          activity.vecs = this.mapper_vecs
               .deserializeValue(entry.getValue())
               .getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
           break;
@@ -254,9 +279,10 @@ public final class PeelBananaActivityMapper implements ActivityMapper<PeelBanana
   }
 
   @Override
-  public List<String> getValidationFailures(final PeelBananaActivity activity) {
+  public List<String> getValidationFailures(final FooActivity activity) {
     final var failures = new ArrayList<String>();
-    if (!activity.validatePeelDirection()) failures.add("peel direction must be fromStem or fromTip");
+    if (!activity.validateX()) failures.add("x cannot be exactly 99");
+    if (!activity.validateY()) failures.add("y cannot be 'bad'");
     return failures;
   }
 }
