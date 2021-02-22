@@ -1,8 +1,3 @@
-- To include: Documentation on `SerializedValue` for assistance with creating
-custom Activity Mappers. We should expand on `ValueSchema` as well, though
-we will likely want to change the way we approach the topic once we add support
-for generating Activity Mappers that use custom Value Mappers.
-
 ## What is an Activity Mapper
 
 An Activity Mapper is a Java class that implements the `ActivityMapper`
@@ -10,7 +5,7 @@ interface for the `ActivityType` being mapped. It is required that
 each Activity Type in an adaptation have an associated Activity Mapper, to provide
 provide several capabilities surrounding serialization/deserialization of activity instances.
 
-The Merlin annotation processor can automatically generate activity mappers every activity type, even for those with custom-typed parameters (see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers)), but if it is desirable to create a custom activity mapper the interface is described below.
+The Merlin annotation processor can automatically [generate activity mappers](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#generated-activity-mappers) for every activity type, even for those with custom-typed parameters (see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers)), but if it is desirable to create a custom activity mapper the interface is described below. 
 
 ## `ActivityMapper` Interface
 
@@ -100,6 +95,10 @@ ValueSchema.ofStruct(
   )
 )
 ```
+
+## Generated Activity Mappers
+
+In most cases, you will likely want to let Merlin generate activity mappers for you. Thankfully, this is the done automatically when running the Merlin Annotation Processor. When compiling your code with the Merlin annotation processor, the processor will produce an activity mapper for each activity type. This is made possible by the use of the `@WithMappers()` annotations in your [package-info.java](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation#package-infojava). Each java-file specified by these annotations is parsed to determine what types of values can be mapped. As long as there is a mapper for each activity parameter type used in the model, the annotation processor should have no issues creating activity mappers.
 
 ## Value Mappers
 
