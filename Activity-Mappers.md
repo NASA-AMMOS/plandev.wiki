@@ -172,11 +172,15 @@ Notice there are just 3 methods to implement for a `ValueMapper`.
 The first is `getValueSchema()`, which should return a `ValueSchema`
 describing the structure of the value being mapped (see [here](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#valueschema-explained) for more info)
 
-The next two methods are inverses of each other: `deserializeValue()` and `serializeValue()`. It is the job of `deserializeValue()` to take a `SerializedValue` and map it, if possible, into the mapper's supported value. Meanwhile, `serializeValue()` takes an instance of the mapper's supported value and turns it into a `SerializedValue`.
+The next two methods are inverses of each other: `deserializeValue()` and `serializeValue()`. It is the job of `deserializeValue()` to take a `SerializedValue` and map it, if possible, into the mapper's supported value. Meanwhile, `serializeValue()` takes an instance of the mapper's supported value and turns it into a `SerializedValue` (see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#SerializedValue).
 
 ADD BIT ABOUT SerializedValue OR LINK TO A SEPARARTE SECTION ABOUT IT
 
 There are plenty of examples of value mappers over in the [contrib module](https://github.jpl.nasa.gov/Aerie/aerie/tree/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/mappers).
+
+### `SerializedValue`
+
+
 
 ## Example Activity Mapper
 
