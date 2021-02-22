@@ -186,12 +186,50 @@ Constructing a `SerializedValue` tends to be more straightforward, because there
 ```SerializedValue.of(value)```
 and the `SerializedValue` class will handle the rest. This can be done for values of the following types: `long`, `double`, `String`, `boolean`. Note that integers and floats can be represented by `long` and `double` respectively. For more complex types, you can also provide a `List<SerializedValue>` or `Map<String, SerializedValue>` to `SerializedValue.of()`. It is clear that these can be used to serialize lists and maps themselves, but arbitrarily complex structures can be serialized in this way. Consider the following examples:
 
-`int x = 5;` is serialized by `SerializedValue.of(x);`
+```
+int exampleInt = 5;
+List<String> exampleList = List.of("a", "b", "c")
+Map<String, Boolean> exampleMap = Map.of(
+  "key1", true,
+  "key2", false,
+  "key3", true
+);
+Vector3D exampleVec = new Vector3D(0,0,0);
 
-`List<String> l = List.of("a", "b", "c")` is serialized by `SerializedValue.of(List.of(SerializedValue.of(l.get(0)), List.of(SerializedValue.of(l.get(1)), List.of(SerializedValue.of(l.get(2)));`
+SerializedValue serializedInt = SerializedValue.of(exampleInt);
+SerializedValue serializedList = SerializedValue.of(
+                                   List.of(
+                                     SerializedValue.of(l.get(0)),
+                                     SerializedValue.of(l.get(1)),
+                                     SerializedValue.of(l.get(2))
+                                   )
+                                 );
+SerializedValue serializedMap = SerializedValue.of(
+                                  Map.of(
+                                    "key1", SerializedValue.of(exampleMap.get("key1")),
+                                    "key2", SerializedValue.of(exampleMap.get("key2")),
+                                    "key3", SerializedValue.of(exampleMap.get("key3"))
+                                  )
+                                );
 
-Generally, the structure of a `SerializedValue` constructed by a `ValueMapper` should match the `ValueSchema` the `ValueMapper` provides.
+SerializedValue serializedVec1 = SerializedValue.of(
+                                   List.of(
+                                     SerializedValue.of(exampleVec.getX()),
+                                     SerializedValue.of(exampleVec.getY()),
+                                     SerializedValue.of(exampleVec.getZ())
+                                   )
+                                 );
 
+SerializedValue serializedVec2 = SerializedValue.of(
+                                   Map.of(
+                                     "x", SerializedValue.of(exampleVec.getX()),
+                                     "y", SerializedValue.of(exampleVec.getY()),
+                                     "z", SerializedValue.of(exampleVec.getZ())
+                                   )
+                                 );
+```
+
+The first 3 examples here are straightforward mappings from their java type to their serialized form, however the vector example is more interesting. To highlight this, two forms of `SerializedValue` have been given for it. In the first case, we serialize the `Vector3D` as a list of three values. This will work fine as long as whoever deserializes it knows that the list contains each component in order of x, y and z. In the second example, however, the vector is serialized as a map. Either of these representations may fit better in different scenarios. Generally, the structure of a `SerializedValue` constructed by a `ValueMapper` should match the `ValueSchema` the `ValueMapper` provides.
 
 ## Example Activity Mapper
 
