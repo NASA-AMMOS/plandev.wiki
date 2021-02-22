@@ -195,7 +195,21 @@ public final class FooActivity {
   @Parameter
   public List<Vector3D> vecs = List.of(new Vector3D(0.0, 0.0, 0.0));
 
-  ...
+  @Validation("x cannot be exactly 99")
+  public boolean validateX() {
+    return (x != 99);
+  }
+
+  @Validation("y cannot be 'bad'")
+  public boolean validateY() {
+    return !y.equals("bad");
+  }
+
+  public final class EffectModel extends Task {
+    public void run(final Mission mission) {
+      ...
+    }
+  }
 }
 ```
 
