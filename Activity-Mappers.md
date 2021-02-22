@@ -99,8 +99,6 @@ ValueSchema.ofStruct(
 )
 ```
 
-## 
-
 ## Value Mappers
 
 Regardless of whether you create custom activity mappers or let Merlin
@@ -186,88 +184,80 @@ Below is an example of an Activity Type and its Activity mapper for reference:
 
 #### Activity Type
 ```java
-@ActivityType(name=RunHeaters)
-public class RunHeatersActivity {
+@ActivityType("foo")
+public final class FooActivity {
+  @Parameter
+  public int x = 0;
 
-    @Parameter
-    public double heatDuration;
+  @Parameter
+  public String y = "test";
 
-    @Parameter
-    public int heatIntensity;
+  @Parameter
+  public List<Vector3D> vecs = List.of(new Vector3D(0.0, 0.0, 0.0));
 
-    @Override
-    public void modelEffects() { ... }
+  ...
 }
 ```
 
 #### Activity Mapper
 ```java
-@ActivitiesMapped({RunHeatersActivity.class})
-public class RunHeatersMapper implements ActivityMapper {
+public final class PeelBananaActivityMapper implements ActivityMapper<PeelBananaActivity> {
+  private final ValueMapper<String> mapper_peelDirection;
 
-    // Instantiate a ValueMapper for each parameter of the RunHeater activity
-    // These allow us to delegate to ValueMappers for parameter-specific work
-    private static final ValueMapper<Double> mapper_heatDuration = new NullableValueMapper<>(new DoubleValueMapper());
-    private static final ValueMapper<Integer> mapper_heatIntensity = new NullableValueMapper<>(new IntegerValueMapper());
+  @SuppressWarnings("unchecked")
+  public PeelBananaActivityMapper() {
+    this.mapper_peelDirection =
+        new NullableValueMapper<>(
+            BasicValueMappers.string());
+  }
 
-    @Override
-    public Map<String, Map<String, ValueSchema>> getActivitySchemas() {
+  @Override
+  public String getName() {
+    return "PeelBanana";
+  }
 
-        // Instantiate the Activity Schemas map
-        Map<String, Map<String, ValueSchema>> activitySchemas = new HashMap<>();
+  @Override
+  public Map<String, ValueSchema> getParameters() {
+    final var parameters = new HashMap<String, ValueSchema>();
+    parameters.put("peelDirection", this.mapper_peelDirection.getValueSchema());
+    return parameters;
+  }
 
-        // Build the Activity Schema for the RunHeaters activity
-        Map<String, ValueSchema> runHeatersSchema = new HashMap<>();
-        runHeatersSchema.put("heatDuration", ValueSchema.DOUBLE);
-        runHeatersSchema.put("heatIntensity", ValueSchema.INTEGER);
+  @Override
+  public Map<String, SerializedValue> getArguments(final PeelBananaActivity activity) {
+    final var arguments = new HashMap<String, SerializedValue>();
+    arguments.put("peelDirection", this.mapper_peelDirection.serializeValue(activity.peelDirection));
+    return arguments;
+  }
 
-        // Populate the Activity Schemas map
-        // Note that the Activity Type name is used for the Activity Schema map
-        // instead of the Activity Type class
-        activitySchemas.put("RunHeaters", runHeatersSchema);
+  @Override
+  public PeelBananaActivity instantiateDefault() {
+    return new PeelBananaActivity();
+  }
 
-        return activitySchemas;
+  @Override
+  public PeelBananaActivity instantiate(final Map<String, SerializedValue> arguments) throws
+      TaskSpecType.UnconstructableTaskSpecException {
+    final var activity = new PeelBananaActivity();
+    for (final var entry : arguments.entrySet()) {
+      switch (entry.getKey()) {
+        case "peelDirection":
+          activity.peelDirection = this.mapper_peelDirection
+              .deserializeValue(entry.getValue())
+              .getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
+          break;
+        default:
+          throw new TaskSpecType.UnconstructableTaskSpecException();
+      }
     }
+    return activity;
+  }
 
-    @Override
-    public Optional<Activity> deserializeActivity(SerializedActivity serializedActivity) {
-        // If activity is not the supported type, return empty optional 
-        if (!serializedActivity.getTypeName().equals("RunHeaters")) {
-          return Optional.empty();
-        }
-
-        // Create the Activity Instance and set parameter values if present
-        final var activity = new RunHeatersActivity();
-        for (final var entry : serializedActivity.getParameters().entrySet()) {
-            switch (entry.getKey()) {
-                case "heatDuration":
-                    activity.heatDuration = this.mapper_heatDuration.deserializeValue(entry.getValue()).getSuccessOrThrow();
-                    break;
-                case "heatIntensity":
-                    activity.heatIntensity = this.mapper_heatIntensity.deserializeValue(entry.getValue()).getSuccessOrThrow();
-                    break;
-                default:
-                    // Unexpected parameter key present, return empty optional
-                    return Optional.empty();
-            }
-        }
-
-        return Optional.of(activity);
-    }
-
-    @Override
-    public Optional<SerializedActivity> serializeActivity(Activity activity) {
-
-        // If activity is not suppoorted, return empty Optional
-        if (!(activity instanceof RunHeatersActivity)) return Optional.empty();
-
-        final RunHeatersActivity activity = (RunHeatersActivity)activity;
-
-        final var parameters = new HashMap<String, SerializedValue>();
-        parameters.put("heatDuration", this.mapper_heatDuration.serializeValue(activity.heatDuration));
-        parameters.put("heatIntensity", this.mapper_heatIntensity.serializeValue(activity.heatIntensity));
-
-        return Optional.of(new SerializedActivity(ACTIVITY_TYPE, parameters));
-    }
+  @Override
+  public List<String> getValidationFailures(final PeelBananaActivity activity) {
+    final var failures = new ArrayList<String>();
+    if (!activity.validatePeelDirection()) failures.add("peel direction must be fromStem or fromTip");
+    return failures;
+  }
 }
 ```
