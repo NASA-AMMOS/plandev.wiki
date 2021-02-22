@@ -101,6 +101,7 @@ ValueSchema.ofStruct(
 
 ## RETURN HERE
 
+<!--
 ## Creating Activity Mappers
 
 Even if one understands what an Activity Mapper should contain, it is another
@@ -154,6 +155,7 @@ generated mapper to their source folder and add logic for custom parameter types
 using the generated code as a guide. Note that when using this procedure, the
 `@generated` annotation should be removed from the Activity Mapper, and the
 temporary changes to the Activity Type should be removed.
+-->
 
 ## Value Mappers
 
