@@ -99,63 +99,7 @@ ValueSchema.ofStruct(
 )
 ```
 
-## RETURN HERE
-
-<!--
-## Creating Activity Mappers
-
-Even if one understands what an Activity Mapper should contain, it is another
-challenge entirely to actually create one. In many cases, it may be enough to
-simply have Merlin generate one for Activity Types. If this is the case,
-`generateMapper` should be set to `true` in the `@ActivityType` annotation for the
-Activity Type (this is set to `false` by default).
-
-Currently, Merlin can generate Activity Mappers for Activity Types which contain
-only supported parameter types. This means that for Activity Types containing
-custom parameter types, adaptation engineers will need to supply custom activity
-mappers (we are planning to add support for custom activity mappers in the future,
-though some work by the adaptation engineer will still be required).
-### Using Custom Parameter Types in Activity Types 
-If a custom parameter type is needed in an Activity Type, a custom mapper must be created. This is a two step process:
-1. Custom activity mapper must be created for the activity in which you want to add the custom parameter.
-2. Custom value mapper has to be created.
-To expedite the first mapper generation, adaptation engineers can rely on the automatic activity mapper generator by excluding the custom parameters in a first pass, and then manually edit the mapper to include the custom parameters. Entities with custom mappers should not include annotations to avoid conflict between automatic generation process.
-
-To create a custom Activity Mapper, a Java class meeting the criteria for Activity
-Mappers should be created. A skeleton for all Activity Mappers is given below:
-
-```java
-@ActivitiesMapped({ExampleActivity.class})
-public class ExampleMapper implements ActivityMapper {
-
-    @Override
-    public Map<String, Map<String, ValueSchema>> getActivitySchemas() {
-        ...
-    }
-
-    @Override
-    public Optional<Activity> deserializeActivity(SerializedActivity serializedActivity) {
-        ...
-    }
-
-    @Override
-    public Optional<SerializedActivity> serializeActivity(Activity activity) {
-        ...
-    }
-}
-```
-
-A custom Activity Mapper may be constructed from scratch, though one can get a
-head start by generating a partial mapper for an Activity Type. To do this,
-temporarily comment out any `@Parameter` annotations for custom parameters, and
-add `generateMapper=true` to the `@ActivityType` annotation, then run the Merlin
-annotation processor. This will generate a mapper for the Activity Type that
-handles all supported parameter types. The adaptation engineer can then copy this 
-generated mapper to their source folder and add logic for custom parameter types,
-using the generated code as a guide. Note that when using this procedure, the
-`@generated` annotation should be removed from the Activity Mapper, and the
-temporary changes to the Activity Type should be removed.
--->
+## 
 
 ## Value Mappers
 
@@ -165,16 +109,21 @@ generate them for you, you will likely find the need to work with a
 quite simple by considering the fact that an activity instance is wholly
 defined by its parameter values.
 
-One of the most convenient things about using Value Mappers is the fact that
+You may find yourself asking "Just what _is_ a value mapper?" A value mapper
+is a small, focused class whose sole responsibility is to tell Merlin how to
+handle a specific type of value. Value mappers allow all sorts of capabilities
+from custom-typed activity parameters to custom-typed resources.
+
+One of the most convenient things about using value mappers is the fact that
 Merlin comes with them already defined for all basic types.
-Furthermore, Value Mappers for combinations of types can easily
+Furthermore, value mappers for combinations of types can easily
 be created by passing one `ValueMapper` into another during instantiation.
 
-Although we provide Value Mappers for basic types, it is
-entirely acceptable to create custom Value Mappers for other types,
+Although we provide value mappers for basic types, it is
+entirely acceptable to create custom value mappers for other types,
 such as those imported from external libraries.
 This can be done by writing a Java class which implements the
-`ValueMapper` interface. Below is a Value Mapper for an apache `Vector3D` type as an example:
+`ValueMapper` interface. Below is a value mapper for an apache `Vector3D` type as an example:
 
 ```java
 public class Vector3DValueMapper implements ValueMapper<Vector3D> {
