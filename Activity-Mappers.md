@@ -187,28 +187,28 @@ Constructing a `SerializedValue` tends to be more straightforward, because there
 and the `SerializedValue` class will handle the rest. This can be done for values of the following types: `long`, `double`, `String`, `boolean`. Note that integers and floats can be represented by `long` and `double` respectively. For more complex types, you can also provide a `List<SerializedValue>` or `Map<String, SerializedValue>` to `SerializedValue.of()`. It is clear that these can be used to serialize lists and maps themselves, but arbitrarily complex structures can be serialized in this way. Consider the following examples:
 
 ```
-int exampleInt = 5;
-SerializedValue serializedInt = SerializedValue.of(exampleInt);
+int exInt = 5;
+SerializedValue serializedInt = SerializedValue.of(exInt);
 
-List<String> exampleList = List.of("a", "b", "c")
+List<String> exList = List.of("a", "b", "c")
 SerializedValue serializedList = SerializedValue.of(
                                    List.of(
-                                     SerializedValue.of(l.get(0)),
-                                     SerializedValue.of(l.get(1)),
-                                     SerializedValue.of(l.get(2))
+                                     SerializedValue.of(exList.get(0)),
+                                     SerializedValue.of(exList.get(1)),
+                                     SerializedValue.of(exList.get(2))
                                    )
                                  );
 
-Map<String, Boolean> exampleMap = Map.of(
+Map<String, Boolean> exMap = Map.of(
   "key1", true,
   "key2", false,
   "key3", true
 );
 SerializedValue serializedMap = SerializedValue.of(
                                   Map.of(
-                                    "key1", SerializedValue.of(exampleMap.get("key1")),
-                                    "key2", SerializedValue.of(exampleMap.get("key2")),
-                                    "key3", SerializedValue.of(exampleMap.get("key3"))
+                                    "key1", SerializedValue.of(exMap.get("key1")),
+                                    "key2", SerializedValue.of(exMap.get("key2")),
+                                    "key3", SerializedValue.of(exMap.get("key3"))
                                   )
                                 );
 
