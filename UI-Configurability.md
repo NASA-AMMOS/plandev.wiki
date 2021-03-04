@@ -1,4 +1,4 @@
-Users can create custom planning views for different sub-systems (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and states) for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file and how to update it is the subject of this document.
+Users can create custom planning views for different sub-systems (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and resources) for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file and how to update it is the subject of this document.
 
 # Panel Editor
 
@@ -38,7 +38,7 @@ The current actions we support are:
 
 1. `link` adds a link that opens a new browser tab to the specified `url` in the `data` object.
 1. `restore` is useful if the panel is type [timeline](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
-1. `simulate` runs a simulation. Any state bands with simulation result states will be updated after a simulation.
+1. `simulate` runs a simulation. Any rows with simulation result resources will be updated after a simulation.
 
 More actions will be supported in the future and they will be more customizable. The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
 
@@ -147,13 +147,13 @@ interface SubBand {
     activity?: {
       type?: string; // JS regex filtering the type of activity we want to see
     };
-    state?: {
-      name?: string; // JS regex filtering the name of state we want to see
+    resource?: {
+      name?: string; // JS regex filtering the name of resource we want to see
     };
   };
   id: string;
   layout: 'compact' | 'decomposition';
-  type: 'activity' | 'state'; // Type of data the sub-band visualizes
+  type: 'activity' | 'resource'; // Type of data the sub-band visualizes
   yAxisId?: string; // Optional y-axis ID link
 }
 ```
@@ -178,7 +178,7 @@ Here is a JSON object that creates a single band with one activity sub-band. Not
 }
 ```
 
-For data that has y-values (for example state data), you can specify a y-axis and link a sub-band to it by ID. Here are the interfaces for `Axis` and `Label`:
+For data that has y-values (for example resource data), you can specify a y-axis and link a sub-band to it by ID. Here are the interfaces for `Axis` and `Label`:
 
 ```ts
 interface Axis {
@@ -202,7 +202,7 @@ interface Label {
 
 Y-axes are specified in the band separately from sub-bands so we can specify multi-way relationships between axes and sub-bands. For example you could have many sub-bands corresponding to a single axis.
 
-Here is the JSON for creating a band with two overlayed `state` sub-bands. The first sub-band shows only states with the name `peel`, and uses the y-axis with ID `yAxis1`. The second sub-band shows only states with the name `fruit`, and uses the y-axis with the ID `yAxis2`.
+Here is the JSON for creating a band with two overlayed `resource` sub-bands. The first sub-band shows only resources with the name `peel`, and uses the y-axis with ID `yAxis1`. The second sub-band shows only resources with the name `fruit`, and uses the y-axis with the ID `yAxis2`.
 
 ```json
 {
@@ -211,23 +211,23 @@ Here is the JSON for creating a band with two overlayed `state` sub-bands. The f
     {
       "chartType": "line",
       "filter": {
-        "state": {
+        "resource": {
           "name": "peel"
         }
       },
       "id": "subBand1",
-      "type": "state",
+      "type": "resource",
       "yAxisId": "yAxis1"
     },
     {
       "chartType": "line",
       "filter": {
-        "state": {
+        "resource": {
           "name": "fruit"
         }
       },
       "id": "subBand2",
-      "type": "state",
+      "type": "resource",
       "yAxisId": "yAxis2"
     }
   ],
