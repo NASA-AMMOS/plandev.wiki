@@ -118,7 +118,7 @@ The table panel allows you to view data as a table with columns and rows. You ca
 
 ### Timeline
 
-The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `rows`. Here is the minimum JSON needed to specify a timeline panel:
+The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `rows`. Here is the interface of a timeline:
 
 ```ts
 interface Timeline {
@@ -128,17 +128,7 @@ interface Timeline {
 }
 ```
 
-```json
-{
-  "rows": [],
-  "id": "panel0",
-  "size": 100,
-  "title": "My First Panel",
-  "type": "timeline"
-}
-```
-
-To visualize data in a timeline you need to add band objects to the `rows` array. A row is a layered visualization of time-ordered data. Each layer of a row is specified as an object of the `layers` array. The interfaces for a `Row` and `Layer` are as follows:
+To visualize data in a timeline you need to add row objects to the `rows` array. A row is a layered visualization of time-ordered data. Each layer of a row is specified as an object of the `layers` array. The interfaces for a `Row` and `Layer` are as follows:
 
 ```ts
 interface Row {
