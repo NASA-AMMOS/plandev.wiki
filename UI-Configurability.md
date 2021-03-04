@@ -120,6 +120,14 @@ The table panel allows you to view data as a table with columns and rows. You ca
 
 The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `rows`. Here is the minimum JSON needed to specify a timeline panel:
 
+```ts
+interface Timeline {
+  id: string;
+  rows: Row[];
+  verticalGuides: VerticalGuide[];
+}
+```
+
 ```json
 {
   "rows": [],
