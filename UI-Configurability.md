@@ -15,7 +15,6 @@ The planning UI consists of a list of panels, and each `Panel` has the following
 
 ```ts
 interface Panel {
-  bands?: Band[]; // For type 'timeline'
   id: string;
   iframe?: { // For type 'iframe'
     src: string;
@@ -26,6 +25,7 @@ interface Panel {
     columns: string[];
     type: 'activity'; // Only 'activity' typed tables are allowed right now
   };
+  timeline?: Timeline; // For type 'timeline'
   title: string;
   type: 'iframe' | 'table' | 'timeline';
 }
@@ -118,11 +118,11 @@ The table panel allows you to view data as a table with columns and rows. You ca
 
 ### Timeline
 
-The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `bands`. Here is the minimum JSON needed to specify a timeline panel:
+The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `rows`. Here is the minimum JSON needed to specify a timeline panel:
 
 ```json
 {
-  "bands": [],
+  "rows": [],
   "id": "panel0",
   "size": 100,
   "title": "My First Panel",
@@ -130,40 +130,41 @@ The timeline panel allows you to specify visualizations of time-ordered data. To
 }
 ```
 
-To visualize data in a timeline you need to add band objects to the `bands` array. A band is a layered visualization of time-ordered data. Each layer of a band is specified as an object of the `subBands` array. The interfaces for a `Band` and `SubBand` are as follows:
+To visualize data in a timeline you need to add band objects to the `rows` array. A row is a layered visualization of time-ordered data. Each layer of a row is specified as an object of the `layers` array. The interfaces for a `Row` and `Layer` are as follows:
 
 ```ts
-interface Band {
+interface Row {
+  autoAdjustHeight?: boolean;
   height?: number;
+  horizontalGuides?: HorizontalGuide[];
   id: string;
-  subBands: SubBand[];
+  layers: Layer[];
   yAxes?: Axis[];
 }
 
-interface SubBand {
-  chartType: 'activity' | 'line' | 'x-range'; // How we actually visualize the data
-  color?: string; // Color of all data points
+interface Layer {
+  chartType: 'activity' | 'line' | 'x-range';
+  color?: string;
   filter?: {
     activity?: {
-      type?: string; // JS regex filtering the type of activity we want to see
+      type?: string;
     };
     resource?: {
-      name?: string; // JS regex filtering the name of resource we want to see
+      name?: string;
     };
   };
   id: string;
-  layout: 'compact' | 'decomposition';
-  type: 'activity' | 'resource'; // Type of data the sub-band visualizes
-  yAxisId?: string; // Optional y-axis ID link
+  type: 'activity' | 'resource';
+  yAxisId?: string;
 }
 ```
 
-Here is a JSON object that creates a single band with one activity sub-band. Notice there are no `yAxes`, as activities do not typically have y-values. Also notice the `filter` property, which is a [JavaScript Regular Expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) that specifies we only want to see `activity` of `type` `.*`. This is a regex for giving all activity types.
+Here is a JSON object that creates a single row with one activity layer. Notice there are no `yAxes`, as activities do not typically have y-values. Also notice the `filter` property, which is a [JavaScript Regular Expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) that specifies we only want to see `activity` of `type` `.*`. This is a regex for giving all activity types.
 
 ```json
 {
-  "id": "band0",
-  "subBands": [
+  "id": "row0",
+  "layers": [
     {
       "chartType": "activity",
       "filter": {
@@ -171,14 +172,14 @@ Here is a JSON object that creates a single band with one activity sub-band. Not
           "type": ".*"
         }
       },
-      "id": "subBand0",
+      "id": "layer0",
       "type": "activity"
     }
   ]
 }
 ```
 
-For data that has y-values (for example resource data), you can specify a y-axis and link a sub-band to it by ID. Here are the interfaces for `Axis` and `Label`:
+For data that has y-values (for example resource data), you can specify a y-axis and link a layer to it by ID. Here are the interfaces for `Axis` and `Label`:
 
 ```ts
 interface Axis {
@@ -200,14 +201,14 @@ interface Label {
 }
 ```
 
-Y-axes are specified in the band separately from sub-bands so we can specify multi-way relationships between axes and sub-bands. For example you could have many sub-bands corresponding to a single axis.
+Y-axes are specified in the row separately from layers so we can specify multi-way relationships between axes and layers. For example you could have many layers corresponding to a single axis.
 
-Here is the JSON for creating a band with two overlayed `resource` sub-bands. The first sub-band shows only resources with the name `peel`, and uses the y-axis with ID `yAxis1`. The second sub-band shows only resources with the name `fruit`, and uses the y-axis with the ID `yAxis2`.
+Here is the JSON for creating a row with two overlayed `resource` layers. The first layer shows only resources with the name `peel`, and uses the y-axis with ID `yAxis1`. The second layer shows only resources with the name `fruit`, and uses the y-axis with the ID `yAxis2`.
 
 ```json
 {
-  "id": "band1",
-  "subBands": [
+  "id": "row1",
+  "layers": [
     {
       "chartType": "line",
       "filter": {
@@ -215,7 +216,7 @@ Here is the JSON for creating a band with two overlayed `resource` sub-bands. Th
           "name": "peel"
         }
       },
-      "id": "subBand1",
+      "id": "layer1",
       "type": "resource",
       "yAxisId": "yAxis1"
     },
@@ -226,7 +227,7 @@ Here is the JSON for creating a band with two overlayed `resource` sub-bands. Th
           "name": "fruit"
         }
       },
-      "id": "subBand2",
+      "id": "layer2",
       "type": "resource",
       "yAxisId": "yAxis2"
     }
