@@ -2,6 +2,8 @@ Users can create custom planning views for different sub-systems (e.g. science, 
 
 ## View
 
+This is the main interface for the planning UI view.
+
 ```ts
 interface View {
   id: string;
@@ -19,7 +21,7 @@ interface ViewMeta {
 
 ## View Sections
 
-A planning UI view consists of a list of sections, and each `ViewSection` has the following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
+A planning UI view consists of a list of sections, and each `ViewSection` has the following interface:
 
 ```ts
 interface ViewSection {
