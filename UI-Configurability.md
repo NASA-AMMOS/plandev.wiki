@@ -1,26 +1,17 @@
 Users can create custom planning views for different sub-systems (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and resources) for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file and how to update it is the subject of this document.
 
-# Panel Editor
+# Sections
 
-In order to change the configuration object, navigate to the plan page and press `⌘e (command e)`, which should open up the Panel Editor in the right drawer. Make your changes to the JSON object and press `⌘s (command s)`.
-You should see the UI update with your changes as long as your JSON object has no errors. Check the [console](https://webmasters.stackexchange.com/a/77337) if you suspect your JSON object has errors. If your errors persist, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF).
-
-**Note that edited configurations are not currently saved between browser refreshes. This will be added in future releases.**
-
-<img width="1024" src="https://github.jpl.nasa.gov/storage/user/2179/files/6a2d0380-bfa7-11ea-917e-85a7af6047c9">
-
-# Panels
-
-The planning UI consists of a list of panels, and each `Panel` has the following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
+The planning UI consists of a list of sections, and each `Section` has the following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
 
 ```ts
-interface Panel {
+interface Section {
   id: string;
   iframe?: { // For type 'iframe'
     src: string;
   };
-  menu?: PanelMenuItem[];
-  size: number; // Size percentage of the panel (0% - 100%)
+  menu?: SectionMenuItem[];
+  size: number; // Size percentage of the section (0% - 100%)
   table?: { // For type 'table'
     columns: string[];
     type: 'activity'; // Only 'activity' typed tables are allowed right now
@@ -33,20 +24,20 @@ interface Panel {
 
 ## Menu
 
-Each panel can have an associated menu specified with an `action`, `icon`, and `title`.
+Each section can have an associated menu specified with an `action`, `icon`, and `title`.
 The current actions we support are:
 
 1. `link` adds a link that opens a new browser tab to the specified `url` in the `data` object.
-1. `restore` is useful if the panel is type [timeline](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
+1. `restore` is useful if the section is type [timeline](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
 1. `simulate` runs a simulation. Any rows with simulation result resources will be updated after a simulation.
 
 More actions will be supported in the future and they will be more customizable. The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
 
 ```ts
-export type PanelMenuItemAction = 'link' | 'restore' | 'simulate';
+export type SectionMenuItemAction = 'link' | 'restore' | 'simulate';
 
-export interface PanelMenuItem {
-  action: PanelMenuItemAction;
+export interface SectionMenuItem {
+  action: SectionMenuItemAction;
   data?: {
     url?: string;
   };
@@ -77,15 +68,15 @@ A couple example menu JSON objects looks like this:
 
 ## Types
 
-There are currently three types of supported panels: iframe, table, and timeline. The following sections will detail how to create each of these panel types.
+There are currently three types of supported sections: iframe, table, and timeline. The following sections will detail how to create each of these section types.
 
 ### Inline Frame (iframe)
 
-The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) panel allows you to embed a custom HTML page inside of the panel. To create an iframe panel you need to specify `type: "iframe"`, a unique `id`, a `size`, a `title`, and an `iframe` object with a `src`. The `src` is a URL of the HTML page you are embedding in the panel. Here is a basic example of specifying an iframe panel:
+The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) section allows you to embed a custom HTML page inside of the section. To create an iframe section you need to specify `type: "iframe"`, a unique `id`, a `size`, a `title`, and an `iframe` object with a `src`. The `src` is a URL of the HTML page you are embedding in the section. Here is a basic example of specifying an iframe section:
 
 ```json
 {
-  "id": "panel3",
+  "id": "section3",
   "iframe": {
     "src": "https://www.chartjs.org/samples/latest/charts/line/basic.html"
   },
@@ -97,11 +88,11 @@ The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) p
 
 ### Table
 
-The table panel allows you to view data as a table with columns and rows. You can currently only create table panels for activity data. To create a table panel you need to specify `type: "table"`, a unique `id`, a `size`, a `title`, and a `table` object. The table object specifies the columns you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table panel:
+The table section allows you to view data as a table with columns and rows. You can currently only create table sections for activity data. To create a table section you need to specify `type: "table"`, a unique `id`, a `size`, a `title`, and a `table` object. The table object specifies the columns you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table section:
 
 ```json
 {
-  "id": "panel2",
+  "id": "section2",
   "size": 100,
   "table": {
     "columns": [
@@ -118,7 +109,7 @@ The table panel allows you to view data as a table with columns and rows. You ca
 
 ### Timeline
 
-The timeline panel allows you to specify visualizations of time-ordered data. To create a timeline panel you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `rows`. Here is the interface of a timeline:
+The timeline section allows you to specify visualizations of time-ordered data. To create a timeline section you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `rows`. Here is the interface of a timeline:
 
 ```ts
 interface Timeline {
