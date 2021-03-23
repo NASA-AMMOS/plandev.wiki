@@ -8,6 +8,13 @@ interface View {
   meta: ViewMeta;
   name: string;
   sections: ViewSection[];
+}
+
+interface ViewMeta {
+  owner: string;
+  timeCreated: number;
+  timeUpdated: number;
+}
 ```
 
 ## View Sections
