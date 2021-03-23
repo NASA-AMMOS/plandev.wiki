@@ -1,11 +1,11 @@
 Users can create custom planning views for different sub-systems (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and resources) for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file and how to update it is the subject of this document.
 
-# Sections
+# View Sections
 
-The planning UI consists of a list of sections, and each `Section` has the following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
+A planning UI view consists of a list of sections, and each `ViewSection` has the following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
 
 ```ts
-interface Section {
+interface ViewSection {
   id: string;
   iframe?: { // For type 'iframe'
     src: string;
@@ -34,10 +34,10 @@ The current actions we support are:
 More actions will be supported in the future and they will be more customizable. The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
 
 ```ts
-export type SectionMenuItemAction = 'link' | 'restore' | 'simulate';
+export type ViewSectionMenuItemAction = 'link' | 'restore' | 'simulate';
 
-export interface SectionMenuItem {
-  action: SectionMenuItemAction;
+export interface ViewSectionMenuItem {
+  action: ViewSectionMenuItemAction;
   data?: {
     url?: string;
   };
