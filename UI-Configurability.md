@@ -1,6 +1,16 @@
 Users can create custom planning views for different sub-systems (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and resources) for those sub-systems are visualized. This is done through a mission-authored [JSON](https://www.json.org/json-en.html) file. The format of that file and how to update it is the subject of this document.
 
-# View Sections
+## View
+
+```ts
+interface View {
+  id: string;
+  meta: ViewMeta;
+  name: string;
+  sections: ViewSection[];
+```
+
+## View Sections
 
 A planning UI view consists of a list of sections, and each `ViewSection` has the following [interface](https://www.typescriptlang.org/docs/handbook/interfaces.html):
 
@@ -22,7 +32,7 @@ interface ViewSection {
 }
 ```
 
-## Menu
+### Menu
 
 Each section can have an associated menu specified with an `action`, `icon`, and `title`.
 The current actions we support are:
@@ -66,11 +76,11 @@ A couple example menu JSON objects looks like this:
 ]
 ```
 
-## Types
+### Types
 
 There are currently three types of supported sections: iframe, table, and timeline. The following sections will detail how to create each of these section types.
 
-### Inline Frame (iframe)
+#### Inline Frame (iframe)
 
 The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) section allows you to embed a custom HTML page inside of the section. To create an iframe section you need to specify `type: "iframe"`, a unique `id`, a `size`, a `title`, and an `iframe` object with a `src`. The `src` is a URL of the HTML page you are embedding in the section. Here is a basic example of specifying an iframe section:
 
@@ -86,7 +96,7 @@ The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) s
 }
 ```
 
-### Table
+#### Table
 
 The table section allows you to view data as a table with columns and rows. You can currently only create table sections for activity data. To create a table section you need to specify `type: "table"`, a unique `id`, a `size`, a `title`, and a `table` object. The table object specifies the columns you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table section:
 
@@ -107,7 +117,7 @@ The table section allows you to view data as a table with columns and rows. You 
 }
 ```
 
-### Timeline
+#### Timeline
 
 The timeline section allows you to specify visualizations of time-ordered data. To create a timeline section you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `rows`. Here is the interface of a timeline:
 
