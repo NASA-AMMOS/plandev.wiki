@@ -93,12 +93,6 @@ Aerie software does not have any environment variables at this point in time.
 
 The Aerie deployment configures the port numbers for each container via docker-compose. The port numbers must match those declared within the services' config.json. In a large majority of Aerie deployments no change to these port numbers will be needed, nor should one be made. The only port number that might be desired to change is the Aerie-UI port (8080). in this case the number to change is the first port number of the pair [XXXX:XXXX]. The second number represents the port number within the container itself.  An example of this would be ports: ["8080:80"]. The number that needs to be changed is the first port which is 8080.
 
-## Environment Variables
-
-Port Type | Default Port Number | Description
---- | --- | ---
-TCP | 8080 | UI Port
-
 ## Administration Procedures
 
 Aerie is orchestrated as a set of Docker containers. Each of the software components are packaged and run in an isolated docker container independently from one another. There exists seven docker containers:
