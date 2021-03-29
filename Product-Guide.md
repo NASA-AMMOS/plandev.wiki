@@ -15,10 +15,10 @@ Installation instructions are found in the Aerie repository [deployment document
 Goto the [Artifactory Aerie Docker repository](https://cae-artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are:
 
 ```
-docker-release-local/gov/nasa/jpl/aerie/adaptation/release-0.5.0
-docker-release-local/gov/nasa/jpl/aerie/plan/release-0.5.0
-docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.5.0
-docker-release-local/gov/nasa/jpl/aerie-ui/release-0.5.0
+docker-release-local/gov/nasa/jpl/aerie/adaptation/release-0.6.5
+docker-release-local/gov/nasa/jpl/aerie/plan/release-0.6.5
+docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.6.5
+docker-release-local/gov/nasa/jpl/aerie-ui/release-0.6.5
 ```
 
 ## Example Docker-Compose
@@ -32,13 +32,13 @@ An example Docker Compose file is available for deployment. You can use [these i
 If you just want the Aerie JAR files you can find them at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-release-0.5.0.tar.gz
+general/gov/nasa/jpl/aerie/aerie-release-0.6.5.tar.gz
 ```
 
 The Aerie Editor (Falcon) can be found at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-editor-release-0.5.0.tar.gz
+general/gov/nasa/jpl/aerie/aerie-editor-release-0.6.5.tar.gz
 ```
 
 ## Known Issues
@@ -77,13 +77,12 @@ INTERNET CONNECTION | HIGH-SPEED CONNECTION, AT LEAST 10MBPS
 ## TCP Port Requirements
 Service | Port
 --- | ---
+Merlin Server | 27183
 Aerie UI | 8080
-Adapataion | 27182
-Plan | 27183
-RabittMQ | 15762
 Aerie Apollo | 27184
 
 # Administration
+
 This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 8080 from the UI container is exposed to outside.
 
 ## Environment Variables
