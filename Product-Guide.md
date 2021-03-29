@@ -98,11 +98,8 @@ The Aerie deployment configures the port numbers for each container via docker-c
 Aerie is orchestrated as a set of Docker containers. Each of the software components are packaged and run in an isolated docker container independently from one another. There exists seven docker containers:
 - Aerie-UI: Hosts the web application and communicates with Aerie via the GraphQL Apollo Server.
 - Aerie-Apollo: The GraphQL Apollo Server which functions as the Aerie API Gateway against which clients can submit GraphQL queries and mutations.
-- Adaptation: Handles all the logic and functionality for the model Adaptation for activity planning.
-- Adaptation-mongo: Holds the data for Adaptation container.
-- Plan: Handles all the logic and functionality for activity planning.
-- Plan-mongo: Holds the data for Plan container.
-- RabbitMQ: The Aerie services' message bus message exchange instance.
+- Merlin Server: Handles all the logic and functionality for activity planning.
+- Merlin-mongo: Holds the data for the Merlin server container.
 
 The Adaptation, Plan, and Apollo servers communicate to each other via a REST API (internal to Aerie) with the ports specified in the docker-compose file. The database containers, Adaptation-mongo and Plan-mongo are isolated to connect only with their respective service container (Adaptation or Plan).
 
