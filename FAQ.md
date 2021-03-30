@@ -1,6 +1,6 @@
 This page contains frequently asked questions and answers for Aerie.
 
-#### I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?
+### I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?
 
 You will need to run Aerie locally to do this. Make sure you have [Docker](https://www.docker.com/) installed.
 
