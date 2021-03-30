@@ -1,4 +1,4 @@
-Welcome to the aerie wiki! Much more to come, but for now see below.
+Welcome to the Aerie Wiki! Much more to come, but for now see below.
 
 * [Mission Modeler Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Mission-Modeler-Guide)
 * [User Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide)
