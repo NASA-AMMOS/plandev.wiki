@@ -459,7 +459,7 @@ query {
 ### Query for all Resource Types in an Adaptation
 ```gql
 query ResourceTypes {
-  resourceTypes(adaptationId: "") {
+  resourceTypes(adaptationId: "ADAPTATION_ID_HERE") {
     name
     schema
   }
