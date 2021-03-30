@@ -63,7 +63,7 @@ After the upload succeeds, you should see your adaptation `.jar` in your mounted
 
 Create and open a plan in the UI using this adaptation and make sure the activity dictionary loads correctly.
 
-Finally, make edits and rebuild your adaptation. If you are using Gradle you can follow these commands:
+Finally, make edits, rebuild your adaptation, overwrite the `adaptation.jar` file in your mounted adaptation_files directory, and restart the Merlin service. You can follow these commands (or add them to a local build script for quick iteration):
 
 ```sh
 cd adaptation
