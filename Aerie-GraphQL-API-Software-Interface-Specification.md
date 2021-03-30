@@ -456,6 +456,16 @@ query {
 }
 ```
 
+### Query for all Resource Types in an Adaptation
+```gql
+query ResourceTypes {
+  resourceTypes(adaptationId: "") {
+    name
+    schema
+  }
+}
+```
+
 ### Creating a activity instances
 ```graphql
 mutation CreateActivityInstances {
