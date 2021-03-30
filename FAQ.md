@@ -62,7 +62,7 @@ cd adaptation
 ./gradlew build
 rm /Users/ccamargo/Projects/adaptation_files/adaptation.jar
 cp ./build/libs/adaptation.jar /Users/ccamargo/Projects/adaptation_files
-docker restart aerie_merlin_1
+docker restart docker-compose-aerie_merlin_1
 ```
 
 This will automatically update the adaptation `.jar`, and thus all associated plans with that adaptation. Refresh the plan in the UI to see the adaptation changes.
