@@ -23,7 +23,7 @@ Start the system with docker-compose:
 docker-compose up --build --detach
 ```
 
-Build your adaptation and note the name of the output `.jar`. In this example we will use `adaptation.jar`.
+Build your adaptation and note the name of the output `.jar`. In this example we will use `adaptation.jar`:
 
 ```sh
 cd adaptation # Change to your adaptation directory
