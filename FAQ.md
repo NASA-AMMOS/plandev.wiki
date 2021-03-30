@@ -1,0 +1,76 @@
+This page contains frequently asked questions and answers for Aerie.
+
+#### I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?
+
+You will need to run Aerie locally to do this. Make sure you have [Docker](https://www.docker.com/) installed.
+
+```sh
+git clone https://github.jpl.nasa.gov/Aerie/aerie
+```
+
+On your local host machine, create a directory to store adaptation files. Here is where I did it on my machine:
+
+```sh
+mkdir /Users/ccamargo/Projects/adaptation_files
+```
+
+Edit the top-level [docker-compose.yml](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docker-compose.yml) file to mount your adaptation files in your newly created directory instead of inside a docker volume. See the `volumes` section:
+
+```yml
+merlin:
+  ...
+  volumes:
+    - /Users/ccamargo/Projects/adaptation_files:/usr/src/app/adaptation_files
+```
+
+Build Aerie and start the system with docker-compose:
+
+```sh
+cd aerie
+./gradlew assemble
+docker-compose up --build --detach
+```
+
+Build your adaptation and note the name of the output `.jar`. In this example we will use `adaptation.jar`.
+
+```sh
+cd adaptation
+./gradlew build # Outputs build/libs/adaptation.jar
+```
+
+Next upload your adaptation to Aerie. Make sure the `name` field of the adaptation matches the name of the `.jar`. In this example `name == adaptation`. You can do this in the UI (reccomended), or with a GQL query:
+
+```gql
+mutation CreateAdaptation($file: Upload!) {
+  createAdaptation(
+    file: $file
+    mission: "test"
+    name: "adaptation"
+    owner: "test"
+    version: "1.0.0"
+  ) {
+    message
+    success
+  }
+}
+```
+
+After the upload succeeds, you should see your adaptation `.jar` in your mounted directory. In this example:
+
+```
+/Users/ccamargo/Projects/adaptation_files/adaptation.jar
+```
+
+Create and open a plan in the UI using this adaptation and make sure the activity dictionary loads correctly.
+
+Finally, make edits and rebuild your adaptation. If you are using Gradle you can follow these commands:
+
+```sh
+cd adaptation
+./gradlew build
+rm /Users/ccamargo/Projects/adaptation_files/adaptation.jar
+cp ./build/libs/adaptation.jar /Users/ccamargo/Projects/adaptation_files
+docker restart aerie_merlin_1
+```
+
+This will automatically update the adaptation `.jar`. Refresh the plan in the UI to see the adaptation changes.
