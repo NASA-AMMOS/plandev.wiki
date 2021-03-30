@@ -38,7 +38,7 @@ cd adaptation
 ./gradlew build # Outputs 'build/libs/adaptation.jar'
 ```
 
-Next upload your adaptation to Aerie. Make sure the `name` field of the adaptation matches the name of the `.jar`. In this example `name == adaptation`. You can do this in the UI (reccomended), or with a GQL query (you will need to use a GQL client that supports file upload):
+Next upload your adaptation to Aerie. Make sure the `name` field of the adaptation matches the name of the `.jar`. In this example `name == adaptation`. You can do this in the UI (recommended), or with a GQL query (you will need to use a GQL client that supports file upload):
 
 ```gql
 mutation CreateAdaptation($file: Upload!) {
