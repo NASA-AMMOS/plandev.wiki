@@ -15,5 +15,6 @@
   * [UI Configurability](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability)
   * [Aerie Editor -Falcon](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Editor-Falcon)
   * [User Guide Appendix](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide-Appendix)
+  * [FAQ](https://github.jpl.nasa.gov/Aerie/aerie/wiki/FAQ)
 
 ## [Product Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Product-Guide)
