@@ -2,7 +2,7 @@ This page contains frequently asked questions and answers for Aerie.
 
 ### I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?
 
-You will need to run Aerie locally to do this. See the [deployment documentation](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md) for specifics. On your local host machine, create a directory to store adaptation files. Here is where I did it on my machine:
+You will need to run Aerie locally to do this. See the [deployment documentation](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md#deployment) for specifics. On your local host machine, create a directory to store adaptation files. Here is where I did it on my machine:
 
 ```sh
 mkdir /Users/ccamargo/Projects/adaptation_files
