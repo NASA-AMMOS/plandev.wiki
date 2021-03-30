@@ -2,19 +2,13 @@ This page contains frequently asked questions and answers for Aerie.
 
 ### I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?
 
-You will need to run Aerie locally to do this. Make sure you have [Docker](https://www.docker.com/) installed.
-
-```sh
-git clone https://github.jpl.nasa.gov/Aerie/aerie
-```
-
-On your local host machine, create a directory to store adaptation files. Here is where I did it on my machine:
+You will need to run Aerie locally to do this. See the [deployment documentation](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md) for specifics. On your local host machine, create a directory to store adaptation files. Here is where I did it on my machine:
 
 ```sh
 mkdir /Users/ccamargo/Projects/adaptation_files
 ```
 
-Edit the top-level [docker-compose.yml](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docker-compose.yml) file to mount your adaptation files in your newly created directory instead of inside a docker volume. See the `volumes` section:
+Edit the [docker-compose.yml](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/scripts/docker-compose-aerie/docker-compose.yml) file to mount your adaptation files in your newly created directory instead of inside a docker volume. See the `volumes` section:
 
 ```yml
 merlin:
@@ -23,11 +17,9 @@ merlin:
     - /Users/ccamargo/Projects/adaptation_files:/usr/src/app/adaptation_files
 ```
 
-Build Aerie and start the system with docker-compose:
+Start the system with docker-compose:
 
 ```sh
-cd aerie
-./gradlew assemble
 docker-compose up --build --detach
 ```
 
