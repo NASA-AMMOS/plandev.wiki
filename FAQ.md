@@ -35,7 +35,7 @@ Build your adaptation and note the name of the output `.jar`. In this example we
 
 ```sh
 cd adaptation
-./gradlew build # Outputs build/libs/adaptation.jar
+./gradlew build # Outputs 'build/libs/adaptation.jar'
 ```
 
 Next upload your adaptation to Aerie. Make sure the `name` field of the adaptation matches the name of the `.jar`. In this example `name == adaptation`. You can do this in the UI (reccomended), or with a GQL query:
