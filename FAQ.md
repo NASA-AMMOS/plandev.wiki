@@ -26,7 +26,7 @@ docker-compose up --build --detach
 Build your adaptation and note the name of the output `.jar`. In this example we will use `adaptation.jar`.
 
 ```sh
-cd adaptation
+cd adaptation # Change to your adaptation directory
 ./gradlew build # Outputs 'build/libs/adaptation.jar'
 ```
 
