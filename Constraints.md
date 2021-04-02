@@ -106,7 +106,7 @@ Resource constraint related nodes are generally used to define constraints on re
 - **Required Fields:**
     - `expression`: Any expression that yields a discrete profile of real numbers
 
-### Windows Supplying Nodes
+### Window Supplier Nodes
 ##### `Transition`
 - **Return Type:** Set of windows
 - **Return Value:** Set of points where a discrete profile exhibits transition from one state to another
@@ -165,10 +165,18 @@ Resource constraint related nodes are generally used to define constraints on re
 
 ##### `And`
 - **Return Type:** Set of windows
-- **Return Value:** 
+- **Return Value:** Intersection of windows from all provided expressions
 - **Required Fields:**
+    - `expressions`: List of expressions that yield sets of windows
 
-### Other Nodes
-- **Return Type:**
-- **Return Value:**
+##### `Or`
+- **Return Type:** Set of windows
+- **Return Value:** Union of windows from all provided expressions
 - **Required Fields:**
+    - `expressions`: List of expressions that yield sets of windows
+
+##### `Not`
+- **Return Type:** Set of windows
+- **Return Value:** The subtraction of windows from an expession from simulation bounds
+- **Required Fields:**
+    - `expression`: Expression yielding sets of windows
