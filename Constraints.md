@@ -57,61 +57,61 @@ Activity constraint related nodes make use of an `alias` field to represent indi
 Resource constraint related nodes are generally used to define constraints on resources, though there are cases when they can be used in other ways i.e. constraining an activity parameter be less than some value.
 
 ##### `RealResource`
-- **Return Type:** `LinearProfile`
+- **Return Type:** Linear profile
 - **Return Value:** The profile of a real resource
 - **Required Fields:**
     - `name`: String name of the resource to get the profile of
 
 ##### `RealValue`
-- **Return Type:** `LinearProfile`
+- **Return Type:** Linear profile
 - **Return Value:** A profile across the simulation bounds with constant value as provided
 - **Required Fields:**
     - `value`: Real number to build a profile from
 
 ##### `Plus`
-- **Return Type:** `LinearProfile`
+- **Return Type:** Linear profile
 - **Return Value:** The sum of two linear profiles
 - **Required Fields:**
     - `left`: An expression that yields a linear profile
     - `right`: An expression that yields a linear profile
 
 ##### `Times`
-- **Return Type:** `LinearProfile`
+- **Return Type:** Linear profile
 - **Return Value:** The profile achieved by multiplying a given profile by a real number
 - **Required Fields:**
     - `profile`: An expression that yields a linear profile
     - `multiplier`: Real number to multiply the profile by
 
 ##### `Rate`
-- **Return Type:** `LinearProfile`
+- **Return Type:** Linear profile
 - **Return Value:** Linear profile representing the rate of change of another linear profile
 - **Required Fields:**
     - `profile`: An expression that yields a linear profile
 
 ##### `DiscreteResource`
-- **Return Type:** `DiscreteProfile`
+- **Return Type:** Discrete profile
 - **Return Value:** The profile of a  resource
 - **Required Fields:**
     - `name`: String name of the resource to get the profile of
 
 ##### `DiscreteValue`
-- **Return Type:** `DiscreteProfile`
+- **Return Type:** Discrete profile
 - **Return Value:** A profile across the simulation bounds with constant value as provided
 - **Required Fields:**
     - `value`: Any value that can be [serialized](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue)
 
 ##### `AsReal`
-- **Return Type:** `LinearProfile`
+- **Return Type:** Linear profile
 - **Return Value:** A linear profile representation of a discrete profile of real numbers
 - **Required Fields:**
-    - `expression`: Any expression that yields a `DiscreteProfile` of real numbers
+    - `expression`: Any expression that yields a discrete profile of real numbers
 
 ### Windows Supplying Nodes
 ##### `Transition`
 - **Return Type:** Set of windows
-- **Return Value:** Set of points where a `DiscreteProfile` exhibits transition from one state to another
+- **Return Value:** Set of points where a discrete profile exhibits transition from one state to another
 - **Required Fields:**
-    - `profile`: Any expression that yields a `DiscreteProfile`
+    - `profile`: Any expression that yields a discrete profile
     - `from`: A [serializable](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue) value representing the state the profile must transition from
     - `to`: A serializable](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue) value representing the state the profile must transition from
 
@@ -137,31 +137,31 @@ Resource constraint related nodes are generally used to define constraints on re
 
 ##### `LessThan`
 - **Return Type:** Set of windows
-- **Return Value:** Windows where a `LinearProfile` is less than another `LinearProfile`
+- **Return Value:** Windows where a linear profile is less than another linear profile
 - **Required Fields:**
-    - `left`: Expression yielding a `LinearProfile` to be less than another
-    - `right`: Expression yielding a `LinearProfile` to compare `left` against
+    - `left`: Expression yielding a linear profile to be less than another
+    - `right`: Expression yielding a Linear profile to compare `left` against
 
 ##### `GreaterThan`
 - **Return Type:** Set of windows
-- **Return Value:** Windows where a `LinearProfile` is greater than another `LinearProfile`
+- **Return Value:** Windows where a linear profile is greater than another linear profile
 - **Required Fields:**
-    - `left`: Expression yielding a `LinearProfile` to be greater than to another
-    - `right`: Expression yielding a `LinearProfile` to compare `left` against
+    - `left`: Expression yielding a linear profile to be greater than to another
+    - `right`: Expression yielding a linear profile to compare `left` against
 
 ##### `LessThanOrEqual`
 - **Return Type:** Set of windows
-- **Return Value:** Windows where a `LinearProfile` is less than or equal to another `LinearProfile`
+- **Return Value:** Windows where a linear profile is less than or equal to another linear profile
 - **Required Fields:**
-    - `left`: Expression yielding a `LinearProfile` to be less than or equal to another
-    - `right`: Expression yielding a `LinearProfile` to compare `left` against
+    - `left`: Expression yielding a linear profile to be less than or equal to another
+    - `right`: Expression yielding a linear profile to compare `left` against
 
 ##### `GreaterThanOrEqual`
 - **Return Type:** Set of windows
-- **Return Value:** Windows where a `LinearProfile` is greater than or equal to another `LinearProfile`
+- **Return Value:** Windows where a linear profile is greater than or equal to another linear profile
 - **Required Fields:**
-    - `left`: Expression yielding a `LinearProfile` to be greater than or equal to another
-    - `right`: Expression yielding a `LinearProfile` to compare `left` against
+    - `left`: Expression yielding a linear profile to be greater than or equal to another
+    - `right`: Expression yielding a linear profile to compare `left` against
 
 ##### `And`
 - **Return Type:** Set of windows
