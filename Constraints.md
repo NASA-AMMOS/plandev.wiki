@@ -113,7 +113,7 @@ Resource constraint related nodes are generally used to define constraints on re
 - **Required Fields:**
     - `profile`: Any expression that yields a discrete profile
     - `from`: A [serializable](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue) value representing the state the profile must transition from
-    - `to`: A serializable](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue) value representing the state the profile must transition from
+    - `to`: A [serializable](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue) value representing the state the profile must transition from
 
 ##### `Changed`
 - **Return Type:** Set of windows
