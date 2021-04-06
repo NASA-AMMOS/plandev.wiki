@@ -99,6 +99,81 @@ The first example of an activity constraint we present says that whenever an ins
 }
 ```
 
+#### Constraint Example 4
+As a final example, we present a complex constraint containing two activity types, and several nested expressions. Most constraints should be much simpler than this, but this demonstrates just how capable the constraint syntax tree is.
+
+The constraint below basically says this: For each pair of activities of type TypeA and TypeB, during the intersection of the two activities either parameter `b` of the TypeB instance must be false, or Resource ResC must be no greater than half of parameter `a` of the TypeA instance. Quite a mouthful, but here it is:
+```
+{
+  "type": "ForEachActivity",
+  "activityType": "TypeA",
+  "alias": "A",
+  "expression": {
+    "type": "ForEachActivity",
+    "activityType": "TypeB",
+    "alias": "B",
+    "expression": {
+      "type": "Or",
+      "expressions": [
+        {
+          "type": "Or",
+          "expressions": [
+            {
+              "type": "Not",
+              "expression": {
+                "type": "LessThan",
+                "left": {
+                  "type": "Times",
+                  "profile": {
+                    "type": "RealResource",
+                    "name": "ResC"
+                  },
+                  "multiplier": 2.0
+                },
+                "right": {
+                  "type": "AsReal",
+                  "expression": {
+                    "type": "Parameter",
+                    "alias": "A",
+                    "name": "a"
+                  }
+                }
+              }
+            },
+            {
+              "type": "Equal",
+                "left": {
+                  "type": "DiscreteValue",
+                  "value": false
+                },
+                "right": {
+                  "type": "Parameter",
+                  "alias": "B",
+                  "name": "b"
+                }
+              }
+            ]
+          },
+          {
+            "type": "Not",
+            "expression": {
+              "type": "During",
+              "alias": "A"
+            }
+          },
+          {
+            "type": "Not",
+            "expression": {
+              "type": "During",
+              "alias": "B"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
 ## Violation Examples
 Constraint violations contain two sets of information describing where constraints are violated. First, a list of associated activity instance IDs representing the activity instances in violation (this will be an empty list for constraints that don't involve activities). Second, the list of violation windows themselves tells when during the simulation violations occur.
 
