@@ -9,10 +9,118 @@ Constraints can be defined via JSON using GraphQL in the Aerie UI. To define a c
 Activity constraints are special in that the activity types involved must be declared at the start of the definition using the `ForEachActivity` node. This node requires three arguments: the activity type, an alias, and a constraint expression. The activity type should be the type of the activity being constrained, and the expression should be either another `ForEachActivity` or an expression that yields violation windows. The alias, however, is a string that is used to represent an instance of the activity type while defining the rest of the constraint expression. When evaluating constraints, this alias is replaced with each instance of the activity type and evaluated. For examples of this, see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Constraints#constraint-examples).
 
 ## Constraint Examples
-TODO
+To define a constraint, you will need to build it up from nodes of our [constraint syntnax tree](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Constraints#constraint-definition-nodes). To help get you started, here are a few examples:
+
+#### Constraint Example 1
+Let's start off with a basic constraint that a resource, let's call it BatteryTemperature, doesn't exceed some threshold, say 340. We do so by using `RealResource` to get the BatteryTemperature resource, and `RealValue` to get a real number we can compare a real resource profile to.
+```
+{
+  "type": "LessThanOrEqual",
+  "left": {
+    "type": "RealResource",
+    "name": "BatteryTemperature"
+  },
+  "right": {
+    "type": "RealValue",
+    "value": 340
+  }
+}
+```
+
+#### Constraint Example 2
+Now we examine a more complex constraint. Let's imagine a solar panel that rotates the panels to a certain angle. Suppose the panels can rotate as fast as 5 degrees per second, but are not allowed to go more than 3 degrees per second unless the spacecraft is operating in IDLE mode. For this we will use a real resource, PanelAngle, and a discrete resource, OpMode.
+
+Note that this breaks down to two conditions, either of which must be true the entire simulation. This constraint should be satisfied as as either:
+1. The OpMode is "IDLE"
+2. The rate of the PanelAngle is no more than 3 degrees per second
+```
+{
+  "type": "Or",
+  "expressions": [
+    {
+      "type": "EqualTo",
+      "left": {
+        "type": "DiscreteResource",
+        "name": "OpMode"
+      },
+      "right": {
+        "type": "DiscreteValue",
+        "value": "IDLE"
+      }
+    },
+    {
+      "type": "LessThan",
+      "left": {
+        "type": "Rate",
+        "profile": {
+          "type": "RealResource",
+          "name": "PanelAngle"
+        }
+      },
+      "right": {
+        "type": "RealValue",
+        "value": 3
+      }
+    }
+  ]
+}
+```
+
+#### Constraint Example 3
+The first example of an activity constraint we present says that whenever an instance of ActivityTypeA occurs, the value of ResourceX must be less than 10.0. Notice the top level expression inside the `ForEachActivity` is an `Or` with the first expression meaning "not during an instance of activity A". This crucial step is what says that when the instance is not active, the reset of the constraint doesn't apply. If this part were left out, the constraint would say that ResourceX must be less than 10.0 throughout the entire simulation.
+```
+{
+  "type": "ForEachActivity",
+  "activityType": "ActivityTypeA",
+  "alias": "actA",
+  "expression": {
+    "type": "Or",
+    "expressions": [
+      {
+        "type": "Not",
+        "expression": {
+          "type": "During",
+          "alias": "actA"
+        }
+      },
+      {
+        "type": "LessThan",
+        "left": {
+          "type": "RealResource",
+          "name": "ResourceX"
+        },
+        "right": {
+          "type": "RealValue",
+          "value": 10.0
+        }
+      }
+    ]
+  }
+}
+```
 
 ## Violation Examples
-TODO
+Constraint violations contain two sets of information describing where constraints are violated. First, a list of associated activity instance IDs representing the activity instances in violation (this will be an empty list for constraints that don't involve activities). Second, the list of violation windows themselves tells when during the simulation violations occur.
+
+Constraint violations are reported per activity instance, so it is entirely possible for multiple violations to be produced by a single constraint. This unambiguous representation clearly indicates activity instances that violate a constraint despite the constraint being defined at the type-level.
+
+Below are several examples of constraint violations:
+
+A single activity instance with ID "2" is in violation from time 5 to 7:
+```
+{
+  "activityInstanceIds": [ "2" ],
+  "windows": [ [5, 7] ]
+}
+```
+
+A constraint is violated from 2 to 4 and also from 5 to 8. No activities are involved in this violation.
+```
+{
+  "activityInstanceIds": [],
+  "windows": [ [2, 4], [5, 8] ]
+}
+```
 
 ## Constraint Definition Nodes
 Below we list all constraint definition nodes currently implemented in Aerie along with their required fields and return type. When defining a constraint, use names exactly as they appear here:
