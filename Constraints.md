@@ -13,7 +13,7 @@ To define a constraint, you will need to build it up from nodes of our [constrai
 
 #### Constraint Example 1
 Let's start off with a basic constraint that a resource, let's call it BatteryTemperature, doesn't exceed some threshold, say 340. We do so by using `RealResource` to get the BatteryTemperature resource, and `RealValue` to get a real number we can compare a real resource profile to.
-```
+```json
 {
   "type": "LessThanOrEqual",
   "left": {
@@ -33,7 +33,7 @@ Now we examine a more complex constraint. Let's imagine a solar panel that rotat
 Note that this breaks down to two conditions, either of which must be true the entire simulation. This constraint should be satisfied as as either:
 1. The OpMode is "IDLE"
 2. The rate of the PanelAngle is no more than 3 degrees per second
-```
+```json
 {
   "type": "Or",
   "expressions": [
@@ -68,7 +68,7 @@ Note that this breaks down to two conditions, either of which must be true the e
 
 #### Constraint Example 3
 The first example of an activity constraint we present says that whenever an instance of ActivityTypeA occurs, the value of ResourceX must be less than 10.0. Notice the top level expression inside the `ForEachActivity` is an `Or` with the first expression meaning "not during an instance of activity A". This crucial step is what says that when the instance is not active, the reset of the constraint doesn't apply. If this part were left out, the constraint would say that ResourceX must be less than 10.0 throughout the entire simulation.
-```
+```json
 {
   "type": "ForEachActivity",
   "activityType": "ActivityTypeA",
@@ -103,7 +103,7 @@ The first example of an activity constraint we present says that whenever an ins
 As a final example, we present a complex constraint containing two activity types, and several nested expressions. Most constraints should be much simpler than this, but this demonstrates just how capable the constraint syntax tree is.
 
 The constraint below basically says this: For each pair of activities of type TypeA and TypeB, during the intersection of the two activities either parameter `b` of the TypeB instance must be false, or Resource ResC must be no greater than half of parameter `a` of the TypeA instance. Quite a mouthful, but here it is:
-```
+```json
 {
   "type": "ForEachActivity",
   "activityType": "TypeA",
@@ -182,7 +182,7 @@ Constraint violations are reported per activity instance, so it is entirely poss
 Below are several examples of constraint violations:
 
 A single activity instance with ID "2" is in violation from time 5 to 7:
-```
+```json
 {
   "activityInstanceIds": [ "2" ],
   "windows": [ [5, 7] ]
@@ -190,7 +190,7 @@ A single activity instance with ID "2" is in violation from time 5 to 7:
 ```
 
 A constraint is violated from 2 to 4 and also from 5 to 8. No activities are involved in this violation.
-```
+```json
 {
   "activityInstanceIds": [],
   "windows": [ [2, 4], [5, 8] ]
