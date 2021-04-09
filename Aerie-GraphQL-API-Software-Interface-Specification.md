@@ -566,15 +566,18 @@ mutation {
 }
 ```
 
-# Schema Version 0.6.2
-The Aerie GraphQL as copied at the time of the Aerie 0.6.2 release.
+# Schema Version 0.7.0
+The Aerie GraphQL as copied at the time of the Aerie 0.7.0 release.
 ```graphql
 scalar ActivityInstanceParameterValue
+
 scalar ActivityTypeParameterDefault
+
 scalar ActivityTypeParameterSchema
+
+scalar ResourceSchema
+
 scalar SimulationResultValueY
-scalar StateSchema
-scalar UiPanel
 
 type ActivityInstance {
   children: [String!]
@@ -610,7 +613,9 @@ type ActivityTypeParameter {
 
 type Adaptation {
   activityType(name: String!): ActivityType
-  activityTypes: [ActivityType]
+  activityTypes: [ActivityType!]!
+  constraint(name: String!): ConstraintDefinition
+  constraints: [ConstraintDefinition!]!
   id: ID!
   mission: String!
   name: String!
@@ -624,6 +629,16 @@ type Constraint {
   name: String!
 }
 
+type ConstraintDefinition {
+  definition: String!
+  name: String!
+}
+
+input ConstraintDefinitionInput {
+  definition: String!
+  name: String!
+}
+
 type ConstraintViolation {
   associations: ConstraintViolationAssociations!
   constraint: Constraint!
@@ -632,7 +647,7 @@ type ConstraintViolation {
 
 type ConstraintViolationAssociations {
   activityInstanceIds: [String!]!
-  stateIds: [String!]!
+  resourceIds: [String!]!
 }
 
 input CreateActivityInstance {
@@ -660,9 +675,6 @@ type CreatePlanResponse {
 }
 
 type LoginResponse {
-  editorUrl: String
-  lbCookieName: String
-  lbCookieValue: String
   message: String!
   ssoCookieName: String
   ssoCookieValue: String
@@ -689,17 +701,21 @@ type Mutation {
   ): CreatePlanResponse
   deleteActivityInstance(planId: ID!, activityInstanceId: ID!): Response
   deleteAdaptation(id: ID!): Response
+  deleteAdaptationConstraints(id: ID!, name: [String!]!): Response
   deletePlan(id: ID!): Response
   login(username: String!, password: String!): LoginResponse
-  logout: Response
   updateActivityInstance(
     activityInstance: UpdateActivityInstance!
     planId: ID!
   ): Response
+  updateAdaptationConstraints(
+    adaptationId: ID!
+    constraints: [ConstraintDefinitionInput!]!
+  ): Response
 }
 
 type Plan {
-  activityInstances: [ActivityInstance]!
+  activityInstances: [ActivityInstance!]!
   adaptation: Adaptation
   adaptationId: String!
   endTimestamp: String!
@@ -715,20 +731,18 @@ type Query {
   adaptations: [Adaptation]!
   plan(id: ID!): Plan
   plans: [Plan]!
-  session: Response
-  simulate(
-    adaptationId: String!
-    planId: String!
-    samplingPeriod: Float!
-  ): SimulationResponse
-  stateTypes(adaptationId: ID!): [StateType!]!
-  uiStates: [UiState!]!
-  user: UserResponse
+  resourceTypes(adaptationId: ID!): [ResourceType!]!
+  simulate(adaptationId: String!, planId: String!): SimulationResponse
   validateParameters(
     activityTypeName: String!
     adaptationId: ID!
     parameters: [ActivityInstanceParameterInput!]!
   ): ValidationResponse
+}
+
+type ResourceType {
+  name: String!
+  schema: ResourceSchema!
 }
 
 type Response {
@@ -746,7 +760,7 @@ type SimulationResponse {
 
 type SimulationResult {
   name: String!
-  schema: StateSchema!
+  schema: ResourceSchema!
   start: String!
   values: [SimulationResultValue!]!
 }
@@ -756,20 +770,9 @@ type SimulationResultValue {
   y: SimulationResultValueY!
 }
 
-type StateType {
-  name: String!
-  schema: StateSchema!
-}
-
 type TimeRange {
   end: Float!
   start: Float!
-}
-
-type UiState {
-  id: ID!
-  name: String
-  panels: [UiPanel!]!
 }
 
 input UpdateActivityInstance {
@@ -779,18 +782,16 @@ input UpdateActivityInstance {
   type: String
 }
 
-type UserResponse {
-  editorUrl: String
-  filteredGroupList: [String!]
-  fullName: String
-  groupList: [String!]
-  message: String!
-  success: Boolean!
-  userId: String
-}
-
 type ValidationResponse {
   errors: [String!]
   success: Boolean!
 }
+
+enum CacheControlScope {
+  PUBLIC
+  PRIVATE
+}
+
+# The `Upload` scalar type represents a file upload.
+scalar Upload
 ```
