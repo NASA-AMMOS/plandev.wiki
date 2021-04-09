@@ -566,6 +566,30 @@ mutation {
 }
 ```
 
+### Creating a constraint(s) for a mission model
+```graphql
+mutation {
+    updateAdaptationConstraints(
+    adaptationId: "606e43055f75f06b0e257d30"
+    constraints: [
+      { "type": "GreaterThan",
+        "left":
+          { "type": "AsReal",
+            "expression":
+              { "type": "DiscreteResource",
+                "name": "/fruit" } },
+        "right":
+      { "type": "RealValue",
+        "value": 1 } }
+    ]
+    )
+  {
+    message
+    success
+  }
+}
+```
+
 # Aerie GraphQL Schema
 
 The Aerie 0.7.0 GraphQL API.
