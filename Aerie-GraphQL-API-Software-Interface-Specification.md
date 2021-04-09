@@ -195,10 +195,8 @@ The GraphQL syntax is simple and a small primer sufficient to work with the foll
 ## Query Schema for Plan
 ```graphql
 type Query {
-  ...
   plan(id: ID!): Plan
   plans: [Plan]!
-  ...
 }
 ```
 
@@ -296,14 +294,12 @@ type Mutation{
     activityInstances: [CreateActivityInstance]!
     planId: ID!
   ): CreateActivityInstancesResponse
-  ...
 }
 ```
 
 ### Mutation schema for creating an adaptation
 ```graphql
 type Mutation{
-  ...
   createAdaptation(
     file: Upload!
     mission: String!
@@ -317,7 +313,6 @@ type Mutation{
 ### Mutation schema for creating a plan
 ```graphql
 type Mutation{
-  ...
   createPlan(
     adaptationId: String!
     endTimestamp: String!
@@ -330,7 +325,6 @@ type Mutation{
 ### Mutation schema for update an activity instance
 ```graphql
 type Mutation{
-  ...
   updateActivityInstance(
     activityInstance: UpdateActivityInstance!
     planId: ID!
@@ -341,10 +335,19 @@ type Mutation{
 ### Mutation schema for deleting an activity instance, adaptation and plan
 ```graphql
 type Mutation {
-  ...
   deleteActivityInstance(planId: ID!, activityInstanceId: ID!): Response
   deleteAdaptation(id: ID!): Response
   deletePlan(id: ID!): Response
+}
+```
+
+### Mutation schema for creating a constraint(s)
+```graphql
+type Mutation {
+  updateAdaptationConstraints(
+    adaptationId: ID!
+    constraints: [ConstraintDefinitionInput!]!
+  ): Response
 }
 ```
 
