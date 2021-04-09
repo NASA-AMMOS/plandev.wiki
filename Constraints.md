@@ -1,4 +1,3 @@
--- Rewriting in progress --  
 
 * [Defining Constraints](#defining-constraints)
 * [Creating A Constraint](#creating-a-constraint-in-aerie)
