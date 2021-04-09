@@ -175,7 +175,7 @@ The constraint below basically says this: For each pair of activities of type Ty
 ```
 
 ## Creating a Constraint in Aerie
-Constraints can be created via the Aerie GraphQL API. For an example of how to create a constraint for a mission model see the example, [Creating a constraints for a mission model](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#creating-a-constraints-for-a-mission-model) detailed in the [Aerie GraphQL API documentation](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification).
+Constraints can be created via the Aerie GraphQL API. For an example of how to create a constraint for a mission model see the example, [Creating a constraints for a mission model](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#creating-a-constraints-for-a-mission-model) detailed in the [Aerie GraphQL API Software Interface Specification](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification).
 
 ## Violation Examples
 Constraint violations contain two sets of information describing where constraints are violated. First, a list of associated activity instance IDs representing the activity instances in violation (this will be an empty list for constraints that don't involve activities). Second, the list of violation windows themselves tells when during the simulation violations occur.
