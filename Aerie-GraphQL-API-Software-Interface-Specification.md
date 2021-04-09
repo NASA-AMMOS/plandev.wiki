@@ -566,8 +566,9 @@ mutation {
 }
 ```
 
-# Schema Version 0.7.0
-The Aerie GraphQL as copied at the time of the Aerie 0.7.0 release.
+# Aerie GraphQL Schema
+
+The Aerie 0.7.0 GraphQL API.
 ```graphql
 scalar ActivityInstanceParameterValue
 
