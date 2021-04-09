@@ -1,5 +1,8 @@
 -- Rewriting in progress --  
 
+* [Defining Constraints](#defining-constraints)
+* Constraint Examples
+
 ## Overview
 When analyzing a simulation's results, it may be useful to detect windows where certain conditions are met. Constraints are the Aerie tool for fulfilling that role. A constraint is a condition on activities and resources that must hold through an entire simulation. If a constraint does not hold true at any point in a simulation, this is considered a violation. The results yielded by a simulation run will include a list of violation windows for every constraint that has been violated.
 
