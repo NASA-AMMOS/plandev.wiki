@@ -1,7 +1,10 @@
 -- Rewriting in progress --  
 
 * [Defining Constraints](#defining-constraints)
-* Constraint Examples
+* [Creating A Constraint](#creating-a-constraint-in-aerie)
+* [Constraint Examples](#constraint-examples)
+* [Constraint Violation Examples](#violation-examples)
+* [Constraint Definition Nodes](#constraint-definition-nodes)
 
 ## Overview
 When analyzing a simulation's results, it may be useful to detect windows where certain conditions are met. Constraints are the Aerie tool for fulfilling that role. A constraint is a condition on activities and resources that must hold through an entire simulation. If a constraint does not hold true at any point in a simulation, this is considered a violation. The results yielded by a simulation run will include a list of violation windows for every constraint that has been violated.
@@ -10,6 +13,9 @@ When analyzing a simulation's results, it may be useful to detect windows where 
 Constraints can be defined via JSON using GraphQL in the Aerie UI. To define a constraint, a json object must be constructed matching the format of the various nodes we have defined (see our [comprehensive list of constraint definition nodes](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Constraints#constraint-definition-nodes)). Each node has a set of required fields, and a return type. For example, the `Transition` node requires a discrete resource, an "old" state and a "new" state, and returns a set of windows where that resource transitions from the "old" state to the "new" state.
 
 Activity constraints are special in that the activity types involved must be declared at the start of the definition using the `ForEachActivity` node. This node requires three arguments: the activity type, an alias, and a constraint expression. The activity type should be the type of the activity being constrained, and the expression should be either another `ForEachActivity` or an expression that yields violation windows. The alias, however, is a string that is used to represent an instance of the activity type while defining the rest of the constraint expression. When evaluating constraints, this alias is replaced with each instance of the activity type and evaluated. For examples of this, see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Constraints#constraint-examples).
+
+## Creating a Constraint in Aerie
+Constraints can be created via the Aerie GraphQL API. For an example of how to create a constraint for a mission model see the example, [Creating a constraints for a mission model](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#creating-a-constraints-for-a-mission-model) detailed in the [Aerie GraphQL API Software Interface Specification](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification).
 
 ## Constraint Examples
 To define a constraint, you will need to build it up from nodes of our [constraint syntnax tree](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Constraints#constraint-definition-nodes). To help get you started, here are a few examples:
@@ -176,9 +182,6 @@ The constraint below basically says this: For each pair of activities of type Ty
   }
 }
 ```
-
-## Creating a Constraint in Aerie
-Constraints can be created via the Aerie GraphQL API. For an example of how to create a constraint for a mission model see the example, [Creating a constraints for a mission model](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#creating-a-constraints-for-a-mission-model) detailed in the [Aerie GraphQL API Software Interface Specification](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification).
 
 ## Violation Examples
 Constraint violations contain two sets of information describing where constraints are violated. First, a list of associated activity instance IDs representing the activity instances in violation (this will be an empty list for constraints that don't involve activities). Second, the list of violation windows themselves tells when during the simulation violations occur.
