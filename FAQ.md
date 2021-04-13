@@ -81,8 +81,9 @@ import json
 import requests
 
 url = 'http://localhost:27184' # URL of GraphQL Apollo server.
-fileName = 'banananation-0.6.2-SNAPSHOT.jar'
+fileName = 'adaptation.jar'
 fileJar = open(fileName, 'rb')
+fileType = 'application/java-archive'
 headers = { 'authorization': '' } # Add your auth token here.
 query = """
   mutation CreateAdaptation(
@@ -123,7 +124,7 @@ data = {
   'map': map
 }
 files = {
-  'file': (fileName, fileJar, 'application/java-archive')
+  'file': (fileName, fileJar, fileType)
 }
 
 response = requests.post(url, files=files, data=data, headers=headers)
