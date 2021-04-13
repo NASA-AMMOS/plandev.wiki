@@ -75,7 +75,7 @@ You need to build a request using the [GraphQL multipart request specification](
 import json
 import requests
 
-url = 'http://localhost:27184'
+url = 'http://localhost:27184' # URL of GraphQL Apollo server.
 fileName = 'banananation-0.6.2-SNAPSHOT.jar'
 fileJar = open(fileName, 'rb')
 headers = { 'authorization': '' } # Add your auth token here.
