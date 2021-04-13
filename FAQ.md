@@ -69,6 +69,8 @@ This will automatically update the adaptation `.jar`, and thus all associated pl
 
 ### How do I upload an adaptation to Aerie using the Python [requests](https://docs.python-requests.org/en/master/) library?
 
+You need to build a request using the [GraphQL multipart request specification](https://github.com/jaydenseric/graphql-multipart-request-spec). Here is an example:
+
 ```python
 import json
 import requests
@@ -76,7 +78,7 @@ import requests
 url = 'http://localhost:27184'
 fileName = 'banananation-0.6.2-SNAPSHOT.jar'
 fileJar = open(fileName, 'rb')
-headers = { 'authorization': '' }
+headers = { 'authorization': '' } # Add your auth token here.
 query = """
   mutation CreateAdaptation(
     $file: Upload!
