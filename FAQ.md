@@ -66,3 +66,60 @@ docker restart docker-compose-aerie_merlin_1
 ```
 
 This will automatically update the adaptation `.jar`, and thus all associated plans with that adaptation. Refresh the plan in the UI to see the adaptation changes.
+
+### How do I upload an adaptation to Aerie using the Python [requests](https://docs.python-requests.org/en/master/) library?
+
+```python
+import json
+import requests
+
+url = 'http://localhost:27184'
+fileName = 'banananation-0.6.2-SNAPSHOT.jar'
+fileJar = open(fileName, 'rb')
+headers = { 'authorization': '' }
+query = """
+  mutation CreateAdaptation(
+    $file: Upload!
+    $mission: String!
+    $name: String!
+    $owner: String!
+    $version: String!
+  ) {
+    createAdaptation(
+      file: $file
+      mission: $mission
+      name: $name
+      owner: $owner
+      version: $version
+    ) {
+      id
+      message
+      success
+    }
+  }
+"""
+operations = json.dumps({
+  'query': query,
+  'variables': {
+    'file': None,
+    'mission': 'test',
+    'name': 'Banananation',
+    'owner': 'test',
+    'version': '1.0.0'
+  }
+})
+map = json.dumps({
+  'file': ['variables.file']
+})
+data = {
+  'operations': operations,
+  'map': map
+}
+files = {
+  'file': (fileName, fileJar, 'application/java-archive')
+}
+
+response = requests.post(url, files=files, data=data, headers=headers)
+result = response.json()
+print(result)
+```
