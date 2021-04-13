@@ -3,6 +3,7 @@ This page contains frequently asked questions and answers for Aerie.
 ### Questions
 
 1. [I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?](#i-am-developing-an-adaptation-when-i-build-the-adaptation-how-do-i-get-it-to-automatically-update-in-the-ui-without-having-to-re-upload-it-every-time)
+1. [How do I upload an adaptation to Aerie using the Python requests library?]()
 
 ### I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?
 
