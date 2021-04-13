@@ -111,7 +111,7 @@ operations = json.dumps({
   'variables': {
     'file': None,
     'mission': 'test',
-    'name': 'Banananation',
+    'name': 'adaptation',
     'owner': 'test',
     'version': '1.0.0'
   }
