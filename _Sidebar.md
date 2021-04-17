@@ -1,4 +1,5 @@
 ## [Mission Modeler Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Mission-Modeler-Guide)
+  * [Foundations Of Simulation & Modeling](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Foundations-of-Simulation-&-Modeling)
   * [Creating A Mission Simulation Overview](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Creating-A-Mission-Simulation-Overview)
   * [Developing An Adaptation](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation)
   * [Activities](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activities)
