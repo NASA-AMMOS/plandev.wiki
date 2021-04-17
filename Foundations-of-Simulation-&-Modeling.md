@@ -6,11 +6,13 @@ Because mission models are expressed in Java, rather than a custom DSL, Merlin h
 
 Predecessors of Merlin, such as APGen and SEQGen, provided a domain-specific language for mission modeling, allowing them to obtain deep, fine-grained information about the composition of a mission model before performing any simulation. In some ways, this provides enhanced ergonomics, as a mission modeler can focus on expressing their model directly in the modeling language, without being concerned with the needs of the system that will be interpreting that model. The language itself captures all interesting aspects of the model.
 
-Unlike the DSLs of APGen and SEQGen, Java is a general-purpose language with no explicit provisions for mission modeling. To serve mission modeling, these facilities must instead be built _on top_ of Java, forming a bridge between the mission model and the simulation system. A mission model must explicitly use this bridge to expose modeling knowledge to the system interpriting their model. It is this _modeling interface_, not the _authoring language_, that must express all interesting aspects of the model.
+Unlike the DSLs of APGen and SEQGen, Java is a general-purpose language with no explicit provisions for mission modeling. To serve mission modeling, these facilities must instead be built _on top_ of Java, forming a bridge between the mission model and the simulation system. A mission model must explicitly use this bridge to expose modeling knowledge to the system interpreting their model. It is this _modeling interface_, not the _authoring language_, that must express all interesting aspects of the model.
 
-    > Aside: A language can be, and often is, construed as an interface in its own right. However, these "linguistic interfaces" are often so rich and complex that a difference in degree becomes a difference in kind. Most mainstream statically-typed languages, including Java, cannot faithfully embed linguistic interfaces in their type systems; any attempt quickly blows through the degree of expressivity provided by the type system.
+> Aside: A language can be, and often is, construed as an interface in its own right. However, these
+"linguistic interfaces" are often so rich and complex that a difference in degree becomes a difference in kind.
+Most mainstream statically-typed languages, including Java, cannot faithfully embed linguistic interfaces in their type systems; any attempt quickly blows through the degree of expressivity provided by the type system.
 
->     Languages like Haskell and Scala provide more expressive type systems, and dependently-typed languages like Idris are more expressive still. These programming languages allow a more faithful embedding of linguistic interfaces, so they are often used to support eDSLs (embedded domain-specific languages) in research and industry.
+> Languages like Haskell and Scala provide more expressive type systems, and dependently-typed languages like Idris are more expressive still. These programming languages allow a more faithful embedding of linguistic interfaces, so they are often used to support eDSLs (embedded domain-specific languages) in research and industry.
 
 The dichotomy between the modeling interface and the authoring language bounds the design of the Merlin modeling experience between two extremes.
 
@@ -25,9 +27,9 @@ Merlin has chosen to pursue the second extreme on principle, utilizing the autho
 
 The Merlin interface must be minimal, to allow the authoring language to take center stage, while complete, to allow modeling knowledge to be transferred out of the mission model. A minimal interface can always be built upon in the authoring language to provide more natural ergonomics. To that end, there are three primary landmarks in the Merlin mission modeling interface.
 
-* Cells allow a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
-* Resources allow a mission model to express the **time-dependent evolution** of quantities of interest to the mission.
-* Tasks allow a mission model to describe **time-dependent processes** that affect mission state.
+* **Cells** allow a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
+* **Resources** allow a mission model to express the **time-dependent evolution** of quantities of interest to the mission.
+* **Tasks** allow a mission model to describe **time-dependent processes** that affect mission state.
 
 As a common theme, the interface augments Java with _time-dependence_, allowing the flow of simulation time to be decoupled from (and queried independently of) the flow of real time. As a rule, we are not interested only in the state a model finds itself in at the end of a period of time, but rather the succession of all states it transitions through over time.
 
