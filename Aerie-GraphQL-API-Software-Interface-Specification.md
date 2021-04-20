@@ -393,7 +393,7 @@ Returns activity instances metadata and parameter list
 query {
   plan(id: "5f492c60ae0dec17320e5bed") {	
     activityInstances{
-	  id
+      id
       startTimestamp
       parameters {
         name
