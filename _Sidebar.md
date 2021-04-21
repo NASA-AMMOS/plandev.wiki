@@ -7,6 +7,7 @@
   * [Models & Resources](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Models-and-Resources)
   * [Creating Plans](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Creating-Plans)
   * [Constraints](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Constraints)
+  * [Glossary](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Glossary)
 
 ## [User Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Merlin-Activity-Plans)
