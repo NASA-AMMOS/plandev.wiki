@@ -10,15 +10,6 @@ Aerie currently provides the following elements.
 - Merlin web UI for activity planning and simulation analysis.
 - Falcon sequence editor UI
 
-# References
-
-| Document | ID |
-| --- | --- |
-| Aerie Software Requirements Document (Aerie SRD) | DOC-002388 |
-| Aerie Product Guide | DOC-002537 |
-| MGSS Implementation and Task Requirements | DOC-001455 |
-| JPL Software Development Rules | 57653 |
-
 # Mission Modeling with the Merlin Framework
 
 In Merlin, a mission model serves activity planning needs in two ways. First, it describes how various mission resources behave autonomously over time. Second, it defines how activities perturb these resources at discrete time points, causing them to change their behavior. This information enables Aerie to provide scheduling, constraint validation, and resource plotting capabilities on top of a mission model.
