@@ -80,14 +80,6 @@ Merlin Server | 27183
 Aerie UI | 8080
 Aerie Apollo | 27184
 
-# Mission Model Development
-
-Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
-* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.7.1/
-* **activity-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/activity-processor/0.7.1/
-* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib/0.7.1/
-* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit/0.7.1/
-
 # Administration
 
 This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 8080 from the UI container is exposed to outside.
@@ -109,6 +101,13 @@ Aerie is orchestrated as a set of Docker containers. Each of the software compon
 - Merlin-mongo: Holds the data for the Merlin server container.
 
 The Adaptation, Plan, and Apollo servers communicate to each other via a REST API (internal to Aerie) with the ports specified in the docker-compose file. The database containers, Adaptation-mongo and Plan-mongo are isolated to connect only with their respective service container (Adaptation or Plan).
+
+# Mission Model Development
+Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
+* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.7.1/
+* **activity-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/activity-processor/0.7.1/
+* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib/0.7.1/
+* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit/0.7.1/
 
 # Product Support
 
