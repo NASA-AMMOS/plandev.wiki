@@ -237,19 +237,26 @@ Activity constraint related nodes make use of an `alias` field to represent indi
 - **Required Fields:**
     - `alias`: String representing an activity instance as defined in a `ForEachActivity` node
 
-##### `Parameter`
-- **Return Type:** `SerializedValue`
-- **Return Value:** The value of the activity parameter with given name
+##### `DiscreteParameter`
+- **Return Type:** `DiscreteProfile`
+- **Return Value:** Discrete profile of the specified parameter's value over the simulation bounds
 - **Required Fields:**
     - `alias`: String representing an activity instance as defined in a `ForEachActivity` node
     - `name`: String name of activity parameter to get the value of
+
+##### `RealParameter`
+- **Return Type:** `LinearProfile`
+- **Return Value:** Linear profile of the specified parameter's value over the simulation bounds
+- **Required Fields:**
+    - `alias`: String representing an activity instance as defined in a `ForEachActivity` node
+    - `name`: String name of a real-valued activity parameter to get the value of
 
 ### Resource Profile Nodes
 Resource constraint related nodes are generally used to define constraints on resources, though there are cases when they can be used in other ways i.e. constraining an activity parameter be less than some value.
 
 ##### `RealResource`
 - **Return Type:** Linear profile
-- **Return Value:** The profile of a real resource
+- **Return Value:** The profile of a real resource, or linear profile sourced from a real-valued discrete profile
 - **Required Fields:**
     - `name`: String name of the resource to get the profile of
 
@@ -290,12 +297,6 @@ Resource constraint related nodes are generally used to define constraints on re
 - **Return Value:** A profile across the simulation bounds with constant value as provided
 - **Required Fields:**
     - `value`: Any value that can be [serialized](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue)
-
-##### `AsReal`
-- **Return Type:** Linear profile
-- **Return Value:** A linear profile representation of a discrete profile of real numbers
-- **Required Fields:**
-    - `expression`: Any expression that yields a discrete profile of real numbers
 
 ### Window Supplier Nodes
 ##### `Transition`
@@ -368,6 +369,13 @@ Resource constraint related nodes are generally used to define constraints on re
 
 ##### `Not`
 - **Return Type:** Set of windows
-- **Return Value:** The subtraction of windows from an expession from simulation bounds
+- **Return Value:** The subtraction of windows from an expression from simulation bounds
 - **Required Fields:**
     - `expression`: Expression yielding sets of windows
+
+##### `IfThen`
+- **Return Type:** Set of windows
+- **Return Value:** The `Not` of the condition `Or`'d with the expression
+- **Required Fields:**
+    - `condition`: Expression yielding a set of windows
+    - `expression`: Expression yielding a set of windows
