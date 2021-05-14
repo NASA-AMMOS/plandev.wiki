@@ -15,9 +15,9 @@ Installation instructions are found in the Aerie repository [deployment document
 Goto the [Artifactory Aerie Docker repository](https://artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are:
 
 ```
-docker-release-local/gov/nasa/jpl/aerie/merlin/release-0.7.0
-docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.7.0
-docker-release-local/gov/nasa/jpl/aerie-ui/release-0.7.0
+docker-release-local/gov/nasa/jpl/aerie/merlin/release-0.7.1
+docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.7.1
+docker-release-local/gov/nasa/jpl/aerie-ui/release-0.7.1
 ```
 
 ## Example Docker-Compose
@@ -31,13 +31,13 @@ An example Docker Compose file is available for deployment. You can use [these i
 If you just want the Aerie JAR files you can find them at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-release-0.7.0.tar.gz
+general/gov/nasa/jpl/aerie/aerie-release-0.7.1.tar.gz
 ```
 
 The Aerie Editor (Falcon) can be found at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-editor-release-0.7.0.tar.gz
+general/gov/nasa/jpl/aerie/aerie-editor-release-0.7.1.tar.gz
 ```
 
 ## Known Issues
@@ -79,6 +79,14 @@ Service | Port
 Merlin Server | 27183
 Aerie UI | 8080
 Aerie Apollo | 27184
+
+# Mission Model Development
+
+Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
+* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.7.1/
+* **activity-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/activity-processor/0.7.1/
+* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib/0.7.1/
+* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit/0.7.1/
 
 # Administration
 
