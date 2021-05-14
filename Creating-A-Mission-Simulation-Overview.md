@@ -11,7 +11,3 @@ Here's a summary workflow to getting a simulation result from Aerie.
 3. Upload the adaptation to the adaptation service through [Planning Web GUI](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Planning-UI) or [Aerie API GraphQL graphical interface](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#graphql-playground).
 4. Create a plan with the adaptation using again the [Planning Web GUI](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Planning-UI) or [Aerie API](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#graphql-playground)
 5. Trigger simulation via either interfaces listed above.
-
-Details of each step are described in their respective pages.
-
-
