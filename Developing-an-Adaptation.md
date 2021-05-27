@@ -82,4 +82,4 @@ Merlin automatically generates parameter serialization boilerplate for every act
 
 
 ## Uploading an Adaptation
-In order to use an adaptation to simulate a plan on the Aerie platform, it must be packaged as a JAR file with all of its non-Merlin dependencies bundled in. The template adaptation provides this capability out of the box, so long as your dependencies are specified with Gradle's `implementation` dependency class. The built adaptation JAR can be uploaded to Aerie through the Aerie web UI.
+In order to use an adaptation to simulate a plan on the Aerie platform, it must be packaged as a JAR file with all of its non-Merlin dependencies bundled in. The [template adaptation](https://github.jpl.nasa.gov/Aerie/adaptation-template) provides this capability out of the box, so long as your dependencies are specified with Gradle's `implementation` dependency class. The built adaptation JAR can be uploaded to Aerie through the Aerie web UI.
