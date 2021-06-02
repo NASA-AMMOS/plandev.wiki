@@ -51,7 +51,7 @@ general/gov/nasa/jpl/aerie/aerie-editor-release-0.7.1.tar.gz
 Name | Version
 --- | ---
 DOCKER | 19.X
-*NODEJS	| 12.X LTS
+*NODEJS	| 14.X LTS
 *NPM | 6.X
 *OPEN JDK | 11.X
 
