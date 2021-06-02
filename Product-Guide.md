@@ -77,7 +77,7 @@ INTERNET CONNECTION | HIGH-SPEED CONNECTION, AT LEAST 10MBPS
 Service | Port
 --- | ---
 Merlin Server | 27183
-Aerie UI | 8080
+Aerie UI | 80
 Aerie Apollo | 27184
 
 # Administration
