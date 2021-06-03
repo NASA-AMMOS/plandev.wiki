@@ -1,5 +1,5 @@
 ## Purpose
-This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.6.2 release.
+This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.7.2 release.
 
 ## Terminology and Notation
 No special notation is used in this document. See Appendix A for complete GraphQL Scheme definition.
@@ -592,8 +592,13 @@ mutation {
 
 # Aerie GraphQL Schema
 
-The Aerie 0.7.0 GraphQL API.
+The Aerie 0.7.2 GraphQL API.
 ```graphql
+directive @cacheControl(
+  maxAge: Int
+  scope: CacheControlScope
+) on FIELD_DEFINITION | OBJECT | INTERFACE
+
 scalar ActivityInstanceParameterValue
 
 scalar ActivityTypeParameterDefault
@@ -639,7 +644,6 @@ type ActivityTypeParameter {
 type Adaptation {
   activityType(name: String!): ActivityType
   activityTypes: [ActivityType!]!
-  constraint(name: String!): ConstraintDefinition
   constraints: [ConstraintDefinition!]!
   id: ID!
   mission: String!
@@ -649,8 +653,6 @@ type Adaptation {
 }
 
 type Constraint {
-  category: String!
-  message: String!
   name: String!
 }
 
@@ -726,8 +728,9 @@ type Mutation {
   ): CreatePlanResponse
   deleteActivityInstance(planId: ID!, activityInstanceId: ID!): Response
   deleteAdaptation(id: ID!): Response
-  deleteAdaptationConstraints(id: ID!, name: [String!]!): Response
+  deleteAdaptationConstraints(id: ID!, names: [String!]!): Response
   deletePlan(id: ID!): Response
+  deletePlanConstraints(id: ID!, names: [String!]!): Response
   login(username: String!, password: String!): LoginResponse
   updateActivityInstance(
     activityInstance: UpdateActivityInstance!
@@ -737,12 +740,17 @@ type Mutation {
     adaptationId: ID!
     constraints: [ConstraintDefinitionInput!]!
   ): Response
+  updatePlanConstraints(
+    planId: ID!
+    constraints: [ConstraintDefinitionInput!]!
+  ): Response
 }
 
 type Plan {
   activityInstances: [ActivityInstance!]!
   adaptation: Adaptation
   adaptationId: String!
+  constraints: [ConstraintDefinition!]!
   endTimestamp: String!
   id: ID!
   name: String!
