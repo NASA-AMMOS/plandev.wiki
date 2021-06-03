@@ -604,7 +604,6 @@ mutation {
 
 # Aerie GraphQL Schema
 
-The Aerie 0.7.2 GraphQL API.
 ```graphql
 directive @cacheControl(
   maxAge: Int
