@@ -18,6 +18,7 @@ Goto the [Artifactory Aerie Docker repository](https://artifactory.jpl.nasa.gov/
 docker-release-local/gov/nasa/jpl/aerie/merlin/release-0.7.2
 docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.7.2
 docker-release-local/gov/nasa/jpl/aerie-ui/release-0.7.2
+docker-release-local/gov/nasa/jpl/aerie-editor/release-0.7.2
 ```
 
 ## Example Docker-Compose
