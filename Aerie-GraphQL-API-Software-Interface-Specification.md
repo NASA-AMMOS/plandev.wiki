@@ -203,13 +203,14 @@ type Query {
 **Plan Schema**
 ```graphql
 type Plan {
-  activityInstances: [ActivityInstance]!
+  activityInstances: [ActivityInstance!]!
   adaptation: Adaptation
   adaptationId: String!
-  startTimestamp: String!
+  constraints: [ConstraintDefinition!]!
   endTimestamp: String!
   id: ID!
   name: String!
+  startTimestamp: String!
 }
 ```
 
@@ -236,7 +237,8 @@ type ActivityInstanceParameter {
 ```graphql
 type Adaptation {
   activityType(name: String!): ActivityType
-  activityTypes: [ActivityType]
+  activityTypes: [ActivityType!]!
+  constraints: [ConstraintDefinition!]!
   id: ID!
   mission: String!
   name: String!
@@ -341,11 +343,21 @@ type Mutation {
 }
 ```
 
-### Mutation schema for creating a constraint(s)
+### Mutation schema for creating a mission model associated constraint(s)
 ```graphql
 type Mutation {
   updateAdaptationConstraints(
     adaptationId: ID!
+    constraints: [ConstraintDefinitionInput!]!
+  ): Response
+}
+```
+
+### Mutation schema for creating a plan associated constraint(s)
+```graphql
+type Mutation {
+  updatePlanConstraints(
+    planId: ID!
     constraints: [ConstraintDefinitionInput!]!
   ): Response
 }
