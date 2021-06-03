@@ -15,9 +15,9 @@ Installation instructions are found in the Aerie repository [deployment document
 Goto the [Artifactory Aerie Docker repository](https://artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are:
 
 ```
-docker-release-local/gov/nasa/jpl/aerie/merlin/release-0.7.1
-docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.7.1
-docker-release-local/gov/nasa/jpl/aerie-ui/release-0.7.1
+docker-release-local/gov/nasa/jpl/aerie/merlin/release-0.7.2
+docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.7.2
+docker-release-local/gov/nasa/jpl/aerie-ui/release-0.7.2
 ```
 
 ## Example Docker-Compose
@@ -31,13 +31,13 @@ An example Docker Compose file is available for deployment. You can use [these i
 If you just want the Aerie JAR files you can find them at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-release-0.7.1.tar.gz
+general/gov/nasa/jpl/aerie/aerie-release-0.7.2.tar.gz
 ```
 
 The Aerie Editor (Falcon) can be found at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-editor-release-0.7.1.tar.gz
+general/gov/nasa/jpl/aerie/aerie-editor-release-0.7.2.tar.gz
 ```
 
 ## Known Issues
