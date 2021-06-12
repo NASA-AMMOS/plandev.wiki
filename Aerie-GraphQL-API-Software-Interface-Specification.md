@@ -1,6 +1,3 @@
-## Purpose
-This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.7.2 release.
-
 * [Aerie graphql api environment](#aerie-graphql-api-environment)
   * [Interface overview](#interface-overview)
   * [Ghraphql query components](#graphql-query-components)
@@ -11,6 +8,9 @@ This document describes the Aerie GraphQL API, software interface provided by th
   * [Mutation schema](#mutation-schema)
   * [Typical usages](#typical-usages)
 * [Aerie graphql schema](#aerie-graphql-schema)
+
+## Purpose
+This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.7.2 release.
 
 ## Terminology and Notation
 No special notation is used in this document. See Appendix A for complete GraphQL Scheme definition.
