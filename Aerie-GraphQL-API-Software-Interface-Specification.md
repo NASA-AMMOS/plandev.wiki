@@ -3,7 +3,7 @@ This document describes the Aerie GraphQL API, software interface provided by th
 
 * [Aerie graphql api environment](#aerie-graphql-api-environment)
   * [Interface overview](#interface-overview)
-  * [GHraphql query components](#graphql-query-components)
+  * [Ghraphql query components](#graphql-query-components)
   * [Methods of querying aerie api](#methods-of-querying-aerie-api)
 * [Aerie queries](#aerie-queries)
   * [Query schema for plan](#query-schema-for-plan)
