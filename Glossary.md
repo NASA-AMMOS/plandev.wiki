@@ -10,5 +10,3 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
 Resources Types
-
-**Register**:
