@@ -219,6 +219,13 @@ Activity constraint related nodes make use of an `alias` field to represent indi
     - `alias`: String to represent instances of the provided activity type in the provided expression
     - `expression`: Either `ForEachActivity` node or any node that returns a set of windows
 
+##### `ForbiddenActivityOverlap`
+- **Return Type:** List of lists of violation windows (each inner list will have exactly one element, the violation window)
+- **Return Value:** A list of violation windows where each forbidden overlap occurs
+- **Required Fields:**
+    - `activityType1`: String representation of the first activity type
+    - `activityType2`: String representation of the second activity type
+
 ##### `During`
 - **Return Type:** Set of windows
 - **Return Value:** The window from start to end of an activity instance
