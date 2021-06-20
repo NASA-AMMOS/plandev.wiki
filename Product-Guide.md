@@ -54,7 +54,7 @@ Name | Version
 DOCKER | 19.X
 *NODEJS	| 14.X LTS
 *NPM | 6.X
-*OPEN JDK | 11.X
+*OPEN JDK | 16.X
 
 *For build purposes only. Not needed for installing the application.
 
@@ -105,10 +105,12 @@ The Adaptation, Plan, and Apollo servers communicate to each other via a REST AP
 
 # Mission Model Development
 Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
-* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.7.1/
-* **activity-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/activity-processor/0.7.1/
-* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib/0.7.1/
-* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit/0.7.1/
+* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib/0.7.2/
+* **merlin-framework** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework/0.7.2/
+* **merlin-framework-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-processor/0.7.2/
+* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit/0.7.2/
+* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.7.2/
+* **merlin-driver** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-driver/0.7.2/
 
 # Product Support
 
