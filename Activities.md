@@ -70,6 +70,14 @@ public final record RotateCameraActivity(float degrees, boolean clockwise) {
 
 To define an activity type as having all required parameters (with no defaults), simply do not provide any template or factory methods. An activity defintion without such a method will be inferred as only having non-default parameters that must be provided by the planner/user.
 
+```java
+@ActivityType("TurnInstrumentOff")
+public final record TurnInstrumentOffActivity(boolean resetState) {
+    //No Default set by the modeler
+    //The parameter resetState MUST be provided by the user
+}
+```
+
 ## Validations 
 An activity instance can be validated by providing one or more methods annotated by `@Validation`. The annotation message specifies the message to present to a planner when the validation fails. For example:
 
