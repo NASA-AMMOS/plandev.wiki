@@ -44,6 +44,14 @@ public double instrumentPower_W = 100.0;
 
 The Merlin annotation processor is used to extract and generate serialization code for parameters of activity types. The annotation processor also allows authors of a mission model to create mission-specific parameter types, ensuring that they will be recognized by the Merlin framework. For more information on mission-specific parameter types, see [Value Mappers](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers).
 
+For models written in Java 16 and above, activity type parameters may be alternatively defined by using Record classes. Record classes are a special type of class intended to provide implicit functionality for classes and reduce verbosity in class definitions. For more information on records in Java 16+, see [Java Record Classes](https://docs.oracle.com/en/java/javase/16/language/records.html). 
+
+To define parameters in Java record classes, simply declare their name and type in the header for the record class. 
+
+```java
+@ActivityType("RotateCamera")
+public final record RotateCameraActivity(float degrees, boolean clockwise) { ... }
+```
 
 ## Validations 
 An activity instance can be validated by providing one or more methods annotated by `@Validation`. The annotation message specifies the message to present to a planner when the validation fails. For example:
