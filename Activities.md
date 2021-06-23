@@ -53,6 +53,23 @@ To define parameters in Java record classes, simply declare their name and type 
 public final record RotateCameraActivity(float degrees, boolean clockwise) { ... }
 ```
 
+For any activity types not declared using records, each of the parameters will be inferred as having a default value. In this sense, these parameters are all optional, such that a planner instantiating a given activity is not required to provide non-default values for these parameters. This can be demonstrated in the prior example, where `instrumentPower_W` is given a default value of `100.0`.
+
+In record-style definitions, activities can have parameters which are either all required to be given a non-default value by the planner/user, or all optional such that they have a default value. 
+
+To provide an activity definition with default values for each of its parameters, provide a factory method that returns a default instance of the activity type. While the method name for this default factory can take any name, the method should be annotated with `@Template`.
+
+```java
+@ActivityType("RotateCamera")
+public final record RotateCameraActivity(float degrees, boolean clockwise) { 
+    public static @Template RotateCameraActivity defaults() {
+        return new RotateCameraActivity(30.0, true);
+    }
+}
+```
+
+To define an activity type as having all required parameters (with no defaults), simply do not provide any template or factory methods. An activity defintion without such a method will be inferred as only having non-default parameters that must be provided by the planner/user.
+
 ## Validations 
 An activity instance can be validated by providing one or more methods annotated by `@Validation`. The annotation message specifies the message to present to a planner when the validation fails. For example:
 
