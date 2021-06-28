@@ -15,10 +15,10 @@ Installation instructions are found in the Aerie repository [deployment document
 Goto the [Artifactory Aerie Docker repository](https://artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are:
 
 ```
-docker-release-local/gov/nasa/jpl/aerie/merlin/release-0.7.2
-docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.7.2
-docker-release-local/gov/nasa/jpl/aerie-ui/release-0.7.2
-docker-release-local/gov/nasa/jpl/aerie-editor/release-0.7.2
+docker-release-local/gov/nasa/jpl/aerie/merlin/release-0.8
+docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.8
+docker-release-local/gov/nasa/jpl/aerie-ui/release-0.8
+docker-release-local/gov/nasa/jpl/aerie-editor/release-0.8
 ```
 
 ## Example Docker-Compose
@@ -32,13 +32,13 @@ An example Docker Compose file is available for deployment. You can use [these i
 If you just want the Aerie JAR files you can find them at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-release-0.7.2.tar.gz
+general/gov/nasa/jpl/aerie/aerie-release-0.8.tar.gz
 ```
 
 The Aerie Editor (Falcon) can be found at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-editor-release-0.7.2.tar.gz
+general/gov/nasa/jpl/aerie/aerie-editor-release-0.8.tar.gz
 ```
 
 ## Known Issues
@@ -83,7 +83,7 @@ Aerie Apollo | 27184
 
 # Administration
 
-This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 8080 from the UI container is exposed to outside.
+This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 80 from the UI container is exposed to outside.
 
 ## Environment Variables
 
@@ -91,26 +91,26 @@ Aerie software does not have any environment variables at this point in time.
 
 ## Network Communications
 
-The Aerie deployment configures the port numbers for each container via docker-compose. The port numbers must match those declared within the services' config.json. In a large majority of Aerie deployments no change to these port numbers will be needed, nor should one be made. The only port number that might be desired to change is the Aerie-UI port (8080). in this case the number to change is the first port number of the pair [XXXX:XXXX]. The second number represents the port number within the container itself.  An example of this would be ports: ["8080:80"]. The number that needs to be changed is the first port which is 8080.
+The Aerie deployment configures the port numbers for each container via docker-compose. The port numbers must match those declared within the services' config.json. In a large majority of Aerie deployments no change to these port numbers will be needed, nor should one be made. The only port number that might be desired to change is the Aerie-UI port (80). In this case the number to change is the first port number of the pair [XXXX:XXXX]. The second number represents the port number within the container itself.
 
 ## Administration Procedures
 
 Aerie is orchestrated as a set of Docker containers. Each of the software components are packaged and run in an isolated docker container independently from one another. There exists seven docker containers:
-- Aerie-UI: Hosts the web application and communicates with Aerie via the GraphQL Apollo Server.
-- Aerie-Apollo: The GraphQL Apollo Server which functions as the Aerie API Gateway against which clients can submit GraphQL queries and mutations.
+- Aerie UI: Hosts the web application and communicates with Aerie via the GraphQL Apollo Server.
+- Aerie Apollo: The GraphQL Apollo Server which functions as the Aerie API Gateway against which clients can submit GraphQL queries and mutations.
 - Merlin Server: Handles all the logic and functionality for activity planning.
-- Merlin-mongo: Holds the data for the Merlin server container.
+- Merlin MongoDB: Holds the data for the Merlin server container.
 
-The Adaptation, Plan, and Apollo servers communicate to each other via a REST API (internal to Aerie) with the ports specified in the docker-compose file. The database containers, Adaptation-mongo and Plan-mongo are isolated to connect only with their respective service container (Adaptation or Plan).
+The Merlin and Apollo servers communicate to each other via a REST API (internal to Aerie) with the ports specified in the docker-compose file. Any database containers (currently Merlin-mongo) are isolated to connect only with service containers internal to the application (Merlin server and UI server). Aerie databases are not accessible directly from outside the Aerie application. 
 
 # Mission Model Development
 Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
-* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib/0.7.2/
-* **merlin-framework** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework/0.7.2/
-* **merlin-framework-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-processor/0.7.2/
-* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit/0.7.2/
-* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.7.2/
-* **merlin-driver** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-driver/0.7.2/
+* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib/0.8/
+* **merlin-framework** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework/0.8/
+* **merlin-framework-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-processor/0.8/
+* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit/0.8/
+* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.8/
+* **merlin-driver** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-driver/0.8/
 
 # Product Support
 
