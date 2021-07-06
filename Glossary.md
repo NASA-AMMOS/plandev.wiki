@@ -10,7 +10,7 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Resource**:  expresses the **time-dependent evolution** of quantities of interest to the mission.
 
-**Profile**: the behavior over time of a resource. 
+**Profile**: the **time-dependent evolution** behavior of a resource. 
 
 **Cell**: allows a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
 
