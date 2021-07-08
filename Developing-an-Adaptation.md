@@ -1,4 +1,4 @@
-An adaptation defines a **mission model**, giving the behavior of any measurable mission resources, and a set of **activity types**, defining the ways in which a plan may influence mission resources. We recommend forking the [adaptation template](https://github.jpl.nasa.gov/Aerie/adaptation-template) ([v0.6.1](https://github.jpl.nasa.gov/Aerie/adaptation-template/tree/v0.6.1)) to get started.
+An adaptation defines a **mission model**, giving the behavior of any measurable mission resources, and a set of **activity types**, defining the ways in which a plan may influence mission resources. We recommend forking the [adaptation template](https://github.jpl.nasa.gov/Aerie/adaptation-template) ([v0.8](https://github.jpl.nasa.gov/Aerie/adaptation-template)) to get started.
 
 
 ## `package-info.java`
