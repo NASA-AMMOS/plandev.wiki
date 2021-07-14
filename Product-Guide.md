@@ -25,7 +25,7 @@ docker-release-local/gov/nasa/jpl/aerie-editor/release-0.8
 
 An example Docker Compose file is available for deployment. You can use [these instructions](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md#customer-deployment) to help you deploy.
 
-```general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz```
+`general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz`
 
 ## TARs
 
@@ -102,6 +102,40 @@ Aerie is orchestrated as a set of Docker containers. Each of the software compon
 - Merlin MongoDB: Holds the data for the Merlin server container.
 
 The Merlin and Apollo servers communicate to each other via a REST API (internal to Aerie) with the ports specified in the docker-compose file. Any database containers (currently Merlin-mongo) are isolated to connect only with service containers internal to the application (Merlin server and UI server). Aerie databases are not accessible directly from outside the Aerie application. 
+
+## NFS Deployment
+
+The provided `docker-compose.yml` configuration deploys all Aerie components on the same physical machine.
+This is sufficient for small Aerie deployments, such as for mission model development, but any running simulations will compete for system resources, potentially degrading the entire system significantly.
+
+Other container deployment systems, like Kubernetes or AWS, can support containers deployed across multiple physical machines.
+However, simulations may require access to input files (such as SPICE kernels) that are managed by the Merlin API server.
+These files will need to be shared between physical machines.
+
+Aerie supports the use of NFS ([Network File System](https://en.wikipedia.org/wiki/Network_File_System)) to "seamlessly" share these files between multiple hosts. Below, we describe one way to deploy NFS using an additional docker-compose stack. This example is suitable for demonstration purposes, but a production deployment will vary depending on need and the environment -- we recommend consulting with an experienced system administrator for specifics.
+
+### NFS Clients
+
+Clients may mount the shared directory by making use of a Docker volume:
+```yaml
+volumes:
+  merlin_mongo_data:
+  adaptation_files:
+  postgres_data:
+  model_data:
+    driver: local
+    driver_opts:
+      type: nfs4
+      o: addr=172.27.0.2,rw,noatime
+      device: ":/"
+```
+In this case, the IP (`172.27.0.2`) is the static IP of the NFS server.
+
+The volume may now be attached to an existing service's `volumes` list with:
+```yaml
+volumes:
+  - model_data:/usr/src/app/data
+```
 
 # Mission Model Development
 Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
