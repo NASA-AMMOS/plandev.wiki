@@ -87,7 +87,7 @@ This product is using Docker containers to run the application. There are total 
 
 ## Environment Variables
 
-Aerie software does not have any environment variables at this point in time.
+The `merlin` Docker image can be provided additional JVM arguments, such as to configure the JVM allocated heap size. Add any desired JVM flags to the `JAVA_OPTS` environment variable for this container.
 
 ## Network Communications
 
