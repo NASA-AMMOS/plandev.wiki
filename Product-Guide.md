@@ -85,6 +85,27 @@ Aerie Apollo | 27184
 
 This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 80 from the UI container is exposed to outside.
 
+## Configuration
+
+The `merlin` Docker image can be configured by mounting a JSON configuration file and providing the path to that file as a command-line argument to the container. For instance, if using Docker Compose and assuming the file is mounted at `/srv/config.json`, the line `command: /srv/config.json` can be added to the `merlin` container definition.
+
+The default configuration (as of 2021-07-26) is given below as an example.
+```json
+{ "server":
+    { "port": 27183,
+      "logging": true,
+      "model-config": "/usr/src/app/mission_config.json" },
+  "store":
+    { "type": "mongo",
+      "uri": "mongodb://merlin_mongo:27020",
+      "database": "merlin",
+      "collections":
+        { "mission-models": "adaptations",
+          "plans": "plans",
+          "activities": "activities",
+          "results": "simulationResults" } } }
+```
+
 ## Environment Variables
 
 The `merlin` Docker image can be provided additional JVM arguments, such as to configure the JVM allocated heap size. Add any desired JVM flags to the `JAVA_OPTS` environment variable for this container.
