@@ -492,6 +492,13 @@ query ResourceTypes {
 }
 ```
 
+### Getting all file paths from the merlin file store
+```graphql
+query {
+  files
+}
+```
+
 ### Creating a activity instances
 ```graphql
 mutation CreateActivityInstances {
@@ -613,22 +620,23 @@ mutation {
 }
 ```
 
+### Deleting a file from the merlin file store
+```graphql
+mutation {
+  deleteFile(path: "test_file") {
+    message
+    success
+  }
+}
+```
+
 # Aerie GraphQL Schema
 
 ```graphql
-directive @cacheControl(
-  maxAge: Int
-  scope: CacheControlScope
-) on FIELD_DEFINITION | OBJECT | INTERFACE
-
 scalar ActivityInstanceParameterValue
-
 scalar ActivityTypeParameterDefault
-
 scalar ActivityTypeParameterSchema
-
 scalar ResourceSchema
-
 scalar SimulationResultValueY
 
 type ActivityInstance {
@@ -680,12 +688,16 @@ type Constraint {
 
 type ConstraintDefinition {
   definition: String!
+  description: String!
   name: String!
+  summary: String!
 }
 
 input ConstraintDefinitionInput {
   definition: String!
+  description: String!
   name: String!
+  summary: String!
 }
 
 type ConstraintViolation {
@@ -751,6 +763,7 @@ type Mutation {
   deleteActivityInstance(planId: ID!, activityInstanceId: ID!): Response
   deleteAdaptation(id: ID!): Response
   deleteAdaptationConstraints(id: ID!, names: [String!]!): Response
+  deleteFile(path: String!): Response
   deletePlan(id: ID!): Response
   deletePlanConstraints(id: ID!, names: [String!]!): Response
   login(username: String!, password: String!): LoginResponse
@@ -766,6 +779,7 @@ type Mutation {
     planId: ID!
     constraints: [ConstraintDefinitionInput!]!
   ): Response
+  uploadFile(file: Upload!): Response
 }
 
 type Plan {
@@ -784,10 +798,11 @@ type Query {
   activityTypes(adaptationId: ID!): [ActivityType]!
   adaptation(id: ID!): Adaptation
   adaptations: [Adaptation]!
+  files: [String!]!
   plan(id: ID!): Plan
   plans: [Plan]!
   resourceTypes(adaptationId: ID!): [ResourceType!]!
-  simulate(adaptationId: String!, planId: String!): SimulationResponse
+  simulate(adaptationId: String!, planId: String!, nonblocking: Boolean = false): SimulationResponse
   validateParameters(
     activityTypeName: String!
     adaptationId: ID!
@@ -809,8 +824,15 @@ type SimulationResponse {
   activities: [ActivityInstance!]
   message: String
   results: [SimulationResult!]
+  status: SimulationStatus
   success: Boolean!
   violations: [ConstraintViolation!]
+}
+
+enum SimulationStatus {
+  complete
+  failed
+  incomplete
 }
 
 type SimulationResult {
@@ -841,12 +863,4 @@ type ValidationResponse {
   errors: [String!]
   success: Boolean!
 }
-
-enum CacheControlScope {
-  PUBLIC
-  PRIVATE
-}
-
-# The `Upload` scalar type represents a file upload.
-scalar Upload
 ```
