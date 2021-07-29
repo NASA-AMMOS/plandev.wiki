@@ -57,13 +57,24 @@ For any activity types not declared using records, each of the parameters will b
 
 In record-style definitions, activities can have parameters which are either all required to be given a non-default value by the planner/user, or all optional such that they have a default value. 
 
-To provide an activity definition with default values for each of its parameters, provide a factory method that returns a default instance of the activity type. While the method name for this default factory can take any name, the method should be annotated with `@Template`.
+To provide an activity definition with default values for **all** of its parameters, provide a factory method that returns a default instance of the activity type. While the method name for this default factory can take any name, the method should be annotated with `@Template`.
 
 ```java
 @ActivityType("RotateCamera")
 public final record RotateCameraActivity(float degrees, boolean clockwise) { 
     public static @Template RotateCameraActivity defaults() {
         return new RotateCameraActivity(30.0, true);
+    }
+}
+```
+
+To provide an activity definition with default values for **some** of its parameters, provide a nested class with fields representing the type, name, and default value of the desired default parameters. While the name for this nested class can take any name, the class should be annotated with `@WithDefaults`.
+
+```java
+@ActivityType("CapturePhoto")
+public final record CapturePhotoActivity(int pixelWidth, int pixelHeight, double dlRate) {
+    public static @WithDefaults final class Defaults {
+        public static double dlRate = 3200.0;
     }
 }
 ```
