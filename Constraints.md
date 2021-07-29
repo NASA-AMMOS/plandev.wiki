@@ -226,6 +226,14 @@ Activity constraint related nodes make use of an `alias` field to represent indi
     - `activityType1`: String representation of the first activity type
     - `activityType2`: String representation of the second activity type
 
+##### `InstanceCardinality`
+- **Return Type:** List of violation windows
+- **Return Value:** A list of violation windows where the number of instances of a given activity type is greater/less than the constrained value
+- **Required Fields:**
+    - `activityType`: String representation of the activity type of interest
+    - `minimum`: Integer representation of the minimum instances that should occur throughout the duration of a plan
+    - `maximum`: Integer representation of the maximum instances that should occur throughout the duration of a plan
+
 ##### `During`
 - **Return Type:** Set of windows
 - **Return Value:** The window from start to end of an activity instance
