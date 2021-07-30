@@ -4,7 +4,6 @@
   * [Methods of querying aerie api](#methods-of-querying-aerie-api)
 * [Aerie queries](#aerie-queries)
   * [Query schema for plan](#query-schema-for-plan)
-  * [Query schema for simulation](#query-schema-for-simulation)
   * [Mutation schema](#mutation-schema)
   * [Typical usages](#typical-usages)
 * [Aerie graphql schema](#aerie-graphql-schema)
@@ -287,13 +286,6 @@ type ActivityArgumentType {
   default: MissionValue
   name: String!
   schema: MissionValueSchema!
-}
-```
-
-## Query Schema for Simulation
-```graphql
-type  Query {
-  simulate(planId: String!, samplingPeriod: Float!): SimulationResponse
 }
 ```
 
