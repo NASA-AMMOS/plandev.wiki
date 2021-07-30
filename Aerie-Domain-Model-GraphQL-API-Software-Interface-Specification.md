@@ -495,13 +495,6 @@ query Resource {
 }
 ```
 
-### Getting all file paths from the merlin file store
-```graphql
-query {
-  files
-}
-```
-
 ### Creating a activity instances
 ```graphql
 mutation scheduleActivity {
@@ -705,16 +698,6 @@ mutation UpdateAdaptationConstraints {
     ... on MalformedConstraint {
       malformedConstraintMessage
     }
-  }
-}
-```
-
-### Deleting a file from the merlin file store
-```graphql
-mutation {
-  deleteFile(path: "test_file") {
-    message
-    success
   }
 }
 ```
