@@ -52,11 +52,6 @@ general/gov/nasa/jpl/aerie/aerie-editor-release-0.8.tar.gz
 Name | Version
 --- | ---
 DOCKER | 19.X
-*NODEJS	| 14.X LTS
-*NPM | 6.X
-*OPEN JDK | 16.X
-
-*For build purposes only. Not needed for installing the application.
 
 ## Supported Browsers
 
@@ -70,9 +65,13 @@ FIREFOX | LATEST
 Hardware | Details
 --- | ---
 CPU | 2 GIGAHERTZ (GHZ) FREQUENCY OR ABOVE
-RAM | 4 GB AT MINIMUM
+RAM | 8 GB AT MINIMUM
+STORAGE | 15 GB (the system should have access to additional storage as system databases grow according to mission operations) 
 DISPLAY RESOLUTION | 2560-BY-1600, RECOMMENDED
 INTERNET CONNECTION | HIGH-SPEED CONNECTION, AT LEAST 10MBPS
+
+### AWS EC2 Instance Type
+The workload that can be submitted to Aerie is highly dependent on the computational complexity of the mission model being simulated. An [m4.large](https://aws.amazon.com/ec2/instance-types/) or greater EC2 instance will satisfy generic usage of Aerie with simple mission model. For missions that develop more complex mission models, operations such as performing simulation will benefit from the increased CPU of a [c4.xlarge](https://aws.amazon.com/ec2/instance-types/) or greater instance.
 
 ## TCP Port Requirements
 Service | Port
@@ -167,6 +166,16 @@ Aerie provides four libraries that can be imported by a project from JPL Artifac
 * **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.8/
 * **merlin-driver** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-driver/0.8/
 
+## Software Requirements
+
+Name | Version
+--- | ---
+*NODEJS	| 14.X LTS
+*NPM | 6.X
+*OPEN JDK | 16.X
+
+*For build purposes only. Not needed for installing the application.
+
 # Product Support
 
 ## Defect Reporting Procedure
@@ -175,7 +184,7 @@ All defect reports should go to aerie_support@jpl.nasa.gov.
 
 ## Points of Contact
 
-- Adaptation: Kenneally, Patrick W, Development Lead
+- Deployment and Integration: Kenneally, Patrick W, Development Lead
 - Administration: Kenneally, Patrick W, Development Lead
 - General Help: Alper Ramaswamy, Emine Basak, Product Lead
 - [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF): User help Slack channel
