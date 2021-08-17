@@ -51,24 +51,24 @@ general/gov/nasa/jpl/aerie/aerie-editor-release-0.8.tar.gz
 
 Name | Version
 --- | ---
-DOCKER | 19.X
+Docker | 19.X
 
 ## Supported Browsers
 
 Name | Version
 --- | ---
-CHROME | LATEST
-FIREFOX | LATEST
+Chrome | Latest
+Firefox | Latest
 
 ## Hardware Requirements
 
 Hardware | Details
 --- | ---
-CPU | 2 GIGAHERTZ (GHZ) FREQUENCY OR ABOVE
-RAM | 8 GB AT MINIMUM
-STORAGE | 15 GB (the system should have access to additional storage as system databases grow according to mission operations) 
-DISPLAY RESOLUTION | 2560-BY-1600, RECOMMENDED
-INTERNET CONNECTION | HIGH-SPEED CONNECTION, AT LEAST 10MBPS
+CPU | 2 Gigahertz (GHZ) or above
+RAM | 8 GB at minimum
+Storage | 15 GB (the system should have access to additional storage as system databases grow according to mission operations) 
+Display resolution | 2560-BY-1600, recommended
+Internet connection | High-Speed connection, at least 10MBPS
 
 ### AWS EC2 Instance Type
 The workload that can be submitted to Aerie is highly dependent on the computational complexity of the mission model being simulated. An [m4.large](https://aws.amazon.com/ec2/instance-types/) or greater EC2 instance will satisfy generic usage of Aerie with simple mission model. For missions that develop more complex mission models, operations such as performing simulation will benefit from the increased CPU of a [c4.xlarge](https://aws.amazon.com/ec2/instance-types/) or greater instance.
@@ -170,9 +170,9 @@ Aerie provides four libraries that can be imported by a project from JPL Artifac
 
 Name | Version
 --- | ---
-*NODEJS	| 14.X LTS
+*Node.js | 14.X LTS
 *NPM | 6.X
-*OPEN JDK | 16.X
+*Open JDK | 16.X
 
 *For build purposes only. Not needed for installing the application.
 
