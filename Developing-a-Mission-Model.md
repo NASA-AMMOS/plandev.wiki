@@ -2,7 +2,7 @@ A mission model defines the behavior of any measurable mission resources, and a 
 
 
 ## `package-info.java`
-A mission model must contain, at the very least, a `package-info.java` containing annotations that describe the highest-level features of the adaptation. For example:
+A mission model must contain, at the very least, a `package-info.java` containing annotations that describe the highest-level features of the mission model. For example:
 
 ```java
 // banananation/package-info.java
@@ -80,8 +80,8 @@ public final class PeelBananaActivity {
 }
 ```
 
-Merlin automatically generates parameter serialization boilerplate for every activity type defined in the adaptation's `package-info.java`. Moreover, the generated `Model` base class provides helper methods for spawning each type of activity as children from other activities.
+Merlin automatically generates parameter serialization boilerplate for every activity type defined in the mission model's `package-info.java`. Moreover, the generated `Model` base class provides helper methods for spawning each type of activity as children from other activities.
 
 
-## Uploading an Adaptation
-In order to use an adaptation to simulate a plan on the Aerie platform, it must be packaged as a JAR file with all of its non-Merlin dependencies bundled in. The [template adaptation](https://github.jpl.nasa.gov/Aerie/adaptation-template) provides this capability out of the box, so long as your dependencies are specified with Gradle's `implementation` dependency class. The built adaptation JAR can be uploaded to Aerie through the Aerie web UI.
+## Uploading a Mission Model
+In order to use a mission model to simulate a plan on the Aerie platform, it must be packaged as a JAR file with all of its non-Merlin dependencies bundled in. The [template mission model](https://github.jpl.nasa.gov/Aerie/adaptation-template) provides this capability out of the box, so long as your dependencies are specified with Gradle's `implementation` dependency class. The built mission model JAR can be uploaded to Aerie through the Aerie web UI.
