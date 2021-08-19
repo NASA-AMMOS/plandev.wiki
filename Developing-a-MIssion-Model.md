@@ -1,8 +1,8 @@
-An adaptation defines a **mission model**, giving the behavior of any measurable mission resources, and a set of **activity types**, defining the ways in which a plan may influence mission resources. We recommend forking the [adaptation template](https://github.jpl.nasa.gov/Aerie/adaptation-template) to get started.
+A mission model defines the behavior of any measurable mission resources, and a set of **activity types**, defining the ways in which a plan may influence mission resources. We recommend forking the [mission model template](https://github.jpl.nasa.gov/Aerie/adaptation-template) to get started.
 
 
 ## `package-info.java`
-An adaptation must contain, at the very least, a `package-info.java` containing annotations that describe the highest-level features of the adaptation. For example:
+A mission model must contain, at the very least, a `package-info.java` containing annotations that describe the highest-level features of the adaptation. For example:
 
 ```java
 // banananation/package-info.java
