@@ -16,3 +16,60 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
 Resources Types
+
+State
+Activity
+Effect Model
+Activity Type
+Activity Type Parameters
+Activity Arguments
+Parameter
+Argument
+Model Parameter
+Condition
+Constraint
+Flight Rule
+Schedule Rule/Goal/Profile
+Opportunity Window
+Effect/Event
+GraphQL
+CAM
+Plan vs Schedule
+Scheduler vs. Planner
+Event graph
+Register
+Decomposition
+Simulation Actions/Control - get a better term for this
+Spawn 
+Call
+Delay
+- pull out domain model terminology
+UI Compoenents
+Timelines
+Rows
+Layers
+Guides-horz/vert
+UI View
+Simulation
+Simulation Results
+Simulation configuration (model parameters)
+JAR
+Mission model interface 
+Docker
+Hasura
+Apollo/Gateway/Aerie API
+AWS
+JUnit
+JVM
+SPICE
+PostgreSQL
+Simulation worker
+Simulation isolation
+Banananation
+Linear/Real/Discrete resource
+Dynamics
+Behavior
+Records based activities
+Required/Optional Parameters
+ 
+  
