@@ -1,4 +1,4 @@
-A mission model defines the behavior of any measurable mission resources, and a set of **activity types**, defining the ways in which a plan may influence mission resources. We recommend forking the [mission model template](https://github.jpl.nasa.gov/Aerie/adaptation-template) to get started.
+A mission model defines the behavior of any measurable mission resources, and a set of **activity types**, defining the ways in which a plan may influence mission resources. We recommend forking the [mission model template](https://github.com/NASA-AMMOS/adaptation-template) to get started.
 
 
 ## `package-info.java`
@@ -24,7 +24,7 @@ import gov.nasa.jpl.aerie.merlin.framework.annotations.Adaptation.WithMappers;
 
 This `package-info.java` identifies the top-level class representing the mission model, and registers activity types that may interact with the mission model. Merlin processes these annotations at compile-time, generating a set of boilerplate classes which take care of interacting with the Aerie platform.
 
-The `@WithMappers` annotation informs the annotation processor of a set of serialization rules for activity parameters of various types; the [`BasicValueMappers`](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/rulesets/BasicValueMappers.java) ruleset covers most primitive Java types. Mission modelers may also create their own rulesets, specifying rules for mapping custom value types. If multiple `@WithMappers` annotations are specified, and multiple mappers apply to the same type, mappers found in earlier instances of the annotation will take precedence. For more information on allowing custom values, see [value mappers](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers).
+The `@WithMappers` annotation informs the annotation processor of a set of serialization rules for activity parameters of various types; the [`BasicValueMappers`](https://github.com/NASA-AMMOS/aerie/blob/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/rulesets/BasicValueMappers.java) ruleset covers most primitive Java types. Mission modelers may also create their own rulesets, specifying rules for mapping custom value types. If multiple `@WithMappers` annotations are specified, and multiple mappers apply to the same type, mappers found in earlier instances of the annotation will take precedence. For more information on allowing custom values, see [value mappers](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers).
 
 
 ## `Mission.java`
@@ -84,4 +84,4 @@ Merlin automatically generates parameter serialization boilerplate for every act
 
 
 ## Uploading a Mission Model
-In order to use a mission model to simulate a plan on the Aerie platform, it must be packaged as a JAR file with all of its non-Merlin dependencies bundled in. The [template mission model](https://github.jpl.nasa.gov/Aerie/adaptation-template) provides this capability out of the box, so long as your dependencies are specified with Gradle's `implementation` dependency class. The built mission model JAR can be uploaded to Aerie through the Aerie web UI.
+In order to use a mission model to simulate a plan on the Aerie platform, it must be packaged as a JAR file with all of its non-Merlin dependencies bundled in. The [template mission model](https://github.com/NASA-AMMOS/adaptation-template) provides this capability out of the box, so long as your dependencies are specified with Gradle's `implementation` dependency class. The built mission model JAR can be uploaded to Aerie through the Aerie web UI.

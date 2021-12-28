@@ -42,7 +42,7 @@ Activity parameters provide the ability to tailor the behavior of an activity in
 public double instrumentPower_W = 100.0;
 ```
 
-The Merlin annotation processor is used to extract and generate serialization code for parameters of activity types. The annotation processor also allows authors of a mission model to create mission-specific parameter types, ensuring that they will be recognized by the Merlin framework. For more information on mission-specific parameter types, see [Value Mappers](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers).
+The Merlin annotation processor is used to extract and generate serialization code for parameters of activity types. The annotation processor also allows authors of a mission model to create mission-specific parameter types, ensuring that they will be recognized by the Merlin framework. For more information on mission-specific parameter types, see [Value Mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#value-mappers).
 
 For models written in Java 16 and above, activity type parameters may be alternatively defined by using Record classes. Record classes are a special type of class intended to provide implicit functionality for classes and reduce verbosity in class definitions. For more information on records in Java 16+, see [Java Record Classes](https://docs.oracle.com/en/java/javase/16/language/records.html). 
 
@@ -108,7 +108,7 @@ Every activity type has an associated "effect model" that describes how that act
 If an uncaught exception is thrown from an activity's effect model, the simulation will halt. No later activities will be performed, and simulation time will not proceed beyond the instant at which the exception occurred. As such, uncaught exceptions are essentially treated as fatal errors. We advise mission models to employ uncaught exceptions sparingly, as it deprives planners of information about the behavior of the spacecraft after the fault. (At least as of 2021-06-11, an uncaught exception will cause the simulation to abort without producing *any* results -- not even up to the point of failure.) On the other hand, uncaught exceptions may be useful to identify bugs in the mission model or situations that the mission model is not intended to simulate.
 
 **Actions:**
-An activity's effect model may wait for time to pass, spawn other activities, and affect spacecraft state. Spacecraft state is affected via the `Mission` model parameter, which depends on the details of the modeled mission systems. (See [Developing an Adaptation](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation) for more on mission modeling.)
+An activity's effect model may wait for time to pass, spawn other activities, and affect spacecraft state. Spacecraft state is affected via the `Mission` model parameter, which depends on the details of the modeled mission systems. (See [Developing an Adaptation](https://github.com/NASA-AMMOS/aerie/wiki/Developing-an-Adaptation) for more on mission modeling.)
 
 Actions related to the passage of simulation time are provided as static methods on the `merlin.framework.ModelActions` class:
 
@@ -153,7 +153,7 @@ public final class RunHeater {
 }
 ```
 
-This activity first spawns a `PowerOnHeater` activity, which then continues concurrently with the current `RunHeater` activity. Next, the total energy to be used by the heater is subtracted is subtracted from the remaining battery capacity (see [Models and Resources](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Models-and-Resources)). The energy used depends on the duration parameter of the activity, allowing the activity's effect to be tuned by the planner. Next, the activity waits for the desired heater runtime to elapse, then spawns and waits for a `PowerOffHeater` activity. The activity completes after both children have completed.
+This activity first spawns a `PowerOnHeater` activity, which then continues concurrently with the current `RunHeater` activity. Next, the total energy to be used by the heater is subtracted is subtracted from the remaining battery capacity (see [Models and Resources](https://github.com/NASA-AMMOS/aerie/wiki/Models-and-Resources)). The energy used depends on the duration parameter of the activity, allowing the activity's effect to be tuned by the planner. Next, the activity waits for the desired heater runtime to elapse, then spawns and waits for a `PowerOffHeater` activity. The activity completes after both children have completed.
 
 ## A Note about Decomposition
 In Merlin mission models, decomposition of an activity is not an independent method, rather it is defined within the effect model by means of invoking child activities. These activities can be invoked using the `call()` method, where the rest of the effect model waits for the child activity to complete; or using the `spawn()`method, where the effect model continues to execute without waiting for the child activity to complete. This method allows any arbitrary serial and parallel arrangement of child activities. This approach replaces duration estimate based wait calls with event based waits. Hence, this allows for not keeping track of estimated durations of activities, while also improving the readability of the activity procedure as a linear sequence of events.

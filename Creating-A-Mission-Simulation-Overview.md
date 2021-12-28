@@ -6,8 +6,8 @@ A plan file must be created with respect to an adaptation file, since activities
 Aerie takes the adaptation and the plan file as inputs and executes a simulation. Simulation currently returns all states declared in the adaptation at a parameterized sampling rate. The simulation results format will be improved in upcoming releases. In later releases of Aerie will also return constraint violation results.
 
 Here's a summary workflow to getting a simulation result from Aerie.
-1. Install Aerie services following instructions on [Product Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Product-Guide)
-2. Create an Aerie adaptation following the instructions on [Developing an Adaptation](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation) page.
-3. Upload the adaptation to the adaptation service through [Planning Web GUI](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Planning-UI) or [Aerie API GraphQL graphical interface](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#graphql-playground).
-4. Create a plan with the adaptation using again the [Planning Web GUI](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-Planning-UI) or [Aerie API](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#graphql-playground)
+1. Install Aerie services following instructions on [Product Guide](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide)
+2. Create an Aerie adaptation following the instructions on [Developing an Adaptation](https://github.com/NASA-AMMOS/aerie/wiki/Developing-an-Adaptation) page.
+3. Upload the adaptation to the adaptation service through [Planning Web GUI](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Planning-UI) or [Aerie API GraphQL graphical interface](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#graphql-playground).
+4. Create a plan with the adaptation using again the [Planning Web GUI](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Planning-UI) or [Aerie API](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#graphql-playground)
 5. Trigger simulation via either interfaces listed above.

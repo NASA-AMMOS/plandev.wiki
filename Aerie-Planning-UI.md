@@ -3,7 +3,7 @@ https://aerie-staging.jpl.nasa.gov
 
 ## Uploading Adaptations
 
-Adaptations can be uploaded to Aerie via the UI. To navigate to the [adaptations page](https://aerie-staging.jpl.nasa.gov/#/adaptations), click  the `Adaptations` icon on the on the left navigation bar. Once an [adaptation JAR](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Developing-an-Adaptation) is prepared, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match (in case and form) the name and version specified in the adaptation.
+Adaptations can be uploaded to Aerie via the UI. To navigate to the [adaptations page](https://aerie-staging.jpl.nasa.gov/#/adaptations), click  the `Adaptations` icon on the on the left navigation bar. Once an [adaptation JAR](https://github.com/NASA-AMMOS/aerie/wiki/Developing-an-Adaptation) is prepared, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match (in case and form) the name and version specified in the adaptation.
 
 For example, if the adaptation is defined in code as
 `@Adaptation(​​name=​"Banananation", v​ersion​="0.0.1")`, then the name field must be entered as `Banananation` and the version as `0.0.1`. Once the adaptation is uploaded it will be listed in the table shown in Figure 1. Adaptations can be deleted from this table using the context menu by right clicking on the adaptation.
@@ -55,4 +55,4 @@ Aerie UI provides a flexible arrangement where users can hide any of these panel
 ![](images/fig-6.png)
 *Figure 5: The bottom panels are dragged to the top edge completely leaving only one panels in view.*
 
-Note that all the default panels outlined here can be configured and changed based on the needs of a mission. You can read about how to do that in the [UI Configurability](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability) documentation.
+Note that all the default panels outlined here can be configured and changed based on the needs of a mission. You can read about how to do that in the [UI Configurability](https://github.com/NASA-AMMOS/aerie/wiki/UI-Configurability) documentation.

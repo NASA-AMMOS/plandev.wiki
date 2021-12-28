@@ -1,5 +1,5 @@
 Welcome to the Aerie Wiki! Much more to come, but for now see below.
 
-* [Mission Modeler Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Mission-Modeler-Guide)
-* [User Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/User-Guide)
-* [Product Guide](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Product-Guide)
+* [Mission Modeler Guide](https://github.com/NASA-AMMOS/aerie/wiki/Mission-Modeler-Guide)
+* [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
+* [Product Guide](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide)

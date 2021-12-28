@@ -8,7 +8,7 @@
 
 ## Installation Instructions
 
-Installation instructions are found in the Aerie repository [deployment documentation](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md). If you have any questions or issues, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF).
+Installation instructions are found in the Aerie repository [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/docs/deployment.md). If you have any questions or issues, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF).
 
 ## Docker Containers
 
@@ -23,7 +23,7 @@ docker-release-local/gov/nasa/jpl/aerie-editor/release-0.8
 
 ## Example Docker-Compose
 
-An example Docker Compose file is available for deployment. You can use [these instructions](https://github.jpl.nasa.gov/Aerie/aerie/blob/develop/docs/deployment.md#customer-deployment) to help you deploy.
+An example Docker Compose file is available for deployment. You can use [these instructions](https://github.com/NASA-AMMOS/aerie/blob/develop/docs/deployment.md#customer-deployment) to help you deploy.
 
 `general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz`
 

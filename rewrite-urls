@@ -1,0 +1,4 @@
+#!/bin/bash
+SRC='https://github.jpl.nasa.gov/Aerie'; 
+DST='https://github.com/NASA-AMMOS';
+find . -type f -name "*.md" -exec sed -i '' -e 's,'"$SRC"','"$DST"',' {} \;

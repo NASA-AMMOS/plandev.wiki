@@ -14,7 +14,7 @@ Alternatively, a resource may be **derived** or **sampled** from an existing res
 
 A derived resource is constructed from an existing resource given a mapping transformation.
 
-For example, the [Imager](https://github.jpl.nasa.gov/Aerie/aerie/blob/cc1114a389ee66d299adf852608d5b907b2226f4/foo-adaptation/src/main/java/gov/nasa/jpl/aerie/fooadaptation/models/Imager.java) sample model defines an "imaging in progress" resource with:
+For example, the [Imager](https://github.com/NASA-AMMOS/aerie/blob/cc1114a389ee66d299adf852608d5b907b2226f4/foo-adaptation/src/main/java/gov/nasa/jpl/aerie/fooadaptation/models/Imager.java) sample model defines an "imaging in progress" resource with:
 ```java
 this.imagingInProgress = this.imagerMode.map($ -> $ != ImagerMode.OFF);
 ```
@@ -30,7 +30,7 @@ var sumResource = instrumentA.volume.resource.plus(instrumentB.volume.resource);
 A sampled resource allows for a new resource to be constructed from arbitrarily many existing resources/values and to be sampled once per second.
 This differs from a derived resource which provides a continuous mapping transformation from a single existing resource.
 
-For example, the [Mission](https://github.jpl.nasa.gov/Aerie/aerie/blob/cc1114a389ee66d299adf852608d5b907b2226f4/foo-adaptation/src/main/java/gov/nasa/jpl/aerie/fooadaptation/Mission.java) sample model defines a "battery state of charge" resource with:
+For example, the [Mission](https://github.com/NASA-AMMOS/aerie/blob/cc1114a389ee66d299adf852608d5b907b2226f4/foo-adaptation/src/main/java/gov/nasa/jpl/aerie/fooadaptation/Mission.java) sample model defines a "battery state of charge" resource with:
 ```java
 this.batterySoC = new SampledResource<>(
     registrar.descend("batterySoC"),
@@ -52,4 +52,4 @@ It may implement any helper methods you'd like, and may contain any sub-models t
 The only restriction is that it **must not** contain any mutable state of its own -- all mutable state must be held by one of the basic models, or one of the internal state-management entities they use, known as "cells".
 
 The `contrib` package is a rich source of example models.
-See [the repository](https://github.jpl.nasa.gov/Aerie/aerie/tree/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/models) for more details.
+See [the repository](https://github.com/NASA-AMMOS/aerie/tree/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/models) for more details.

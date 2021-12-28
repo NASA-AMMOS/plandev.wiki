@@ -47,7 +47,7 @@ Each section can have an associated menu specified with an `action`, `icon`, and
 The current actions we support are:
 
 1. `link` adds a link that opens a new browser tab to the specified `url` in the `data` object.
-1. `restore` is useful if the section is type [timeline](https://github.jpl.nasa.gov/Aerie/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
+1. `restore` is useful if the section is type [timeline](https://github.com/NASA-AMMOS/aerie/wiki/UI-Configurability#timeline). It resets the timeline to it's max-time-rage (i.e. zooms all the way out).
 1. `simulate` runs a simulation. Any rows with simulation result resources will be updated after a simulation.
 
 More actions will be supported in the future and they will be more customizable. The icon should be a [material icon](https://material.io/resources/icons/?style=baseline). The menu interface looks like this:
