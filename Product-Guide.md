@@ -7,7 +7,7 @@
 
 ## Installation Instructions
 
-Installation instructions are found in the Aerie repository [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment).
+Installation instructions are located in the Aerie repository [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment).
 
 ## Docker Containers
 
