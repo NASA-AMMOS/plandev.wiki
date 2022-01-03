@@ -18,7 +18,6 @@
   * [Planning UI](https://github.com/NASA-AMMOS/aerie/wiki/Planning-UI)
   * [Simulation Configuration UI](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Simulation-Configuration-UI)
   * [UI View Configurability](https://github.com/NASA-AMMOS/aerie/wiki/UI-View-Configurability)
-  * [Falcon Aerie Editor](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Editor-Falcon)
 
 ## [Product Guide](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide)
   * [Installation](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide#product-installation)
