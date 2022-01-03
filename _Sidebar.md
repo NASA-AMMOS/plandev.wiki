@@ -19,7 +19,6 @@
   * [Simulation Configuration UI](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Simulation-Configuration-UI)
   * [UI Configurability](https://github.com/NASA-AMMOS/aerie/wiki/UI-Configurability)
   * [Falcon Aerie Editor](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Editor-Falcon)
-  * [User Guide Appendix](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide-Appendix)
 
 ## [Product Guide](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide)
   * [Installation](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide#product-installation)
