@@ -16,7 +16,7 @@
   * [Merlin Activity Plans](https://github.com/NASA-AMMOS/aerie/wiki/Merlin-Activity-Plans)
   * [Aerie GraphQL API](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification)
   * [Planning UI](https://github.com/NASA-AMMOS/aerie/wiki/Planning-UI)
-  * [Simulation Configuration UI](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Simulation-Configuration-UI)
+  * [Simulation Configuration](https://github.com/NASA-AMMOS/aerie/wiki/Simulation-Configuration)
   * [UI Views](https://github.com/NASA-AMMOS/aerie/wiki/UI-Views)
 
 ## [Product Guide](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide)
