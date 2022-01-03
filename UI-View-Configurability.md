@@ -1,21 +1,42 @@
 Users can create custom planning views for different sub-systems (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and resources) for those sub-systems are visualized. This is done through a mission-authored JSON file. The format of that file and how to update it is the subject of this document.
 
+See the [UI view JSON schema specification](https://github.com/NASA-AMMOS/aerie-gateway/blob/develop/schemas/view.json) for the complete set of view object properties and types.
+
 ## View
 
 This is the main interface for the planning UI view.
 
 ```ts
-interface View {
-  id: string;
-  meta: ViewMeta;
-  name: string;
-  sections: ViewSection[];
-}
-
-interface ViewMeta {
+export type ViewMeta = {
   owner: string;
   timeCreated: number;
   timeUpdated: number;
+  version: string;
+};
+
+export type ViewPlan = {
+  sections: ViewPlanSection[];
+};
+
+export interface ViewPlanSection {
+  id: number;
+  iframe?: {
+    src: string;
+  };
+  size: number;
+  table?: {
+    columns: string[];
+    type: 'activity';
+  };
+  timeline?: Timeline;
+  type: 'iframe' | 'table' | 'timeline';
+}
+
+export interface View {
+  id: number;
+  meta: ViewMeta;
+  name: string;
+  plan: ViewPlan;
 }
 ```
 
