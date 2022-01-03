@@ -122,23 +122,25 @@ export interface Layer {
 }
 ```
 
-Here is a JSON object that creates a single row with one activity layer. Notice there are no `yAxes`, as activities do not typically have y-values. Also notice the `filter` property, which is a [JavaScript Regular Expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) that specifies we only want to see `activity` of `type` `.*`. This is a regex for giving all activity types.
+Here is a JSON object that creates a single row with one activity layer. Notice the `filter` property, which is a [JavaScript Regular Expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) that specifies we only want to see `activity` of `type` `.*`. This is a regex for giving all activity types.
 
 ```json
 {
-  "id": "row0",
+  "autoAdjustHeight": true,
+  "height": 200,
+  "horizontalGuides": [],
+  "id": 0,
   "layers": [
     {
+      "activityColor": "#283593",
+      "activityHeight": 20,
       "chartType": "activity",
-      "filter": {
-        "activity": {
-          "type": ".*"
-        }
-      },
-      "id": "layer0",
-      "type": "activity"
+      "filter": { "activity": { "type": ".*" } },
+      "id": 0,
+      "yAxisId": null
     }
-  ]
+  ],
+  "yAxes": []
 }
 ```
 
