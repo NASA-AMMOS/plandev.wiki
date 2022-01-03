@@ -14,62 +14,48 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Cell**: allows a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
 
+**State**: the value of a resource/variable at an instant in time. E.g. "The state of the radioMode resource is ON" 
+
 **Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
 Resources Types
 
-* State
 * Activity
-* Effect Model
-* Activity Type
-* Activity Type Parameters
-* Activity Arguments
-* Parameter
+* API
 * Argument
-* Model Parameter
-* Condition
+* AWS
+* Banananation
+* Call
+* CAM
+* Components
 * Constraint
-* Flight Rule
-* Schedule Rule/Goal/Profile
-* Opportunity Window
+* Decomposition
+* Delay
+* Docker
+* Dynamics
 * Effect/Event
 * GraphQL
-* CAM
-* Plan vs Schedule
-* Scheduler vs. Planner
-* Event graph
-* Register
-* Decomposition
-* Simulation Actions/Control - get a better term for this
-* Spawn 
-* Call
-* Delay
-* - pull out domain model terminology
-* UI Compoenents
-* Timelines
-* Rows
-* Layers
 * Guides-horz/vert
-* UI View
-* Simulation
-* Simulation Results
-* Simulation configuration (model parameters)
-* JAR
-* Mission model interface 
-* Docker
 * Hasura
-* Apollo/Gateway/Aerie API
-* AWS
+* JAR
 * JUnit
 * JVM
-* SPICE
+* Layers
+* Model
+* Parameter
+* Planner
 * PostgreSQL
-* Simulation worker
-* Simulation isolation
-* Banananation
-* Linear/Real/Discrete resource
-* Dynamics
-* Behavior
-* Records based activities
-* Required/Optional Parameters
+* Register
+* Results
+* Rows
+* Rule
+* Rule/Goal/Profile
+* Schedule
+* Simulation
+* SPICE
+* Timelines
+* Type
+* View
+* Window
+* Worker
  
   

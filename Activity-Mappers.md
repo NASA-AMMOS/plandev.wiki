@@ -2,10 +2,10 @@
 
 An Activity Mapper is a Java class that implements the `ActivityMapper`
 interface for the `ActivityType` being mapped. It is required that
-each Activity Type in an adaptation have an associated Activity Mapper, to provide
+each Activity Type in an mission model have an associated Activity Mapper, to provide
 provide several capabilities surrounding serialization/deserialization of activity instances.
 
-The Merlin annotation processor can automatically [generate activity mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#generated-activity-mappers) for every activity type, even for those with custom-typed parameters (see [below](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers)), but if it is desirable to create a custom activity mapper the interface is described below. 
+The Merlin annotation processor can automatically [generate activity mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#generated-activity-mappers) for every activity type, even for those with custom-typed parameters (see [below](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#value-mappers)), but if it is desirable to create a custom activity mapper the interface is described below. 
 
 ## `ActivityMapper` Interface
 
@@ -34,71 +34,11 @@ The first thing to notice is that the interface takes a type parameter (here cal
 - `getValidationFailures(Instance activity)` provides a list of reasons a constructed activity is invalid, if any.
 Note that validation failures are different from instantiation errors. Validation failures occur when a constructed activity instance's parameters are outside acceptable range.
 
-## `ValueSchema` Explained
-
-The `getParameters()` method returns a `Map<String, ValueSchema>`. In this map should be a key for every parameter, with a `ValueSchema` describing the structure of that parameter. The `ValueSchema` class provides a set of values to be used for this purpose:
-
-`ValueSchema.BOOLEAN` represents a boolean value
-`ValueSchema.INT` represents an integer value
-`ValueSchema.REAL` represents a real number, typically with a decimal part
-`ValueSchema.STRING` represents a string of characters
-`ValueSchema.DURATION` represents a duration value
-
-In addition to these types, `ValueSchema` also provides some more complex types. These require parameters to describe their structure in more detail, so they are provided as methods:
-
-`ValueSchema.ofSeries(ValueSchema value)` represents a list of a single type, described by the provided `ValueSchema`
-`ValueSchema.ofStruct(Map<String, ValueSchema> map)` represents a structured value, containing named componenets, each with their own value, represented by the associated `ValueSchema` in `map`
-`ValueSchema.ofVariant(Class<? extends Enum> enumeration)` represents an enumerated value, and requires the represented enumeration be provided
-
-Using the described fields and methods of `ValueSchema`, any value's structure should be describable.
-
-### Examples of ValueSchema
-
-Below are a few examples of how `ValueSchema` might be used to describe some values:
-
-`Integer` is described by `ValueSchema.INT`
-
-`List<Double>` is described by `ValueSchema.ofSeries(ValueSchema.REAL)`
-
-`Float[]` is described by `ValueSchema.ofSeries(ValueSchema.REAL)`
-
-Note that the second and third examples are entirely different Java types, but are represented by the same `ValueSchema`. It is also important to take a look at a `Map` type, as it can be confusing at first how to represent its structure:
-
-`Map<String, Integer>` is described by 
-```
-ValueSchema.ofStruct(
-  Map.of(
-    "keys": ValueSchema.ofSeries(ValueSchema.STRING),
-    "values": ValueSchema.ofSeries(ValueSchema.INT)
-  )
-)
-```
-
-Here we are taking note of the fact that a `Map` is really just a list of keys and a list of values. As a final example, consider the custom type below:
-
-```
-public class CustomType {
-  public int foo;
-  public boolean bar;
-  public List<String> biz
-}
-```
-
-A variable of type `CustomType` has structure described by:
-
-```
-ValueSchema.ofStruct(
-  Map.of(
-    "foo": ValueSchema.INT,
-    "bar": ValueSchema.BOOLEAN,
-    "biz": ValueSchema.ofSeries(ValueSchema.STRING)
-  )
-)
-```
+The `getParameters()` method returns a `Map<String, ValueSchema>`. In this map should be a key for every parameter, with a `ValueSchema` describing the structure of that parameter. See our [Value Schema documentation](https://github.com/NASA-AMMOS/aerie/wiki/Value-Schemas#value-schemas-from-code) for more information on creating value schemas.
 
 ## Generated Activity Mappers
 
-In most cases, you will likely want to let Merlin generate activity mappers for you. Thankfully, this is the done automatically when running the Merlin Annotation Processor. When compiling your code with the Merlin annotation processor, the processor will produce an activity mapper for each activity type. This is made possible by the use of the `@WithMappers()` annotations in your [package-info.java](https://github.com/NASA-AMMOS/aerie/wiki/Developing-an-Adaptation#package-infojava). Each java-file specified by these annotations is parsed to determine what types of values can be mapped. As long as there is a mapper for each activity parameter type used in the model, the annotation processor should have no issues creating activity mappers.
+In most cases, you will likely want to let Merlin generate activity mappers for you. Thankfully, this is the done automatically when running the Merlin Annotation Processor. When compiling your code with the Merlin annotation processor, the processor will produce an activity mapper for each activity type. This is made possible by the use of the `@WithMappers()` annotations in your [package-info.java](https://github.com/NASA-AMMOS/aerie/wiki/Developing-a-Mission-Model#package-infojava). Each java-file specified by these annotations is parsed to determine what types of values can be mapped. As long as there is a mapper for each activity parameter type used in the model, the annotation processor should have no issues creating activity mappers.
 
 ## Value Mappers
 
@@ -177,7 +117,37 @@ The next two methods are inverses of each other: `deserializeValue()` and `seria
 
 There are plenty of examples of value mappers over in the [contrib module](https://github.com/NASA-AMMOS/aerie/tree/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/mappers).
 
-### What is a `SerializedValue`
+### Registering Value Mappers
+
+As mentioned above, the `@WithMappers()` annotation is used to register value mappers for a mission model.
+Value mappers are expected to be defined with static constructor methods within classes listed in `@WithMappers()` annotations.
+For example, if `package-info.java` contains:
+```java
+@WithMappers(BananaValueMappers.class)
+```
+Then the value mapper may define a custom `Configuration` value mapper with:
+```java
+public final class BananaValueMappers {
+  public static ValueMapper<Configuration> configuration() {
+    return new ConfigurationValueMapper();
+  }
+}
+```
+
+Value mappers may be created for types that use parameterized types, but the parameterized types themselves must be either unbounded bounded or `Enum<>`.
+For example:
+```java
+@Parameter
+public List<? extends Foo> test;
+```
+or
+```java
+@Parameter
+public List<? extends Map<? super Foo, ? extends Bar>> test;
+```
+are not trivially resolved to a single value mapper due to the type constraints at play here.
+
+## What is a `SerializedValue`
 
 When working with a `ValueMapper` it is inevitable that you will come across the `SerializedValue` type. This is the type we use for serializing all values that need serialization, such as activity parameters and resource values. In crafting a value mapper, you will have to both create a `SerializedValue` and parse one.
 
@@ -259,15 +229,14 @@ public final class FooActivity {
     return !y.equals("bad");
   }
 
-  public final class EffectModel extends Task {
-    public void run(final Mission mission) {
-      ...
-    }
+  @EffectModel
+  public void run(final Mission mission) {
+    // ...
   }
 }
 ```
 
-#### Activity Mapper
+## Generated Activity Mapper Example
 ```java
 public final class FooActivityMapper implements ActivityMapper<FooActivity> {
   private final ValueMapper<Integer> mapper_x;

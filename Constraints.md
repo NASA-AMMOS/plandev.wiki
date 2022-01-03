@@ -14,14 +14,14 @@ Constraints are defined by JSON via the Aerie GraphQL API or in the Aerie UI. To
 Activity constraints are special in that the activity types involved must be declared at the start of the definition using the `ForEachActivity` node. This node requires three arguments: the activity type, an alias, and a constraint expression. The activity type should be the type of the activity being constrained, and the expression should be either another `ForEachActivity` or an expression that yields violation windows. The alias, however, is a string that is used to represent an instance of the activity type while defining the rest of the constraint expression. When evaluating constraints, this alias is replaced with each instance of the activity type and evaluated. For examples of this, see [below](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#constraint-examples).
 
 ## Creating a Constraint in Aerie
-Constraints can be created via the Aerie GraphQL API. For an example of how to create a constraint for a mission model see the example, [Creating a constraints for a mission model](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#creating-a-constraints-for-a-mission-model) detailed in the [Aerie GraphQL API Software Interface Specification](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification).
+Constraints can be created via the Aerie GraphQL API. For an example of how to create a constraint for a mission model see the example, [Creating a constraints for a mission model](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#creating-a-constraints-for-a-mission-model) detailed in the [Aerie GraphQL API Software Interface Specification](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification).
 
 ## Constraint Examples
-To define a constraint, you will need to build it up from nodes of our [constraint syntnax tree](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#constraint-definition-nodes). To help get you started, here are a few examples:
+To define a constraint, you will need to build it up from nodes of our [constraint syntax tree](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#constraint-definition-nodes). To help get you started, here are a few examples:
 
 #### Constraint Example 1
-Let's start off with a basic constraint that a resource, let's call it BatteryTemperature, doesn't exceed some threshold, say 340. We do so by using `RealResource` to get the BatteryTemperature resource, and `RealValue` to get a real number we can compare a real resource profile to.
-```json
+Let's start off with a basic constraint that a resource, let's call it `BatteryTemperature`, doesn't exceed some threshold, say 340. We do so by using `RealResource` to get the `BatteryTemperature` resource, and `RealValue` to get a real number we can compare a real resource profile to.
+```jsokn
 {
   "type": "LessThanOrEqual",
   "left": {
@@ -36,11 +36,11 @@ Let's start off with a basic constraint that a resource, let's call it BatteryTe
 ```
 
 #### Constraint Example 2
-Now we examine a more complex constraint. Let's imagine a solar panel that rotates the panels to a certain angle. Suppose the panels can rotate as fast as 5 degrees per second, but are not allowed to go more than 3 degrees per second unless the spacecraft is operating in IDLE mode. For this we will use a real resource, PanelAngle, and a discrete resource, OpMode.
+Now we examine a more complex constraint. Let's imagine a solar panel that rotates the panels to a certain angle. Suppose the panels can rotate as fast as 5 degrees per second, but are not allowed to go more than 3 degrees per second unless the spacecraft is operating in IDLE mode. For this we will use a real resource, PanelAngle, and a discrete resource, `OpMode`.
 
 Note that this breaks down to two conditions, either of which must be true the entire simulation. This constraint should be satisfied as as either:
-1. The OpMode is "IDLE"
-2. The rate of the PanelAngle is no more than 3 degrees per second
+1. The `OpMode` is `"IDLE"`
+2. The rate of the `PanelAngle` is no more than 3 degrees per second
 ```json
 {
   "type": "Or",
@@ -75,7 +75,7 @@ Note that this breaks down to two conditions, either of which must be true the e
 ```
 
 #### Constraint Example 3
-The first example of an activity constraint we present says that whenever an instance of ActivityTypeA occurs, the value of ResourceX must be less than 10.0. Notice the top level expression inside the `ForEachActivity` is an `Or` with the first expression meaning "not during an instance of activity A". This crucial step is what says that when the instance is not active, the reset of the constraint doesn't apply. If this part were left out, the constraint would say that ResourceX must be less than 10.0 throughout the entire simulation.
+The first example of an activity constraint we present says that whenever an instance of `ActivityTypeA` occurs, the value of `ResourceX` must be less than 10.0. Notice the top level expression inside the `ForEachActivity` is an `Or` with the first expression meaning "not during an instance of activity A". This crucial step is what says that when the instance is not active, the reset of the constraint doesn't apply. If this part were left out, the constraint would say that `ResourceX` must be less than 10.0 throughout the entire simulation.
 ```json
 {
   "type": "ForEachActivity",

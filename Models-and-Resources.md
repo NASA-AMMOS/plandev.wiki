@@ -32,11 +32,7 @@ This differs from a derived resource which provides a continuous mapping transfo
 
 For example, the [Mission](https://github.com/NASA-AMMOS/aerie/blob/cc1114a389ee66d299adf852608d5b907b2226f4/foo-adaptation/src/main/java/gov/nasa/jpl/aerie/fooadaptation/Mission.java) sample model defines a "battery state of charge" resource with:
 ```java
-this.batterySoC = new SampledResource<>(
-    registrar.descend("batterySoC"),
-    () -> this.source.volume.get() - this.sink.volume.get(),
-    0.0,
-    new DoubleValueMapper());
+this.batterySoC = new SampledResource<>(() -> this.source.volume.get() - this.sink.volume.get());
 ```
 In this example, `batterySoC` will be updated once per second to with the current difference between the "source" volume and "sink" volume.
 

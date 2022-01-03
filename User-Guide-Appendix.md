@@ -5,7 +5,7 @@
 ```json
 {
     "name": "example_plan",
-    "adaptationId": "5df16e65a920f467637bac3a",
+    "missionModelId": "5df16e65a920f467637bac3a",
     "startTimestamp": "2018-331T00:00:00",
     "endTimestamp": "2018-332T00:00:00",
     "activityInstances": {
@@ -31,7 +31,7 @@
 
 ```json
 {
-    "adaptationId": "5df16e65a920f467637bac3a",
+    "missionModelId": "5df16e65a920f467637bac3a",
     "endTimestamp": "2018-331T00:00:00",
     "name": "example_plan",
     "startTimestamp": "2018-332T00:00:00",
@@ -75,7 +75,7 @@
 ]
 ```
 
-### QUERY AN ACTIVITY TYPE FOR AN ADAPTATION OUTPUT SAMPLE
+### QUERY AN ACTIVITY TYPE FOR AN MISSION MODEL OUTPUT SAMPLE
 
 ```json
 {

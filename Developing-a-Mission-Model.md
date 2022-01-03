@@ -6,7 +6,7 @@ A mission model must contain, at the very least, a `package-info.java` containin
 
 ```java
 // banananation/package-info.java
-@Adaptation(model = Mission.class)
+@MissionModel(model = Mission.class)
 @WithActivityType(BiteBananaActivity.class)
 @WithActivityType(PeelBananaActivity.class)
 @WithActivityType(ParameterTestActivity.class)
@@ -17,14 +17,14 @@ import gov.nasa.jpl.aerie.banananation.activities.BiteBananaActivity;
 import gov.nasa.jpl.aerie.banananation.activities.ParameterTestActivity;
 import gov.nasa.jpl.aerie.banananation.activities.PeelBananaActivity;
 import gov.nasa.jpl.aerie.contrib.serialization.rulesets.BasicValueMappers;
-import gov.nasa.jpl.aerie.merlin.framework.annotations.Adaptation;
-import gov.nasa.jpl.aerie.merlin.framework.annotations.Adaptation.WithActivityType;
-import gov.nasa.jpl.aerie.merlin.framework.annotations.Adaptation.WithMappers;
+import gov.nasa.jpl.aerie.merlin.framework.annotations.MissionModel;
+import gov.nasa.jpl.aerie.merlin.framework.annotations.MissionModel.WithActivityType;
+import gov.nasa.jpl.aerie.merlin.framework.annotations.MissionModel.WithMappers;
 ```
 
 This `package-info.java` identifies the top-level class representing the mission model, and registers activity types that may interact with the mission model. Merlin processes these annotations at compile-time, generating a set of boilerplate classes which take care of interacting with the Aerie platform.
 
-The `@WithMappers` annotation informs the annotation processor of a set of serialization rules for activity parameters of various types; the [`BasicValueMappers`](https://github.com/NASA-AMMOS/aerie/blob/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/rulesets/BasicValueMappers.java) ruleset covers most primitive Java types. Mission modelers may also create their own rulesets, specifying rules for mapping custom value types. If multiple `@WithMappers` annotations are specified, and multiple mappers apply to the same type, mappers found in earlier instances of the annotation will take precedence. For more information on allowing custom values, see [value mappers](https://github.jpl.nasa.gov/Aerie/aerie/wiki/Activity-Mappers#value-mappers).
+The `@WithMappers` annotation informs the annotation processor of a set of serialization rules for activity parameters of various types; the [`BasicValueMappers`](https://github.com/NASA-AMMOS/aerie/blob/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/rulesets/BasicValueMappers.java) ruleset covers most primitive Java types. Mission modelers may also create their own rulesets, specifying rules for mapping custom value types. If multiple `@WithMappers` annotations are specified, and multiple mappers apply to the same type, mappers found in earlier instances of the annotation will take precedence. For more information on allowing custom values, see [value mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#value-mappers).
 
 
 ## `Mission.java`
@@ -32,28 +32,25 @@ The top-level mission model is responsible for defining all of the mission resou
 
 ```java
 // banananation/Mission.java
-public class Mission extends Model {
-  public final AdditiveRegister fruit;
-  public final AdditiveRegister peel;
-  public final Register<Flag> flag;
+public class Mission {
+  public final AdditiveRegister fruit = AdditiveRegister.create(4.0);
+  public final AdditiveRegister peel = AdditiveRegister.create(4.0);
+  public final Register<Flag> flag = Register.create(Flag.A);
 
   public Mission(final Registrar registrar) {
-    super(registrar);
-
-    this.flag = Register.create(registrar.descend("flag"), Flag.A);
-    this.peel = AdditiveRegister.create(registrar.descend("peel"), 4.0);
-    this.fruit = AdditiveRegister.create(registrar.descend("fruit"), 4.0);
+    registrar.discrete("/flag", this.flag, new EnumValueMapper<>(Flag.class));
+    registrar.real("/peel", this.peel);
+    registrar.real("/fruit", this.fruit);
   }
 }
 ```
 
-In this case, all resources are registered by the sub-models constructed by `Mission`. In general, resources are declared using one of the overloads of [`Registrar#resource`](https://github.jpl.nasa.gov/pages/Aerie/aerie/0.6.1/javadoc/gov/nasa/jpl/aerie/merlin/framework/Registrar.html#resource(java.lang.String,gov.nasa.jpl.aerie.merlin.framework.RealResource)).
+Mission resources are declared using [`Registrar#discrete`](https://github.jpl.nasa.gov/pages/Aerie/aerie/0.9.1/javadoc/framework/gov/nasa/jpl/aerie/merlin/framework/Registrar.html#discrete(java.lang.String,gov.nasa.jpl.aerie.merlin.framework.Resource,gov.nasa.jpl.aerie.merlin.protocol.ValueMapper)) or [`Registrar#real`](https://github.jpl.nasa.gov/pages/Aerie/aerie/0.9.1/javadoc/framework/gov/nasa/jpl/aerie/merlin/framework/Registrar.html#real(java.lang.String,gov.nasa.jpl.aerie.merlin.framework.Resource)).
 
-A model may also express autonomous behaviors, where a discrete change occurs in the system outside of an activity's effects. A **daemon task** can be used to model these behaviors. Daemons are spawned at the beginning of any simulation, and may perform the same effects as an activity. Daemons are registered using the [`Registrar#daemon`](https://github.jpl.nasa.gov/pages/Aerie/aerie/0.6.0/javadoc/gov/nasa/jpl/aerie/merlin/framework/Registrar.html#daemon(java.lang.String,java.lang.Runnable)) method.
-
+A model may also express autonomous behaviors, where a discrete change occurs in the system outside of an activity's effects. A **daemon task** can be used to model these behaviors. Daemons are spawned at the beginning of any simulation, and may perform the same effects as an activity. Daemons are prepared using the [`spawn`](https://github.jpl.nasa.gov/pages/Aerie/aerie/0.9.1/javadoc/framework/gov/nasa/jpl/aerie/merlin/framework/ModelActions.html#spawn(java.lang.Runnable)) method.
 
 ## Activity types
-An **activity type** defines a simulated behavior that may be invoked by a planner, separate from the autonomous behavior of the mission model itself. Activity types may define **parameters**, which are filled by a planner and provided to the activity upon execution. Activity types may also define **validations** for the purpose of informing a planner when the parameters they have provided may be problematic.
+An **activity type** defines a simulated behavior that may be invoked by a planner, separate from the autonomous behavior of the mission model itself. Activity types may define **parameters**, which are filled with **arguments** by a planner and provided to the activity upon execution. Activity types may also define **validations** for the purpose of informing a planner when the parameters they have provided may be problematic.
 
 ```java
 // banananation/activities/PeelBananaActivity.java
@@ -69,19 +66,17 @@ public final class PeelBananaActivity {
     return List.of("fromStem", "fromTip").contains(this.peelDirection);
   }
 
-  public final class EffectModel extends Task {
-    public void run(final Mission mission) {
-      if (peelDirection.equals("fromStem")) {
-        mission.fruit.subtract(MASHED_BANANA_AMOUNT);
-      }
-      mission.peel.subtract(1.0);
+  @EffectModel
+  public void run(final Mission mission) {
+    if (peelDirection.equals("fromStem")) {
+      mission.fruit.subtract(MASHED_BANANA_AMOUNT);
     }
+    mission.peel.subtract(1.0);
   }
 }
 ```
 
 Merlin automatically generates parameter serialization boilerplate for every activity type defined in the mission model's `package-info.java`. Moreover, the generated `Model` base class provides helper methods for spawning each type of activity as children from other activities.
 
-
 ## Uploading a Mission Model
-In order to use a mission model to simulate a plan on the Aerie platform, it must be packaged as a JAR file with all of its non-Merlin dependencies bundled in. The [template mission model](https://github.com/NASA-AMMOS/adaptation-template) provides this capability out of the box, so long as your dependencies are specified with Gradle's `implementation` dependency class. The built mission model JAR can be uploaded to Aerie through the Aerie web UI.
+In order to use a mission model to simulate a plan on the Aerie platform, it must be packaged as a JAR file with all of its non-Merlin dependencies bundled in. The [template mission model](https://github.com/NASA-AMMOS/mission-model-template) provides this capability out of the box, so long as your dependencies are specified with Gradle's `implementation` dependency class. The built mission model JAR can be uploaded to Aerie through the Aerie web UI.

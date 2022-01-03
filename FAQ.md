@@ -2,24 +2,24 @@ This page contains frequently asked questions and answers for Aerie.
 
 ### Questions
 
-1. [I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?](#i-am-developing-an-adaptation-when-i-build-the-adaptation-how-do-i-get-it-to-automatically-update-in-the-ui-without-having-to-re-upload-it-every-time)
-1. [How do I upload an adaptation to Aerie using the Python requests library?](#how-do-i-upload-an-adaptation-to-aerie-using-the-python-requests-library)
+1. [I am developing a mission model. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?](#i-am-developing-a-mission-model-when-i-build-the-mission-model-how-do-i-get-it-to-automatically-update-in-the-ui-without-having-to-re-upload-it-every-time)
+1. [How do I upload an adaptation to Aerie using the Python requests library?](#how-do-i-upload-a-mission-model-to-aerie-using-the-python-requests-library)
 
-### I am developing an adaptation. When I build the adaptation, how do I get it to automatically update in the UI without having to re-upload it every time?
+### I am developing an adaptation. When I build the mission model, how do I get it to automatically update in the UI without having to re-upload it every time?
 
-You will need to run Aerie locally to do this. See the [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/docs/deployment.md#deployment) for specifics. On your local host machine, create a directory to store adaptation files. Here is where I did it on my machine:
+You will need to run Aerie locally to do this. See the [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/docs/deployment.md#deployment) for specifics. On your local host machine, create a directory to store mission model files. Here is where I did it on my machine:
 
 ```sh
-mkdir /Users/ccamargo/Projects/adaptation_files
+mkdir /Users/ccamargo/Projects/mission_model_files
 ```
 
-Edit the [docker-compose.yml](https://github.com/NASA-AMMOS/aerie/blob/develop/scripts/docker-compose-aerie/docker-compose.yml) file to mount your adaptation files in your newly created directory instead of inside a docker volume. See the `volumes` section:
+Edit the [docker-compose.yml](https://github.com/NASA-AMMOS/aerie/blob/develop/scripts/docker-compose-aerie/docker-compose.yml) file to mount your mission model files in your newly created directory instead of inside a docker volume. See the `volumes` section:
 
 ```yml
 merlin:
   ...
   volumes:
-    - /Users/ccamargo/Projects/adaptation_files:/usr/src/app/adaptation_files
+    - /Users/ccamargo/Projects/adaptation_files:/usr/src/app/mission_model_files
 ```
 
 Start the system with docker-compose:
@@ -28,14 +28,14 @@ Start the system with docker-compose:
 docker-compose up --build --detach
 ```
 
-Build your adaptation and note the name of the output `.jar`. In this example we will use `adaptation.jar`:
+Build your mission model and note the name of the output `.jar`. In this example we will use `mission-model.jar`:
 
 ```sh
-cd adaptation # Change to your adaptation directory
-./gradlew build # Outputs 'build/libs/adaptation.jar'
+cd mission-model # Change to your mission model directory
+./gradlew build # Outputs 'build/libs/mission-model.jar'
 ```
 
-Next upload your adaptation to Aerie. Make sure the `name` field of the adaptation matches the name of the `.jar`. In this example `name == 'adaptation'`. You can do this in the UI (recommended), or with a GQL query (you will need to use a GQL client that supports file upload):
+Next upload your mission model to Aerie. Make sure the `name` field of the mission model matches the name of the `.jar`. In this example `name == 'mission model'`. You can do this in the UI (recommended), or with a GQL query (you will need to use a GQL client that supports file upload):
 
 ```gql
 mutation CreateAdaptation($file: Upload!) {
@@ -52,27 +52,27 @@ mutation CreateAdaptation($file: Upload!) {
 }
 ```
 
-After the upload succeeds, you should see your adaptation `.jar` in your mounted directory. In this example:
+After the upload succeeds, you should see your mission model `.jar` in your mounted directory. In this example:
 
 ```
-/Users/ccamargo/Projects/adaptation_files/adaptation.jar
+/Users/ccamargo/Projects/adaptation_files/mission-model.jar
 ```
 
-Create and open a plan in the UI using this adaptation and make sure the activity dictionary loads correctly.
+Create and open a plan in the UI using this mission model and make sure the activity dictionary loads correctly.
 
-Finally, make edits, rebuild your adaptation, overwrite the `adaptation.jar` file in your mounted `adaptation_files` directory, and restart the Merlin service. You can follow these commands (or add them to a local build script for quick iteration):
+Finally, make edits, rebuild your mission model, overwrite the `mission-model.jar` file in your mounted `mission_model_files` directory, and restart the Merlin service. You can follow these commands (or add them to a local build script for quick iteration):
 
 ```sh
 cd adaptation
 ./gradlew build
-rm /Users/ccamargo/Projects/adaptation_files/adaptation.jar
-cp ./build/libs/adaptation.jar /Users/ccamargo/Projects/adaptation_files
+rm /Users/ccamargo/Projects/mission_model_files/mission-model.jar
+cp ./build/libs/mission-model.jar /Users/ccamargo/Projects/mission_model_files
 docker restart docker-compose-aerie_merlin_1
 ```
 
-This will automatically update the adaptation `.jar`, and thus all associated plans with that adaptation. Refresh the plan in the UI to see the adaptation changes.
+This will automatically update the mission model `.jar`, and thus all associated plans with that mission model. Refresh the plan in the UI to see the mission model changes.
 
-### How do I upload an adaptation to Aerie using the Python [requests](https://docs.python-requests.org/en/master/) library?
+### How do I upload an mission model to Aerie using the Python [requests](https://docs.python-requests.org/en/master/) library?
 
 You need to build a request using the [GraphQL multipart request specification](https://github.com/jaydenseric/graphql-multipart-request-spec). Here is an example:
 

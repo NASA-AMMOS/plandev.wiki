@@ -15,10 +15,11 @@ Installation instructions are found in the Aerie repository [deployment document
 Goto the [Artifactory Aerie Docker repository](https://artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are:
 
 ```
-docker-release-local/gov/nasa/jpl/aerie/merlin/release-0.8
-docker-release-local/gov/nasa/jpl/aerie-apollo/release-0.8
-docker-release-local/gov/nasa/jpl/aerie-ui/release-0.8
-docker-release-local/gov/nasa/jpl/aerie-editor/release-0.8
+docker-release-local/gov/nasa/jpl/aerie/merlin/<release-X.X.X>
+docker-release-local/gov/nasa/jpl/aerie-gateway/<release-X.X.X>
+docker-release-local/gov/nasa/jpl/aerie-ui/<release-X.X.X>
+docker-release-local/gov/nasa/jpl/aerie-code-server/<release-X.X.X>
+docker-release-local/gov/nasa/jpl/aerie-editor/<release-X.X.X>
 ```
 
 ## Example Docker-Compose
@@ -32,18 +33,24 @@ An example Docker Compose file is available for deployment. You can use [these i
 If you just want the Aerie JAR files you can find them at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-release-0.8.tar.gz
+general/gov/nasa/jpl/aerie/aerie-<release-X.X.X>.tar.gz
 ```
 
 The Aerie Editor (Falcon) can be found at:
 
 ```
-general/gov/nasa/jpl/aerie/aerie-editor-release-0.8.tar.gz
+general/gov/nasa/jpl/aerie/aerie-editor-<release-X.X.X>.tar.gz
 ```
 
 ## Known Issues
 
 1. When using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
+
+2. Hasura requires Postgres 14+
+A known issue with [older versions of Postgres < 14](https://www.postgresql.org/message-id/fb37ce63-ca08-f55c-2e85-a95a679bf85a%402ndquadrant.com), interacts with Hasura to create the following. For fields absent in a query, Hasura passes the DEFAULT token into the generated SQL. For these older Postgres versions, when a database field that is defined as GENERATE ALWAYS, an SQL query cannot pass any token for the generated field. Yet  Hasura provides one, trying to be helpful, and because of the Postgres bug linked above the database doesn’t want the value. Hence we get an error message of the variety
+`"message": "cannot insert into column \"id\"",`
+            `"description": "Column \"id\" is an identity column defined as GENERATED ALWAYS."`
+This is a [bug being tracked by Hasura](https://github.com/hasura/graphql-engine/issues/4633). All this being said Aerie will require Postgres 14 and up so we absolve ourselves of having to track the issue.
 
 # System Requirements
 
@@ -52,6 +59,7 @@ general/gov/nasa/jpl/aerie/aerie-editor-release-0.8.tar.gz
 Name | Version
 --- | ---
 Docker | 19.X
+PostgreSQL | 14.X
 
 ## Supported Browsers
 
@@ -78,7 +86,9 @@ Service | Port
 --- | ---
 Merlin Server | 27183
 Aerie UI | 80
-Aerie Apollo | 27184
+Aerie Gateway | 9000
+Postgres | 5432
+Hasura | 8080
 
 # Administration
 
@@ -86,24 +96,9 @@ This product is using Docker containers to run the application. There are total 
 
 ## Configuration
 
-The `merlin` Docker image can be configured by mounting a JSON configuration file and providing the path to that file as a command-line argument to the container. For instance, if using Docker Compose and assuming the file is mounted at `/srv/config.json`, the line `command: /srv/config.json` can be added to the `merlin` container definition.
+The `merlin` Docker image can be configured by mounting a JSON configuration file and providing the path to that file as a command-line argument to the container.
+For instance, if using Docker Compose and assuming the file is mounted at `/srv/config.json`, the line `command: /srv/config.json` can be added to the `merlin` container definition.
 
-The default configuration (as of 2021-07-26) is given below as an example.
-```json
-{ "server":
-    { "port": 27183,
-      "logging": true,
-      "model-config": "/usr/src/app/mission_config.json" },
-  "store":
-    { "type": "mongo",
-      "uri": "mongodb://merlin_mongo:27020",
-      "database": "merlin",
-      "collections":
-        { "mission-models": "adaptations",
-          "plans": "plans",
-          "activities": "activities",
-          "results": "simulationResults" } } }
-```
 
 ## Environment Variables
 
@@ -117,11 +112,12 @@ The Aerie deployment configures the port numbers for each container via docker-c
 
 Aerie is orchestrated as a set of Docker containers. Each of the software components are packaged and run in an isolated docker container independently from one another. There exists seven docker containers:
 - Aerie UI: Hosts the web application and communicates with Aerie via the GraphQL Apollo Server.
-- Aerie Apollo: The GraphQL Apollo Server which functions as the Aerie API Gateway against which clients can submit GraphQL queries and mutations.
+- Aerie Gateway: Main API gateway for Aerie
 - Merlin Server: Handles all the logic and functionality for activity planning.
-- Merlin MongoDB: Holds the data for the Merlin server container.
+- Postgres: Holds the data for the Merlin server container.
+- Hasura: Serves the Aerie GraphQL API.
 
-The Merlin and Apollo servers communicate to each other via a REST API (internal to Aerie) with the ports specified in the docker-compose file. Any database containers (currently Merlin-mongo) are isolated to connect only with service containers internal to the application (Merlin server and UI server). Aerie databases are not accessible directly from outside the Aerie application. 
+Aerie database containers are isolated to connect only with service containers internal to the application (Merlin server, UI server, Aerie gateway server). Aerie databases are not accessible directly from outside the Aerie application. 
 
 ## NFS Deployment
 
@@ -139,8 +135,7 @@ Aerie supports the use of NFS ([Network File System](https://en.wikipedia.org/wi
 Clients may mount the shared directory by making use of a Docker volume:
 ```yaml
 volumes:
-  merlin_mongo_data:
-  adaptation_files:
+  mission_model_files:
   postgres_data:
   model_data:
     driver: local
@@ -159,12 +154,13 @@ volumes:
 
 # Mission Model Development
 Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
-* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib/0.8/
-* **merlin-framework** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework/0.8/
-* **merlin-framework-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-processor/0.8/
-* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit/0.8/
-* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk/0.8/
-* **merlin-driver** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-driver/0.8/
+* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib
+* **merlin-framework** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework
+* **merlin-framework-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-processor
+* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit
+* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk
+* **merlin-driver** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-driver
+* **parsing-tulities** at maven-libs-release-local/gov/nasa/jpl/aerie/parsin-utilities
 
 ## Software Requirements
 
@@ -172,7 +168,7 @@ Name | Version
 --- | ---
 *Node.js | 14.X LTS
 *NPM | 6.X
-*Open JDK | 16.X
+*Open JDK | 17.X
 
 *For build purposes only. Not needed for installing the application.
 

@@ -108,7 +108,7 @@ Every activity type has an associated "effect model" that describes how that act
 If an uncaught exception is thrown from an activity's effect model, the simulation will halt. No later activities will be performed, and simulation time will not proceed beyond the instant at which the exception occurred. As such, uncaught exceptions are essentially treated as fatal errors. We advise mission models to employ uncaught exceptions sparingly, as it deprives planners of information about the behavior of the spacecraft after the fault. (At least as of 2021-06-11, an uncaught exception will cause the simulation to abort without producing *any* results -- not even up to the point of failure.) On the other hand, uncaught exceptions may be useful to identify bugs in the mission model or situations that the mission model is not intended to simulate.
 
 **Actions:**
-An activity's effect model may wait for time to pass, spawn other activities, and affect spacecraft state. Spacecraft state is affected via the `Mission` model parameter, which depends on the details of the modeled mission systems. (See [Developing an Adaptation](https://github.com/NASA-AMMOS/aerie/wiki/Developing-an-Adaptation) for more on mission modeling.)
+An activity's effect model may wait for time to pass, spawn other activities, and affect spacecraft state. Spacecraft state is affected via the `Mission` model parameter, which depends on the details of the modeled mission systems. (See [Developing a Mission Model](https://github.com/NASA-AMMOS/aerie/wiki/Developing-a-Mission-Model) for more on mission modeling.)
 
 Actions related to the passage of simulation time are provided as static methods on the `merlin.framework.ModelActions` class:
 
