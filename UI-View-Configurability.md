@@ -166,49 +166,50 @@ interface Label {
 }
 ```
 
-Y-axes are specified in the row separately from layers so we can specify multi-way relationships between axes and layers. For example you could have many layers corresponding to a single axis.
+Y-axes are specified in the row separately from layers so we can specify multi-way relationships between axes and layers. For example you could have many layers corresponding to a single row axis.
 
-Here is the JSON for creating a row with two overlayed `resource` layers. The first layer shows only resources with the name `peel`, and uses the y-axis with ID `yAxis1`. The second layer shows only resources with the name `fruit`, and uses the y-axis with the ID `yAxis2`.
+Here is the JSON for creating a row with two overlaid `resource` layers. The first layer shows only resources with the name `peel`, and uses the y-axis with ID `1`. The second layer shows only resources with the name `fruit`, and uses the y-axis with the ID `2`.
 
 ```json
 {
-  "id": "row1",
+  "autoAdjustHeight": false,
+  "height": 100,
+  "horizontalGuides": [],
+  "id": 1,
   "layers": [
     {
       "chartType": "line",
-      "filter": {
-        "resource": {
-          "name": "peel"
-        }
-      },
-      "id": "layer1",
-      "type": "resource",
-      "yAxisId": "yAxis1"
+      "filter": { "resource": { "name": "peel" } },
+      "id": 1,
+      "lineColor": "#283593",
+      "lineWidth": 1,
+      "pointRadius": 2,
+      "yAxisId": 1
     },
     {
       "chartType": "line",
-      "filter": {
-        "resource": {
-          "name": "fruit"
-        }
-      },
-      "id": "layer2",
-      "type": "resource",
-      "yAxisId": "yAxis2"
+      "filter": { "resource": { "name": "fruit" } },
+      "id": 2,
+      "lineColor": "#ffcd69",
+      "lineWidth": 1,
+      "pointRadius": 2,
+      "yAxisId": 2
     }
   ],
   "yAxes": [
     {
-      "id": "yAxis1",
-      "label": {
-        "text": "peel"
-      }
+      "color": "#000000",
+      "id": 1,
+      "label": { "text": "peel" },
+      "scaleDomain": [0, 4],
+      "tickCount": 5
     },
     {
-      "id": "yAxis2",
-      "label": {
-        "text": "fruit"
-      }
+      "color": "#000000",
+      "id": 2,
+      "label": { "text": "fruit" },
+      "scaleDomain": [-10, 4],
+      "tickCount": 5
     }
   ]
 }
