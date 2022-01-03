@@ -23,9 +23,7 @@ docker-release-local/gov/nasa/jpl/aerie-editor/<release-X.X.X>
 
 ## Example Docker-Compose
 
-An example Docker Compose file is available for deployment. You can use [these instructions](https://github.com/NASA-AMMOS/aerie/blob/develop/docs/deployment.md#customer-deployment) to help you deploy.
-
-`general-develop/gov/nasa/jpl/aerie/aerie-docker-compose.tar.gz`
+An example [Docker Compose file](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment/docker-compose.yml) is available for deployment. 
 
 ## TARs
 
