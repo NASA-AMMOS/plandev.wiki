@@ -1,4 +1,3 @@
-
 * [Product Installation](#product-installation)
 * [System Requirements](#system-requirements)
 * [Administration](#administration)
@@ -8,7 +7,7 @@
 
 ## Installation Instructions
 
-Installation instructions are found in the Aerie repository [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/docs/deployment.md). If you have any questions or issues, don't hesitate to ask on [#mpsa-aerie-users](https://app.slack.com/client/T024LMMEZ/C0163E42UBF).
+Installation instructions are found in the Aerie repository [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment).
 
 ## Docker Containers
 
@@ -79,9 +78,11 @@ Display resolution | 2560-BY-1600, recommended
 Internet connection | High-Speed connection, at least 10MBPS
 
 ### AWS EC2 Instance Type
+
 The workload that can be submitted to Aerie is highly dependent on the computational complexity of the mission model being simulated. An [m4.large](https://aws.amazon.com/ec2/instance-types/) or greater EC2 instance will satisfy generic usage of Aerie with simple mission model. For missions that develop more complex mission models, operations such as performing simulation will benefit from the increased CPU of a [c4.xlarge](https://aws.amazon.com/ec2/instance-types/) or greater instance.
 
 ## TCP Port Requirements
+
 Service | Port
 --- | ---
 Merlin Server | 27183
