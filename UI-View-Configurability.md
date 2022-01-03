@@ -87,11 +87,13 @@ The `table` section allows you to view data as a table with columns and rows. Yo
 
 #### Timeline
 
-The timeline section allows you to specify visualizations of time-ordered data. To create a timeline section you need to specify `type: "timeline"`, a unique `id`, a `size`, a `title`, and a list of `rows`. Here is the interface of a timeline:
+The `timeline` section allows you to specify visualizations of time-ordered data. Here is the interface of a timeline:
 
 ```ts
-interface Timeline {
-  id: string;
+export interface Timeline {
+  id: number;
+  marginLeft: number;
+  marginRight: number;
   rows: Row[];
   verticalGuides: VerticalGuide[];
 }
