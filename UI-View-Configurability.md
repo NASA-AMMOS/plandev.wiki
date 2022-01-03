@@ -56,23 +56,22 @@ The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) s
 
 ```json
 {
-  "id": "section3",
+  "id": 0,
   "iframe": {
     "src": "https://www.chartjs.org/samples/latest/charts/line/basic.html"
   },
   "size": 100,
-  "title": "Line Chart",
   "type": "iframe"
 }
 ```
 
 #### Table
 
-The table section allows you to view data as a table with columns and rows. You can currently only create table sections for activity data. To create a table section you need to specify `type: "table"`, a unique `id`, a `size`, a `title`, and a `table` object. The table object specifies the columns you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table section:
+The `table` section allows you to view data as a table with columns and rows. You can currently only create table sections for activity data. The table object specifies the columns you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table section:
 
 ```json
 {
-  "id": "section2",
+  "id": 1,
   "size": 100,
   "table": {
     "columns": [
@@ -82,7 +81,6 @@ The table section allows you to view data as a table with columns and rows. You 
     ],
     "type": "activity"
   },
-  "title": "Activity Table",
   "type": "table"
 }
 ```
