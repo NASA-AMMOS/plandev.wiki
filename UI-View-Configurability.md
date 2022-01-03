@@ -102,29 +102,23 @@ export interface Timeline {
 To visualize data in a timeline you need to add row objects to the `rows` array. A row is a layered visualization of time-ordered data. Each layer of a row is specified as an object of the `layers` array. The interfaces for a `Row` and `Layer` are as follows:
 
 ```ts
-interface Row {
-  autoAdjustHeight?: boolean;
-  height?: number;
-  horizontalGuides?: HorizontalGuide[];
-  id: string;
+export interface Row {
+  autoAdjustHeight: boolean;
+  height: number;
+  horizontalGuides: HorizontalGuide[];
+  id: number;
   layers: Layer[];
-  yAxes?: Axis[];
+  yAxes: Axis[];
 }
 
-interface Layer {
+export interface Layer {
   chartType: 'activity' | 'line' | 'x-range';
-  color?: string;
-  filter?: {
-    activity?: {
-      type?: string;
-    };
-    resource?: {
-      name?: string;
-    };
+  filter: {
+    activity?: ActivityLayerFilter;
+    resource?: ResourceLayerFilter;
   };
-  id: string;
-  type: 'activity' | 'resource';
-  yAxisId?: string;
+  id: number;
+  yAxisId: number | null;
 }
 ```
 
