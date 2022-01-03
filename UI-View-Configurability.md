@@ -7,18 +7,18 @@ See the [UI view JSON schema specification](https://github.com/NASA-AMMOS/aerie-
 This is the main interface for the planning UI view.
 
 ```ts
-export type ViewMeta = {
+type ViewMeta = {
   owner: string;
   timeCreated: number;
   timeUpdated: number;
   version: string;
 };
 
-export type ViewPlan = {
+type ViewPlan = {
   sections: ViewPlanSection[];
 };
 
-export interface View {
+interface View {
   id: number;
   meta: ViewMeta;
   name: string;
@@ -31,7 +31,7 @@ export interface View {
 A planning UI view consists of a list of sections, and each `ViewPlanSection` has the following interface:
 
 ```ts
-export interface ViewPlanSection {
+interface ViewPlanSection {
   id: number;
   iframe?: {
     src: string;
@@ -90,7 +90,7 @@ The `table` section allows you to view data as a table with columns and rows. Yo
 The `timeline` section allows you to specify visualizations of time-ordered data. Here is the interface of a timeline:
 
 ```ts
-export interface Timeline {
+interface Timeline {
   id: number;
   marginLeft: number;
   marginRight: number;
@@ -102,7 +102,7 @@ export interface Timeline {
 To visualize data in a timeline you need to add row objects to the `rows` array. A row is a layered visualization of time-ordered data. Each layer of a row is specified as an object of the `layers` array. The interfaces for a `Row` and `Layer` are as follows:
 
 ```ts
-export interface Row {
+interface Row {
   autoAdjustHeight: boolean;
   height: number;
   horizontalGuides: HorizontalGuide[];
@@ -111,7 +111,7 @@ export interface Row {
   yAxes: Axis[];
 }
 
-export interface Layer {
+interface Layer {
   chartType: 'activity' | 'line' | 'x-range';
   filter: {
     activity?: ActivityLayerFilter;
@@ -148,11 +148,11 @@ For data that has y-values (for example resource data), you can specify a y-axis
 
 ```ts
 interface Axis {
-  id: string;
-  color?: string;
-  label?: Label;
-  scaleDomain?: number[];
-  tickCount?: number;
+  color: string;
+  id: number;
+  label: Label;
+  scaleDomain: (number | null)[];
+  tickCount: number | null;
 }
 
 interface Label {
