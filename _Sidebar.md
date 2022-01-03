@@ -20,7 +20,6 @@
   * [UI Configurability](https://github.com/NASA-AMMOS/aerie/wiki/UI-Configurability)
   * [Falcon Aerie Editor](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Editor-Falcon)
   * [User Guide Appendix](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide-Appendix)
-  * [FAQ](https://github.com/NASA-AMMOS/aerie/wiki/FAQ)
 
 ## [Product Guide](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide)
   * [Installation](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide#product-installation)
