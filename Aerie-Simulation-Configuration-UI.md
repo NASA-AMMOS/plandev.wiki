@@ -1,6 +1,4 @@
 The Aerie web application provides a graphical user interface to set and update simulation configuration arguments.
-This section will refer to the Aerie 0.10.0 release demo instance of the UI available at:
-https://aerie-staging.jpl.nasa.gov
 
 ## Using Web-App GUI
 
