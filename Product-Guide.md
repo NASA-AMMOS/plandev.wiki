@@ -119,40 +119,12 @@ Aerie is orchestrated as a set of Docker containers. Each of the software compon
 
 Aerie database containers are isolated to connect only with service containers internal to the application (Merlin server, UI server, Aerie gateway server). Aerie databases are not accessible directly from outside the Aerie application. 
 
-## NFS Deployment
+## Network File System Deployment
 
-The provided `docker-compose.yml` configuration deploys all Aerie components on the same physical machine.
-This is sufficient for small Aerie deployments, such as for mission model development, but any running simulations will compete for system resources, potentially degrading the entire system significantly.
-
-Other container deployment systems, like Kubernetes or AWS, can support containers deployed across multiple physical machines.
-However, simulations may require access to input files (such as SPICE kernels) that are managed by the Merlin API server.
-These files will need to be shared between physical machines.
-
-Aerie supports the use of NFS ([Network File System](https://en.wikipedia.org/wiki/Network_File_System)) to "seamlessly" share these files between multiple hosts. Below, we describe one way to deploy NFS using an additional docker-compose stack. This example is suitable for demonstration purposes, but a production deployment will vary depending on need and the environment -- we recommend consulting with an experienced system administrator for specifics.
-
-### NFS Clients
-
-Clients may mount the shared directory by making use of a Docker volume:
-```yaml
-volumes:
-  mission_model_files:
-  postgres_data:
-  model_data:
-    driver: local
-    driver_opts:
-      type: nfs4
-      o: addr=172.27.0.2,rw,noatime
-      device: ":/"
-```
-In this case, the IP (`172.27.0.2`) is the static IP of the NFS server.
-
-The volume may now be attached to an existing service's `volumes` list with:
-```yaml
-volumes:
-  - model_data:/usr/src/app/data
-```
+You can install and use a Network File System with Aerie. Please see the [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment/NFS.md) for complete instructions.
 
 # Mission Model Development
+
 Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
 * **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib
 * **merlin-framework** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework
@@ -166,8 +138,7 @@ Aerie provides four libraries that can be imported by a project from JPL Artifac
 
 Name | Version
 --- | ---
-*Node.js | 14.X LTS
-*NPM | 6.X
+*Node.js | 16.X LTS
 *Open JDK | 17.X
 
 *For build purposes only. Not needed for installing the application.
