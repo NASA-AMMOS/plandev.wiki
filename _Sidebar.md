@@ -17,7 +17,7 @@
   * [Aerie GraphQL API](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification)
   * [Planning UI](https://github.com/NASA-AMMOS/aerie/wiki/Planning-UI)
   * [Simulation Configuration UI](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Simulation-Configuration-UI)
-  * [UI Configurability](https://github.com/NASA-AMMOS/aerie/wiki/UI-Configurability)
+  * [UI View Configurability](https://github.com/NASA-AMMOS/aerie/wiki/UI-View-Configurability)
   * [Falcon Aerie Editor](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-Editor-Falcon)
 
 ## [Product Guide](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide)
