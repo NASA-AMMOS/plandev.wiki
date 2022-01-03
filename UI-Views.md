@@ -52,7 +52,7 @@ There are currently three types of supported sections: `iframe`, `table`, and `t
 
 #### Inline Frame (iframe)
 
-The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) section allows you to embed a custom HTML page inside of the section. To create an iframe section you need to specify `type: "iframe"`, a unique `id`, a `size`, a `title`, and an `iframe` object with a `src`. The `src` is a URL of the HTML page you are embedding in the section. Here is a basic example of specifying an iframe section:
+The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) section allows you to embed a custom HTML page inside of the section. The `src` property is a URL of the HTML page you are embedding in the section. Here is a basic example of specifying an iframe section:
 
 ```json
 {
