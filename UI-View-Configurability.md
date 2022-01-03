@@ -1,6 +1,6 @@
 Users can create custom planning views for different sub-systems (e.g. science, engineering, thermal, etc.), where only data (e.g. activities and resources) for those sub-systems are visualized. This is done through a mission-authored JSON file. The format of that file and how to update it is the subject of this document.
 
-See the [UI view JSON schema specification](https://github.com/NASA-AMMOS/aerie-gateway/blob/develop/schemas/view.json) for the complete set of view object properties and types.
+See the [UI view JSON schema specification](https://github.com/NASA-AMMOS/aerie-gateway/blob/develop/schemas/view.json) for the complete set of view object properties and types. For more concrete examples see the [JSON view objects](https://github.com/NASA-AMMOS/aerie/tree/develop/deployment/postgres-init-db/data/ui/views) included in the default Aerie deployment.
 
 ## View
 
