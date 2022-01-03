@@ -18,6 +18,19 @@ export type ViewPlan = {
   sections: ViewPlanSection[];
 };
 
+export interface View {
+  id: number;
+  meta: ViewMeta;
+  name: string;
+  plan: ViewPlan;
+}
+```
+
+## View Plan Sections
+
+A planning UI view consists of a list of sections, and each `ViewPlanSection` has the following interface:
+
+```ts
 export interface ViewPlanSection {
   id: number;
   iframe?: {
@@ -29,35 +42,6 @@ export interface ViewPlanSection {
     type: 'activity';
   };
   timeline?: Timeline;
-  type: 'iframe' | 'table' | 'timeline';
-}
-
-export interface View {
-  id: number;
-  meta: ViewMeta;
-  name: string;
-  plan: ViewPlan;
-}
-```
-
-## View Sections
-
-A planning UI view consists of a list of sections, and each `ViewSection` has the following interface:
-
-```ts
-interface ViewSection {
-  id: string;
-  iframe?: { // For type 'iframe'
-    src: string;
-  };
-  menu?: SectionMenuItem[];
-  size: number; // Size percentage of the section (0% - 100%)
-  table?: { // For type 'table'
-    columns: string[];
-    type: 'activity'; // Only 'activity' typed tables are allowed right now
-  };
-  timeline?: Timeline; // For type 'timeline'
-  title: string;
   type: 'iframe' | 'table' | 'timeline';
 }
 ```
