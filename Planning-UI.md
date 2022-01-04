@@ -1,6 +1,4 @@
 The Aerie planning web application provides a graphical user interface to create, view, update and delete mission model and plans.
-This section will refer to the Aerie 0.10.0 demo instance of the UI available at:
-https://aerie-staging.jpl.nasa.gov
 
 ## Uploading Mission Models
 
