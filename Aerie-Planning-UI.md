@@ -1,19 +1,16 @@
 The Aerie planning web application provides a graphical user interface to create, view, update and delete adaptations and plans. This section will refer to the demo instance of the UI available at:
 https://aerie-staging.jpl.nasa.gov
 
-## Uploading Adaptations
+## Uploading Mission Models
 
-Adaptations can be uploaded to Aerie via the UI. To navigate to the [adaptations page](https://aerie-staging.jpl.nasa.gov/#/adaptations), click  the `Adaptations` icon on the on the left navigation bar. Once an [adaptation JAR](https://github.com/NASA-AMMOS/aerie/wiki/Developing-an-Adaptation) is prepared, it can be uploaded to the adaptation service with a name, version, mission and owner. The name and version must match (in case and form) the name and version specified in the adaptation.
-
-For example, if the adaptation is defined in code as
-`@Adaptation(​​name=​"Banananation", v​ersion​="0.0.1")`, then the name field must be entered as `Banananation` and the version as `0.0.1`. Once the adaptation is uploaded it will be listed in the table shown in Figure 1. Adaptations can be deleted from this table using the context menu by right clicking on the adaptation.
+Mission models can be uploaded to Aerie via the UI. To navigate to the [models page](https://aerie-staging.jpl.nasa.gov/#/models), click  the `Models` icon on the on the left navigation bar. Once an [model JAR](https://github.com/NASA-AMMOS/aerie/wiki/Developing-an-Adaptation) is prepared, it can be uploaded with a name and version.
 
 ![](images/fig-2.png)
-*Figure 1: Upload adaptations, and view existing adaptations.*
+*Figure 1: Upload models, and view existing models.*
 
 ## Creating Plans
 
-To navigate to the [plans page](https://aerie-staging.jpl.nasa.gov/#/plans), click the `Plans` icon on the left navigation bar. Users can use the left panel to create new plans associated with any adaptation in the adaptation service. A `start` and `end` date has to be specified to create a plan.
+To navigate to the [plans page](https://aerie-staging.jpl.nasa.gov/#/plans), click the `Plans` icon on the left navigation bar. Users can use the left panel to create new plans associated with any previously uploaded model. A `start` and `end` date has to be specified to create a plan.
 Existing plans are listed in the table on the right. Use right click on the table to reveal a drop down menu to delete and view plans.
 
 ![](images/fig-3.png)
