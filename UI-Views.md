@@ -26,6 +26,24 @@ interface View {
 }
 ```
 
+For example, here is a JSON object that implements the `View` interface:
+
+```json
+{
+  "id": 0,
+  "meta": {
+    "owner": "system",
+    "timeCreated": 1615235211527,
+    "timeUpdated": 1615235211527,
+    "version": "0.10.0"
+  },
+  "name": "Example View",
+  "plan": {
+    "sections": []
+  }
+}
+```
+
 ## View Plan Sections
 
 A planning UI view consists of a list of sections, and each `ViewPlanSection` has the following interface:
