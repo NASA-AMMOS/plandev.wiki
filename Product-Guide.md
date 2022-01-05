@@ -7,43 +7,32 @@
 
 ## Installation Instructions
 
-Installation instructions are located in the Aerie repository [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment).
+Installation instructions are located in the Aerie repository [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment). There you can also find an example [docker-compose.yml](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment/docker-compose.yml) file.
 
-## Docker Containers
+## Docker Images
+
+### External
+
+```sh
+ghcr.io/nasa-ammos/aerie-gateway:latest
+ghcr.io/nasa-ammos/aerie-merlin:latest
+ghcr.io/nasa-ammos/aerie-scheduler:latest
+ghcr.io/nasa-ammos/aerie-ui:latest
+```
+
+### Internal
 
 Goto the [Artifactory Aerie Docker repository](https://artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are:
 
 ```
-docker-release-local/gov/nasa/jpl/aerie/merlin/<release-X.X.X>
-docker-release-local/gov/nasa/jpl/aerie-gateway/<release-X.X.X>
-docker-release-local/gov/nasa/jpl/aerie-ui/<release-X.X.X>
 docker-release-local/gov/nasa/jpl/aerie-code-server/<release-X.X.X>
 docker-release-local/gov/nasa/jpl/aerie-editor/<release-X.X.X>
-```
-
-## Example Docker-Compose
-
-An example [Docker Compose file](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment/docker-compose.yml) is available for deployment. 
-
-## TARs
-
-If you just want the Aerie JAR files you can find them at:
-
-```
-general/gov/nasa/jpl/aerie/aerie-<release-X.X.X>.tar.gz
-```
-
-The Aerie Editor (Falcon) can be found at:
-
-```
-general/gov/nasa/jpl/aerie/aerie-editor-<release-X.X.X>.tar.gz
 ```
 
 ## Known Issues
 
 1. When using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
-
-2. Hasura requires Postgres 14+
+1. Hasura requires Postgres 14+
 A known issue with [older versions of Postgres < 14](https://www.postgresql.org/message-id/fb37ce63-ca08-f55c-2e85-a95a679bf85a%402ndquadrant.com), interacts with Hasura to create the following. For fields absent in a query, Hasura passes the DEFAULT token into the generated SQL. For these older Postgres versions, when a database field that is defined as GENERATE ALWAYS, an SQL query cannot pass any token for the generated field. Yet  Hasura provides one, trying to be helpful, and because of the Postgres bug linked above the database doesn’t want the value. Hence we get an error message of the variety
 `"message": "cannot insert into column \"id\"",`
             `"description": "Column \"id\" is an identity column defined as GENERATED ALWAYS."`
