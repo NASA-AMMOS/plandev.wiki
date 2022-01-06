@@ -25,7 +25,7 @@ Merlin has chosen to pursue the second extreme on principle, utilizing the autho
 
 ## So what _is_ the interface?
 
-The Merlin interface must be minimal, to allow the authoring language to take center stage, while complete, to allow modeling knowledge to be transferred out of the mission model. A minimal interface can always be built upon in the authoring language to provide more natural ergonomics. To that end, there are three primary landmarks in the Merlin mission modeling interface.
+The Merlin interface must be minimal, to allow the authoring language to take center stage, while complete, to allow modeling knowledge to be transferred out of the mission model. A minimal interface can always be built upon the authoring language to provide more natural ergonomics. To that end, there are three primary landmarks in the Merlin mission modeling interface.
 
 * **Cells** allow a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
 * **Resources** allow a mission model to express the **time-dependent evolution** of quantities of interest to the mission.
