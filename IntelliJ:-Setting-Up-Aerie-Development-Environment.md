@@ -90,9 +90,9 @@ banananation
     Open “Project Structure”, select banananation in the middle column.
     Click on the “Dependencies” Tab and click on the “+” near the bottom.
     Select “Jars and Directories…”
-    Go to “Path-to-Aerie”/aerie/third-party/banananation/core and click “Open”
+    Go to “Path-to-Aerie”/aerie/examples/banananation/core and click “Open”
     Select “Jars and Directories…”
-    Go to “Path-to-Aerie”/aerie/third-party/banananation/test and click “Open”
+    Go to “Path-to-Aerie”/aerie/examples/banananation/test and click “Open”
     Select “Jars and Directories…” again
     Go to “Path-to-Aerie”/aerie/third-party and click “Open”
     Select “Module Dependency…”

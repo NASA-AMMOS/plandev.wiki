@@ -34,7 +34,7 @@ As long as a value mapper has been provided for a `Configuration` object (for ex
 To support a default configuration the mission model must define a forgiving configuration value mapper.
 Using the `banananation` example, `ConfigurationValueMapper` interprets an empty configuration (`SerializedValue.of(Map.of())`) as a default configuration.
 This value mapper also allows for the `initialDataPath` configuration parameter to be omitted in place of a default.
-A relevant excerpt from `banananation/src/main/java/gov/nasa/jpl/aerie/banananation/ConfigurationValueMapper.java`:
+A relevant excerpt from `examples/banananation/src/main/java/gov/nasa/jpl/aerie/banananation/ConfigurationValueMapper.java`:
 ```java
   @Override
   public Result<Configuration, String> deserializeValue(final SerializedValue serializedValue) {

@@ -5,7 +5,7 @@ A mission model defines the behavior of any measurable mission resources, and a 
 A mission model must contain, at the very least, a `package-info.java` containing annotations that describe the highest-level features of the mission model. For example:
 
 ```java
-// banananation/package-info.java
+// examples/banananation/package-info.java
 @MissionModel(model = Mission.class)
 @WithActivityType(BiteBananaActivity.class)
 @WithActivityType(PeelBananaActivity.class)
@@ -31,7 +31,7 @@ The `@WithMappers` annotation informs the annotation processor of a set of seria
 The top-level mission model is responsible for defining all of the mission resources and their behavior when affected by activities. Of course, the top-level model may delegate to smaller, more focused models based on the needs of the mission. The top-level model is received by activities, however, so it must make accessible any resources or methods to be used therein.
 
 ```java
-// banananation/Mission.java
+// examples/banananation/Mission.java
 public class Mission {
   public final AdditiveRegister fruit = AdditiveRegister.create(4.0);
   public final AdditiveRegister peel = AdditiveRegister.create(4.0);
@@ -53,7 +53,7 @@ A model may also express autonomous behaviors, where a discrete change occurs in
 An **activity type** defines a simulated behavior that may be invoked by a planner, separate from the autonomous behavior of the mission model itself. Activity types may define **parameters**, which are filled with **arguments** by a planner and provided to the activity upon execution. Activity types may also define **validations** for the purpose of informing a planner when the parameters they have provided may be problematic.
 
 ```java
-// banananation/activities/PeelBananaActivity.java
+// examples/banananation/activities/PeelBananaActivity.java
 @ActivityType("PeelBanana")
 public final class PeelBananaActivity {
   private static final double MASHED_BANANA_AMOUNT = 1.0;
