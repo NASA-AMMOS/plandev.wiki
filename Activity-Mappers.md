@@ -151,11 +151,10 @@ are not trivially resolved to a single value mapper due to the type constraints 
 
 When working with a `ValueMapper` it is inevitable that you will come across the `SerializedValue` type. This is the type we use for serializing all values that need serialization, such as activity parameters and resource values. In crafting a value mapper, you will have to both create a `SerializedValue` and parse one.
 
-Constructing a `SerializedValue` tends to be more straightforward, because there are no questions about the structure of the value you are starting with. For basic types, you need only call
-```SerializedValue.of(value)```
+Constructing a `SerializedValue` tends to be more straightforward, because there are no questions about the structure of the value you are starting with. For basic types, you need only call `SerializedValue.of(value)`
 and the `SerializedValue` class will handle the rest. This can be done for values of the following types: `long`, `double`, `String`, `boolean`. Note that integers and floats can be represented by `long` and `double` respectively. For more complex types, you can also provide a `List<SerializedValue>` or `Map<String, SerializedValue>` to `SerializedValue.of()`. It is clear that these can be used to serialize lists and maps themselves, but arbitrarily complex structures can be serialized in this way. Consider the following examples:
 
-```
+```java
 int exInt = 5;
 SerializedValue serializedInt = SerializedValue.of(exInt);
 
@@ -206,7 +205,7 @@ The first 3 examples here are straightforward mappings from their java type to t
 
 Below is an example of an Activity Type and its Activity mapper for reference:
 
-#### Activity Type
+### Activity Type
 ```java
 @ActivityType("foo")
 public final class FooActivity {
@@ -238,7 +237,31 @@ public final class FooActivity {
 
 ## Generated Activity Mapper Example
 ```java
-public final class FooActivityMapper implements ActivityMapper<FooActivity> {
+package gov.nasa.jpl.aerie.foomissionmodel.generated.activities;
+
+import gov.nasa.jpl.aerie.contrib.serialization.mappers.NullableValueMapper;
+import gov.nasa.jpl.aerie.contrib.serialization.rulesets.BasicValueMappers;
+import gov.nasa.jpl.aerie.foomissionmodel.Mission;
+import gov.nasa.jpl.aerie.foomissionmodel.activities.FooActivity;
+import gov.nasa.jpl.aerie.foomissionmodel.mappers.FooValueMappers;
+import gov.nasa.jpl.aerie.merlin.framework.ModelActions;
+import gov.nasa.jpl.aerie.merlin.framework.RootModel;
+import gov.nasa.jpl.aerie.merlin.framework.ValueMapper;
+import gov.nasa.jpl.aerie.merlin.protocol.model.Task;
+import gov.nasa.jpl.aerie.merlin.protocol.model.TaskSpecType;
+import gov.nasa.jpl.aerie.merlin.protocol.types.MissingArgumentException;
+import gov.nasa.jpl.aerie.merlin.protocol.types.Parameter;
+import gov.nasa.jpl.aerie.merlin.protocol.types.SerializedValue;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import javax.annotation.processing.Generated;
+import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
+
+@Generated("gov.nasa.jpl.aerie.merlin.processor.MissionModelProcessor")
+public final class FooActivityMapper implements TaskSpecType<RootModel<Mission>, FooActivity> {
   private final ValueMapper<Integer> mapper_x;
 
   private final ValueMapper<String> mapper_y;
@@ -265,11 +288,16 @@ public final class FooActivityMapper implements ActivityMapper<FooActivity> {
   }
 
   @Override
-  public Map<String, ValueSchema> getParameters() {
-    final var parameters = new HashMap<String, ValueSchema>();
-    parameters.put("x", this.mapper_x.getValueSchema());
-    parameters.put("y", this.mapper_y.getValueSchema());
-    parameters.put("vecs", this.mapper_vecs.getValueSchema());
+  public List<String> getRequiredParameters() {
+    return List.of();
+  }
+
+  @Override
+  public ArrayList<Parameter> getParameters() {
+    final var parameters = new ArrayList<Parameter>();
+    parameters.add(new Parameter("x", this.mapper_x.getValueSchema()));
+    parameters.add(new Parameter("y", this.mapper_y.getValueSchema()));
+    parameters.add(new Parameter("vecs", this.mapper_vecs.getValueSchema()));
     return parameters;
   }
 
@@ -283,36 +311,34 @@ public final class FooActivityMapper implements ActivityMapper<FooActivity> {
   }
 
   @Override
-  public FooActivity instantiateDefault() {
-    return new FooActivity();
-  }
-
-  @Override
   public FooActivity instantiate(final Map<String, SerializedValue> arguments) throws
       TaskSpecType.UnconstructableTaskSpecException {
-    final var activity = new FooActivity();
+    final var template = new FooActivity();
+    Optional<Integer> x = Optional.ofNullable(template.x);
+    Optional<String> y = Optional.ofNullable(template.y);
+    Optional<List<Vector3D>> vecs = Optional.ofNullable(template.vecs);
+
     for (final var entry : arguments.entrySet()) {
       switch (entry.getKey()) {
         case "x":
-          activity.x = this.mapper_x
-              .deserializeValue(entry.getValue())
-              .getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
+          template.x = this.mapper_x.deserializeValue(entry.getValue()).getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
           break;
         case "y":
-          activity.y = this.mapper_y
-              .deserializeValue(entry.getValue())
-              .getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
+          template.y = this.mapper_y.deserializeValue(entry.getValue()).getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
           break;
         case "vecs":
-          activity.vecs = this.mapper_vecs
-              .deserializeValue(entry.getValue())
-              .getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
+          template.vecs = this.mapper_vecs.deserializeValue(entry.getValue()).getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
           break;
         default:
           throw new TaskSpecType.UnconstructableTaskSpecException();
       }
     }
-    return activity;
+
+    if (!x.isPresent()) throw new MissingArgumentException("activity", "foo", "x", this.mapper_x.getValueSchema());
+    if (!y.isPresent()) throw new MissingArgumentException("activity", "foo", "y", this.mapper_y.getValueSchema());
+    if (!vecs.isPresent()) throw new MissingArgumentException("activity", "foo", "vecs", this.mapper_vecs.getValueSchema());
+
+    return template;
   }
 
   @Override
@@ -321,6 +347,11 @@ public final class FooActivityMapper implements ActivityMapper<FooActivity> {
     if (!activity.validateX()) failures.add("x cannot be exactly 99");
     if (!activity.validateY()) failures.add("y cannot be 'bad'");
     return failures;
+  }
+
+  @Override
+  public Task createTask(final RootModel<Mission> model, final FooActivity activity) {
+    return ModelActions.threaded(() -> activity.run(model.model())).create(model.executor());
   }
 }
 ```
