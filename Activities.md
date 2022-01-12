@@ -32,62 +32,13 @@ These metadata tags are placed in a JavaDocs style comment block above the Activ
 These tags are processed, at compile time, by the annotation processor to create documentation for the Activity types that are described in the mission model.
 
 ## Activity Parameters
-Activity parameters provide the ability to modulate the behavior of an activity instance's effect model. Aside from determinining the effects of the activity, these parameters can be used to determine its duration, decomposition into children activities and expansion into commands.
+Activity parameters provide the ability to modulate the behavior of an activity instance's effect model.
+Aside from determinining the effects of the activity, these parameters can be used to determine its duration, decomposition into children activities and expansion into commands.
 
-```java
-/**
- * The bus power consumed by the instrument while it is turned on measured in Watts
- */
-@Parameter
-public double instrumentPower_W = 100.0;
-```
-
-The Merlin annotation processor is used to extract and generate serialization code for parameters of activity types. The annotation processor also allows authors of a mission model to create mission-specific parameter types, ensuring that they will be recognized by the Merlin framework. For more information on mission-specific parameter types, see [Value Mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#value-mappers).
-
-For models written in Java 16 and above, activity type parameters may be alternatively defined by using Record classes. Record classes are a special type of class intended to provide implicit functionality for classes and reduce verbosity in class definitions. For more information on records in Java 16+, see [Java Record Classes](https://docs.oracle.com/en/java/javase/16/language/records.html). 
-
-To define parameters in Java record classes, simply declare their name and type in the header for the record class. 
-
-```java
-@ActivityType("RotateCamera")
-public final record RotateCameraActivity(float degrees, boolean clockwise) { ... }
-```
-
-For any activity types not declared using records, each of the parameters will be inferred as having a default value. In this sense, these parameters are all optional, such that a planner instantiating a given activity is not required to provide non-default values for these parameters. This can be demonstrated in the prior example, where `instrumentPower_W` is given a default value of `100.0`.
-
-In record-style definitions, activities can have parameters which are either all required to be given a non-default value by the planner/user, or all optional such that they have a default value. 
-
-To provide an activity definition with default values for **all** of its parameters, provide a factory method that returns a default instance of the activity type. While the method name for this default factory can take any name, the method should be annotated with `@Template`.
-
-```java
-@ActivityType("RotateCamera")
-public final record RotateCameraActivity(float degrees, boolean clockwise) { 
-    public static @Template RotateCameraActivity defaults() {
-        return new RotateCameraActivity(30.0, true);
-    }
-}
-```
-
-To provide an activity definition with default values for **some** of its parameters, provide a nested class with fields representing the type, name, and default value of the desired default parameters. While the name for this nested class can take any name, the class should be annotated with `@WithDefaults`.
-
-```java
-@ActivityType("CapturePhoto")
-public final record CapturePhotoActivity(int pixelWidth, int pixelHeight, double dlRate) {
-    public static @WithDefaults final class Defaults {
-        public static double dlRate = 3200.0;
-    }
-}
-```
-
-To define an activity type as having all required parameters (with no defaults), simply do not provide any template or factory methods. An activity defintion without such a method will be inferred as only having non-default parameters that must be provided by the planner/user.
-
-```java
-@ActivityType("TurnInstrumentOff")
-public final record TurnInstrumentOffActivity(boolean resetState) {
-    //No Default set by the modeler
-    //The parameter resetState MUST be provided by the user
-}
-```
+The Merlin annotation processor is used to extract and generate serialization code for parameters of activity types.
+The annotation processor also allows authors of a mission model to create mission-specific parameter types, ensuring that they will be recognized by the Merlin framework.
+See [Declaring Parameters](https://github.com/NASA-AMMOS/aerie/wiki/Declaring-Parameters) for a thorough explanation of all possible styles of parameter declarations.
+For more information on mission-specific parameter types, see [Value Mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#value-mappers).
 
 ## Validations 
 An activity instance can be validated by providing one or more methods annotated by `@Validation`.
