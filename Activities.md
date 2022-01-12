@@ -1,4 +1,4 @@
-The mission system's behavior is modeled as a series of activities that emit discrete events. These events are manifested by the real mission system as the schedule of tasks of ground based assets and a spacecraft's onboard sequences, commands, or flight software. Activities in Merlin are entities whose role is to emit stimuli (events) to which the mission model reacts. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen".
+An activity is a modeled unit of mission system behavior to be utilized for simulations during planning. Activities emit events which can various effects on modeled resources, and can be modulated through input parameters. Activities can represent any part of the mission system behavior such as the availability of ground assets, or the execution of commands by the flight software or the instruments. In other words, activities in Merlin are entities whose role is to emit stimuli (events) to which the mission model reacts. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen".
 
 An activity type is a prototype for activity instances to be executed in a simulation. Activity types are defined by java classes that provide an `EffectModel` to Merlin, along with a set of parameters. Each activity type exists in its own .java file, though activity types can be organized into hierarchical packages, for example as `gov.nasa.jpl.europa.clipper.gnc.TCMActivity`
 
@@ -32,7 +32,7 @@ These metadata tags are placed in a JavaDocs style comment block above the Activ
 These tags are processed, at compile time, by the annotation processor to create documentation for the Activity types that are described in the mission model.
 
 ## Activity Parameters
-Activity parameters provide the ability to tailor the behavior of an activity instance's effect model without changing the activity type. These parameters can be used to determine the effects of the activity, as well as its duration, decomposition and expansion into commands.
+Activity parameters provide the ability to modulate the behavior of an activity instance's effect model without changing the activity type. These parameters can be used to determine the effects of the activity, as well as its duration, decomposition and expansion into commands.
 
 ```java
 /**
