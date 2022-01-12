@@ -115,14 +115,14 @@ You can install and use a Network File System with Aerie. Please see the [deploy
 
 # Mission Model Development
 
-Aerie provides four libraries that can be imported by a project from JPL Artifactory. They are,
+Aerie provides seven libraries that can be imported by a project from JPL Artifactory. They are:
 * **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib
 * **merlin-framework** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework
 * **merlin-framework-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-processor
 * **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit
 * **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk
 * **merlin-driver** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-driver
-* **parsing-tulities** at maven-libs-release-local/gov/nasa/jpl/aerie/parsin-utilities
+* **parsing-utilities** at maven-libs-release-local/gov/nasa/jpl/aerie/parsin-utilities
 
 ## Software Requirements
 
