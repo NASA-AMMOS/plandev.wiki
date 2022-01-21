@@ -280,3 +280,56 @@ mutation {
   }
 }
 ```
+
+#### Query for activity effective arguments
+
+The `getActivityEffectiveArguments` query returns a set of effective arguments given a set of required (and overridden) arguments.
+
+```graphql
+query TestGetActivityEffectiveArguments {
+  getActivityEffectiveArguments(missionModelId: 1, activityTypeName: "BakeBananaBread", activityArguments: {tbSugar: 1, glutenFree: false}) {
+    success
+    errors
+    arguments
+  }
+}
+```
+Resulting in:
+```json
+{
+  "data": {
+    "getActivityEffectiveArguments": {
+      "success": true,
+      "arguments": {
+        "temperature": 350,
+        "tbSugar": 1,
+        "glutenFree": false
+      }
+    }
+  }
+}
+```
+
+When a required argument is not provided, the returned JSON will indicate which argument is missing. For example:
+```graphql
+query TestGetActivityEffectiveArguments {
+  getActivityEffectiveArguments(missionModelId: 1, activityTypeName: "BakeBananaBread", activityArguments: {tbSugar: 1}) {
+    success
+    errors
+    arguments
+  }
+}
+```
+Resulting in:
+```json
+{
+  "data": {
+    "getActivityEffectiveArguments": {
+      "success": false,
+      "errors": [
+        "Required argument for activity \"BakeBananaBread\" not provided by plan: \"glutenFree\" of type ValueSchema.BOOLEAN"
+      ]
+    }
+  }
+}
+```
