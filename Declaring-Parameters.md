@@ -127,7 +127,6 @@ public record ThrowBananaActivity(double speed) {
 ```
 
 In the above example `ThrowBananaActivity` is a `record` type with one constructor parameter, `speed`.
-Every `record` constructor parameter 
 
 #### See Also
 
