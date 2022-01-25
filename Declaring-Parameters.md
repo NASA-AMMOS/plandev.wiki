@@ -109,7 +109,8 @@ This annotation must be attached to a `public static` constructor method.
 @ActivityType("ThrowBanana")
 public record ThrowBananaActivity(double speed) {
 
-  public static @Template ThrowBananaActivity defaults() {
+  @Template
+  public static ThrowBananaActivity defaults() {
     return new ThrowBananaActivity(1.0);
   }
 
@@ -152,7 +153,8 @@ This allows the mission modeler to selectively choose which parameters must be s
 ```java
 public record Configuration(Integer a, Double b, String c) {
 
-  public static @WithDefaults final class Defaults {
+  @WithDefaults
+  public static final class Defaults {
     public static Integer a = 42;
     public static String c = "JPL";
   }
