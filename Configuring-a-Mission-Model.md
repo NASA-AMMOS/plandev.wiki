@@ -26,9 +26,8 @@ public Mission(final Registrar registrar, final Configuration config) {
 ### Configuration
 
 A configuration class should be defined with the same parameter annotations as activities.
-See [Declaring Parameters](https://github.com/NASA-AMMOS/aerie/wiki/Declaring-Parameters) for a thorough explanation of all possible styles of parameter declarations.
+See [Declaring Parameters](https://github.com/NASA-AMMOS/aerie/wiki/Declaring-Parameters) for a thorough explanation of all possible styles of `@Export` parameter declaration and validation.
 
-See [Activity Parameters](https://github.com/NASA-AMMOS/aerie/wiki/Activities#activity-parameters) for a more detailed explanation of these `@Export` annotations.
 Similarly to activities, the Merlin annotation processor will take care of all serialization/deserialization of the configuration object.
 The Merlin annotation processor will generate a configuration mapper for the configuration defined within `@WithConfiguration()`.
 

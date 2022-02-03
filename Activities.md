@@ -41,18 +41,8 @@ See [Declaring Parameters](https://github.com/NASA-AMMOS/aerie/wiki/Declaring-Pa
 For more information on mission-specific parameter types, see [Value Mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#value-mappers).
 
 ## Validations 
-An activity instance can be validated by providing one or more methods annotated by `@Validation`.
-The annotation message specifies the message to present to a planner when the validation fails. For example:
 
-```java
-@Validation("instrument power must be between 0.0 and 1000.0")
-public boolean validateInstrumentPower() {
-  return (instrumentPower_W >= 0.0) && (instrumentPower_W <= 1000.0);
-}
-```
-
-The Merlin annotation processor identifies these methods and arranges for them to be invoked whenever the planner instantiates an activity.
-A message will be provided to the planner for each failing validation, so the order of validation methods does not matter.
+See [Declaring Parameters](https://github.com/NASA-AMMOS/aerie/wiki/Declaring-Parameters) for a thorough explanation of parameter validation.
 
 ## Activity Effect Model
 Every activity type has an associated "effect model" that describes how that activity impacts mission resources. An effect model is a method on the activity type class annotated with `@EffectModel`; there can only be one such method, and by convention it is named `run` that accepts the top-level `Mission` model as a parameter. This method is invoked when the activity begins, paused when the activity waits a period of time, and resumes when that period of time passes. The activity's computed duration will be measured from the instant this method is entered, and extends either until the method returns or until all spawned children of the activity have completed -- whichever is longer.
