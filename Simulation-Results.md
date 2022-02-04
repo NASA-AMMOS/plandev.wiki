@@ -8,7 +8,7 @@ There are currently two types of resource profiles, which each explain how to in
 > Note: Currently, **resource samples** are a part of simulation results, but we are planning to deprecate them in favor of resource profiles. 
 
 ## Simulated Activities
-
+These are records of completed activity instances. They include not only the activities that were part of the plan, but also their child activities (see [decomposition](https://github.com/NASA-AMMOS/aerie/wiki/Activities#a-note-about-decomposition)).
 
 ## Unfinished Activities
 
