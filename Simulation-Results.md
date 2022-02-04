@@ -28,6 +28,8 @@ The **directiveId** will be populated if this activity itself was placed by the 
 
 The **computedAttributes** of an activity is a piece of information logged by the effect model upon termination of the activity.
 
+The schema for the computed attributes can be found by querying the Activity Type, which is not included in simulation results. If the activity type does not define a computed attributes schema, the default value for computed attributes is `VOID`. 
+
 ## Unfinished Activities
 
 Some activities may not terminate within the time limit of the simulation. The types and inputs to the activities will be listed here. Unfinished activities will not have computed attributes, since those are provided upon termination of an activity.
