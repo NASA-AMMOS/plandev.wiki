@@ -30,4 +30,8 @@ The **computedAttributes** of an activity is a piece of information logged by th
 
 ## Unfinished Activities
 
+Some activities may not terminate within the time limit of the simulation. The types and inputs to the activities will be listed here. Unfinished activities will not have computed attributes, since those are provided upon termination of an activity.
+
 ## Events
+
+Every change to the simulation is recorded in an event. Some of these events can be exported as part of simulation results, at the discretion of the mission model.
