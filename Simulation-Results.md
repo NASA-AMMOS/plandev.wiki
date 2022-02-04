@@ -10,6 +10,24 @@ There are currently two types of resource profiles, which each explain how to in
 ## Simulated Activities
 These are records of completed activity instances. They include not only the activities that were part of the plan, but also their child activities (see [decomposition](https://github.com/NASA-AMMOS/aerie/wiki/Activities#a-note-about-decomposition)).
 
+The **type** of a simulated activity is a string referring to the `ActivityType` of this activity instance.
+
+The **arguments** is a map of strings to serialized values representing the arguments that were supplied to this activity instance. These arguments can come from the planner, or, in the case of child activities, from the parent activity.
+
+The **start** instant represents the time at which this activity started. This time may have been set by the planner, or, in the case of child activities, it may have been determined by the logic in the parent's effect model.
+
+The **duration** of an activity is the time that elapsed between the start of an activity and the end of that activity. Note that an activity is not considered to be terminated until all of its children have also terminated.
+
+The **parentId** of an activity in the case of a child activity refers to the id of the parent activity. In the case of an activity created by a planner, this field will be `null`.
+
+The **childIds** is a list of ids of the children of this activity. This list will be empty if this activity has not spawned any children.
+
+The **directiveId** will be populated if this activity itself was placed by the planner. It will be empty if it was a child activity.
+
+> Note: `directiveId` and `parentId` are related concepts - if one is present, the other is absent, and vice versa.
+
+The **computedAttributes** of an activity is a piece of information logged by the effect model upon termination of the activity.
+
 ## Unfinished Activities
 
 ## Events
