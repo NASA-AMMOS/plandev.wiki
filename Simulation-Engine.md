@@ -128,32 +128,33 @@ You can extend this ad nauseum - these trees can get arbitrarily deep.
 Event Graphs
 Over the past several sections, we’ve explored some shapes that simulation events may take, and we’ve arrived at a branching structure that lets us track which events occur concurrently, and which events occur sequentially. This structure is tree-like in nature, though as we’ve observed there can be multiple parallel branches from the very beginning, so it’s more of like a forest. These edges are directed, since the direction of time matters. Thus, we can think about events occurring at a single timestamp as a directed forest:
 
+[[images/sim-engine/image8.png]]
 
 We can artificially join the roots of the trees to unite them into one structure:
 
-
+[[images/sim-engine/image2.png]]
 
 Let’s introduce a little bit of notation: these “artificial nodes” which exist only to provide structure can be labeled. Let’s use a “C” to mark concurrently nodes whose children occur in parallel, and “S” to mark sequentially nodes whose children occur in sequence. The above tree can be rewritten like this:
+
+[[images/sim-engine/image15.png]]
 
 Take a moment to convince yourself that this tree is equivalent to the forest above. We’re going to be using this representation for the rest of this section.
 
 Now, let’s use this new representation to label each event with its position in the tree. Our numbering scheme is as follows: for all children of a particular node, use the parent node’s label as a prefix, and as a suffix number each child from left to right.
 
-
-
+[[images/sim-engine/image6.png]]
 
 Having labeled all of our events with their place in the tree, we don’t need the artificial nodes any more. Actually we don’t need any structure at all! All the structure is encoded in the label.
 
-
+[[images/sim-engine/image9.png]]
 
 We can recover the original structure from these labels by repeatedly grouping by prefix and alternating between sequential and concurrent layers.
 
-
+[[images/sim-engine/image10.png]]
 
 Not only can we recover the structure of the whole tree, but we can determine the relationships between any set of events. This is powerful, since it lets us look at parts of the simulation at a time. You can imagine filtering events by type, or even selecting all events that occur between two events.
 
 Selecting all events between two events would involve
 
-
-
+[[images/sim-engine/image14.png]]
 
