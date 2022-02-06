@@ -47,7 +47,7 @@ A schedule is a set of activities, each of which has a start time. This time is 
 
 In this document, we are representing a schedule as rectangles spaced out on a horizontal line. The rectangles are meant to represent activities, and the space between them is meant to represent time passing. Note that the duration of activities (i.e. the width of the rectangles) is not relevant to this present discussion.
 
-
+[[images/sim-engine/image5.png]]
 
 
 The only way that activities can affect simulation state is by emitting events. The information contained in events is entirely model-specific - the simulation engine merely stores these events and provides access to them when the simulation state related to a particular event type is queried.
@@ -59,6 +59,8 @@ So far, it appears that a timeline could be represented simply as a set of event
 Activities can happen at the same time
 Imagine we create a schedule in which two activities start at the same time. Which event should come first in the timeline? We want it to be clear to future observers that these events happened in parallel.
 
+[[images/sim-engine/image12.png]]
+
 Still, we can represent this scenario as a set of events and timestamps - the observer can assume that all events that happen at the same timestamp happened in parallel. Let’s look at a scenario in which this representation would lose important information about the simulation.
 Activities can emit events immediately after other events
 Let’s add an orange activity that waits for a blue event, and then emits an orange event.
@@ -69,6 +71,7 @@ The orange activity is immediately unpaused, after which it emits an orange even
 
 It is important to note that no real time passes between the blue and orange events - they are emitted during the same timestamp.
 
+[[images/sim-engine/image13.png]]
 
 It is important to an observer which event happened first. Perhaps the orange event is related to the same piece of simulation state as the blue event - that state would appear differently to a future observer if the order of the events were to be reversed, or if they were to be treated as happening in parallel.
 
@@ -88,42 +91,39 @@ The blue activity emits a blue event
 
 The green event occurs strictly before the blue event, although both occur at the same timestamp.
 
-
-
-
+[[images/sim-engine/image7.png]]
 
 Now, let’s tweak the definition of the green activity: what if we reversed the order of spawn and emit, so that the green activity first spawns the blue activity, then emits the green event?
 
-We start the green activity
-The green activity spawns a blue activity
-The green activity emits a green event and the blue activity emits a blue event
+- We start the green activity
+- The green activity spawns a blue activity
+- The green activity emits a green event and the blue activity emits a blue event
 
 In this scenario, there is no way to know whether the green event or the blue event comes first, because the parent and child activity are occurring in parallel.
+
+[[images/sim-engine/image1.png]]
 
 Now, let’s combine the last two possibilities and show a scenario where events are emitted both before and after a spawn. The purple activity emits a purple event, then spawns a green activity.
 
 We start the purple activity
-The purple activity emits a purple event
-The purple activity spawns a green activity
-The green activity spawns a blue activity
-The green activity emits a green event and the blue activity emits a blue event
+- The purple activity emits a purple event
+- The purple activity spawns a green activity
+- The green activity spawns a blue activity
+- The green activity emits a green event and the blue activity emits a blue event
 
 As we’ve seen before, the event emitted before the spawn occurs before events emitted after the spawn. The two events that occur after all the spawns occur in parallel. We draw lines from the purple event to the blue and green events to represent this branching structure.
 
+[[images/sim-engine/image4.png]]
+
 What does this branching structure mean for the state of the simulation? An activity that occurs at a future timestamp would see that both green and blue occurred in parallel. The big question is: immediately after emitting the blue event, does the blue activity see the green event?
 
-
-
-
+[[images/sim-engine/image11.png]]
 
 During one timestep, activities obey transactional semantics. This means that two activities executing in parallel are unaffected by each other's events until they both yield.
 
-
-
 You can extend this ad nauseum - these trees can get arbitrarily deep.
 
-
-
+[[images/sim-engine/image3.png]]
 
 Event Graphs
 Over the past several sections, we’ve explored some shapes that simulation events may take, and we’ve arrived at a branching structure that lets us track which events occur concurrently, and which events occur sequentially. This structure is tree-like in nature, though as we’ve observed there can be multiple parallel branches from the very beginning, so it’s more of like a forest. These edges are directed, since the direction of time matters. Thus, we can think about events occurring at a single timestamp as a directed forest:
