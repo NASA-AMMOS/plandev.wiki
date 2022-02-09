@@ -1,3 +1,11 @@
+* [Activity Annotation](#activity-annotation)
+* [Activity Metadata](#activity-metadata)
+* [Activity Parameters](#activity-parameters)
+* [Validations](#validations)
+* [Activity Effect Model](#activity-effect-model)
+** [A Note about Decomposition](#-note-about-decomposition)
+* [Computed Attributes](#computed-attributes)
+
 An activity is a modeled unit of mission system behavior to be utilized for simulations during planning. Activities emit events which can have various effects on modeled resources, and these effects can be modulated through input parameters. Activities can represent any part of the mission system behavior such as the availability of ground assets, or the execution of commands by the flight software or the instruments. In other words, activities in Merlin are entities whose role is to emit stimuli (events) to which the mission model reacts. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen".
 
 An activity type is a prototype for activity instances to be executed in a simulation. Activity types are defined by java classes that provide an `EffectModel` method to Merlin, along with a set of parameters. Each activity type exists in its own .java file, though activity types can be organized into hierarchical packages, for example as `gov.nasa.jpl.europa.clipper.gnc.TCMActivity`
@@ -98,7 +106,7 @@ public final class RunHeater {
 
 This activity first spawns a `PowerOnHeater` activity, which then continues concurrently with the current `RunHeater` activity. Next, the total energy to be used by the heater is subtracted is subtracted from the remaining battery capacity (see [Models and Resources](https://github.com/NASA-AMMOS/aerie/wiki/Models-and-Resources)). The energy used depends on the duration parameter of the activity, allowing the activity's effect to be tuned by the planner. Next, the activity waits for the desired heater runtime to elapse, then spawns and waits for a `PowerOffHeater` activity. The activity completes after both children have completed.
 
-## A Note about Decomposition
+### A Note about Decomposition
 In Merlin mission models, decomposition of an activity is not an independent method, rather it is defined within the effect model by means of invoking child activities. These activities can be invoked using the `call()` method, where the rest of the effect model waits for the child activity to complete; or using the `spawn()` method, where the effect model continues to execute without waiting for the child activity to complete. This method allows any arbitrary serial and parallel arrangement of child activities. This approach replaces duration estimate based wait calls with event based waits. Hence, this allows for not keeping track of estimated durations of activities, while also improving the readability of the activity procedure as a linear sequence of events.
 
 ## Computed Attributes
