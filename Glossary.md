@@ -8,24 +8,34 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 ## Simulation and Modeling
 
-**Resource**:  expresses the **time-dependent evolution** of quantities of interest to the mission.
+**Activity**: is a modeled unit of mission system behavior to be utilized for simulations during planning. Activities emit events which can have various effects on modeled resources, and these effects can be modulated through input parameters.
+
+**API**: Application Programming Interface. 
+
+**Argument**: a value given to a function or assigned to an Activity Parameter.
+
+**AWS
+
+**Banananation**: the tongue-in-cheek name of a toy mission model used by Aerie to provide extremely simple examples of mission modelling capabilities. 
+
+**CAM**: Common Access Manager. A [NASA AMMOS](https://ammos.nasa.gov/) utility which provides application layer access control capabilities, including single sign-on (SSO), federation, authorization management, authorization checking & enforcement, identity data retrieval, and associated logging
+
+**Cell**: allows a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
+
+**Parameter**: a named variable (and data type) in a function description or Activity definition, utilized within the function/Activity definition.
 
 **Profile**: the **time-dependent evolution** behavior of a resource. 
 
-**Cell**: allows a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
+**Resource**:  expresses the **time-dependent evolution** of quantities of interest to the mission.
 
 **State**: the value of a resource/variable at an instant in time. E.g. "The state of the radioMode resource is ON" 
 
 **Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
+
 Resources Types
 
-* Activity
-* API
-* Argument
-* AWS
-* Banananation
 * Call
-* CAM
+
 * Components
 * Constraint
 * Decomposition
@@ -41,7 +51,7 @@ Resources Types
 * JVM
 * Layers
 * Model
-* Parameter
+
 * Planner
 * PostgreSQL
 * Register
