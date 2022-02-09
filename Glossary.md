@@ -16,7 +16,7 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **AWS**: [Amazon Web Services](https://aws.amazon.com). Provides on-demand cloud computing platforms and API.
 
-**Banananation**: the tongue-in-cheek name of a toy mission model used by Aerie to provide extremely simple examples of mission modelling capabilities. 
+**Banananation**: the tongue-in-cheek named toy mission model used by Aerie to provide extremely simple examples of mission modelling capabilities. 
 
 **CAM**: Common Access Manager. A [NASA AMMOS](https://ammos.nasa.gov/) utility which provides application layer access control capabilities, including single sign-on (SSO), federation, authorization management, authorization checking & enforcement, identity data retrieval, and associated logging
 
