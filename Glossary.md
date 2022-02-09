@@ -14,7 +14,7 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Argument**: a value given to a function or assigned to an Activity Parameter.
 
-**AWS
+**AWS**: [Amazon Web Services](https://aws.amazon.com). Provides on-demand cloud computing platforms and API.
 
 **Banananation**: the tongue-in-cheek name of a toy mission model used by Aerie to provide extremely simple examples of mission modelling capabilities. 
 
@@ -22,7 +22,11 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Cell**: allows a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
 
+**[Hasura](https://hasura.io/)**: a GraphQL schema compiler and GraphQL API server. As a compiler, Hasura parses a PostgresDB schema and generates a GraphQL schema defining a data graph of Queries, Mutation, and Subscriptions. Aerie utilizes a Hasura component to expose select database tables as the Aerie GraphQL API.
+
 **Parameter**: a named variable (and data type) in a function description or Activity definition, utilized within the function/Activity definition.
+
+**Planner**: A person responsible for deciding how to concretely achieve a set of mission objectives over the course of a span of time, formalized as a plan, with the expectation that this plan will be executed by other mission elements, including (and especially) by a spacecraft's onboard system. The planner's concern is with achieving those objectives while balancing reward against risk. Planners iteratively perform scheduling and simulation in a feedback loop to refine their plans. Automated schedulers may themselves utilize simulation artifacts to inform their decisions.
 
 **Profile**: the **time-dependent evolution** behavior of a resource. 
 
@@ -35,7 +39,6 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 Resources Types
 
 * Call
-
 * Components
 * Constraint
 * Decomposition
@@ -45,14 +48,12 @@ Resources Types
 * Effect/Event
 * GraphQL
 * Guides-horz/vert
-* Hasura
+
 * JAR
 * JUnit
 * JVM
 * Layers
 * Model
-
-* Planner
 * PostgreSQL
 * Register
 * Results
