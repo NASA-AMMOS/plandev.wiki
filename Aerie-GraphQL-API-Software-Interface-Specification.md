@@ -311,9 +311,11 @@ Resulting in:
 ```
 
 When a required argument is not provided, the returned JSON will indicate which argument is missing. For example:
-```graphql
+
+With `examples/banananation`'s `BakeBananaBread`, where only the `temperature` parameter has a default value:
+```gql
 query TestGetActivityEffectiveArguments {
-  getActivityEffectiveArguments(missionModelId: 1, activityTypeName: "BakeBananaBread", activityArguments: {tbSugar: 1}) {
+  getActivityEffectiveArguments(missionModelId: 1, activityTypeName: "BakeBananaBread", activityArguments: {}) {
     success
     errors
     arguments
@@ -326,9 +328,70 @@ Resulting in:
   "data": {
     "getActivityEffectiveArguments": {
       "success": false,
-      "errors": [
-        "Required argument for activity \"BakeBananaBread\" not provided by plan: \"glutenFree\" of type ValueSchema.BOOLEAN"
-      ]
+      "errors": {
+        "tbSugar": {
+          "schema": {
+            "type": "int"
+          },
+          "message": "Required argument for activity \"BakeBananaBread\" not provided: \"tbSugar\" of type ValueSchema.INT"
+        },
+        "glutenFree": {
+          "schema": {
+            "type": "boolean"
+          },
+          "message": "Required argument for activity \"BakeBananaBread\" not provided: \"glutenFree\" of type ValueSchema.BOOLEAN"
+        }
+      },
+      "arguments": {
+        "temperature": 350
+      }
+    }
+  }
+}
+```
+
+#### Query for mission model configuration effective arguments
+
+The `getModelEffectiveArguments` returns the same structure as `getActivityEffectiveArguments`; a set of effective arguments given a set of required (and overridden) arguments.
+
+
+For example, `examples/config-without-defaults`'s all required arguments:
+```gql
+query TestGetModelEffectiveArguments {
+  getModelEffectiveArguments(missionModelId: 1, modelArguments: {}) {
+    success
+    errors
+    arguments
+  }
+}
+```
+Results in:
+```json
+{
+  "data": {
+    "getModelEffectiveArguments": {
+      "success": false,
+      "errors": {
+        "a": {
+          "schema": {
+            "type": "int"
+          },
+          "message": "Required argument for configuration \"Configuration\" not provided: \"a\" of type ValueSchema.INT"
+        },
+        "b": {
+          "schema": {
+            "type": "real"
+          },
+          "message": "Required argument for configuration \"Configuration\" not provided: \"b\" of type ValueSchema.REAL"
+        },
+        "c": {
+          "schema": {
+            "type": "string"
+          },
+          "message": "Required argument for configuration \"Configuration\" not provided: \"c\" of type ValueSchema.STRING"
+        }
+      },
+      "arguments": {}
     }
   }
 }
