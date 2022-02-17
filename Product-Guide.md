@@ -19,6 +19,7 @@ Aerie Docker images are stored in [GitHub packages](https://github.com/orgs/NASA
 ghcr.io/nasa-ammos/aerie-gateway:latest
 ghcr.io/nasa-ammos/aerie-merlin:latest
 ghcr.io/nasa-ammos/aerie-scheduler:latest
+ghcr.io/nasa-ammos/aerie-commanding:latest
 ghcr.io/nasa-ammos/aerie-ui:latest
 ```
 
@@ -78,6 +79,7 @@ Merlin Server | 27183
 Aerie UI | 80
 Aerie Gateway | 9000
 Postgres | 5432
+Commanding | 3000
 Hasura | 8080
 
 # Administration
