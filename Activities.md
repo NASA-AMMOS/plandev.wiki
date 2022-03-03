@@ -3,7 +3,7 @@
 * [Activity Parameters](#activity-parameters)
 * [Validations](#validations)
 * [Activity Effect Model](#activity-effect-model)
-  * [A Note about Decomposition](#-note-about-decomposition)
+  * [A Note about Decomposition](#a-note-about-decomposition)
 * [Computed Attributes](#computed-attributes)
 
 An activity is a modeled unit of mission system behavior to be utilized for simulations during planning. Activities emit events which can have various effects on modeled resources, and these effects can be modulated through input parameters. Activities can represent any part of the mission system behavior such as the availability of ground assets, or the execution of commands by the flight software or the instruments. In other words, activities in Merlin are entities whose role is to emit stimuli (events) to which the mission model reacts. Activities can therefore describe the relation: "when this activity occurs, this kind of thing should happen".
