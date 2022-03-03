@@ -111,7 +111,7 @@ public class Vector3DValueMapper implements ValueMapper<Vector3D> {
 
 Notice there are just 3 methods to implement for a `ValueMapper`.
 The first is `getValueSchema()`, which should return a `ValueSchema`
-describing the structure of the value being mapped (see [here](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#valueschema-explained) for more info)
+describing the structure of the value being mapped (see [here](https://github.com/NASA-AMMOS/aerie/wiki/Value-Schemas) for more info)
 
 The next two methods are inverses of each other: `deserializeValue()` and `serializeValue()`. It is the job of `deserializeValue()` to take a `SerializedValue` and map it, if possible, into the mapper's supported value. Meanwhile, `serializeValue()` takes an instance of the mapper's supported value and turns it into a `SerializedValue` (see [below](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#SerializedValue)).
 
