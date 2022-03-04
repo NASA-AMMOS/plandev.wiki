@@ -30,7 +30,7 @@ var sumResource = instrumentA.volume.resource.plus(instrumentB.volume.resource);
 A sampled resource allows for a new resource to be constructed from arbitrarily many existing resources/values and to be sampled once per second.
 This differs from a derived resource which provides a continuous mapping transformation from a single existing resource.
 
-For example, the [Mission](https://github.com/NASA-AMMOS/aerie/blob/cc1114a389ee66d299adf852608d5b907b2226f4/foo-adaptation/src/main/java/gov/nasa/jpl/aerie/fooadaptation/Mission.java) sample model defines a "battery state of charge" resource with:
+For example, the [Mission](https://github.com/NASA-AMMOS/aerie/blob/e3048083b78b7d3b6e2c9479e7f85a35b9047b6d/examples/foo-missionmodel/src/main/java/gov/nasa/jpl/aerie/foomissionmodel/Mission.java) sample model defines a "battery state of charge" resource with:
 ```java
 this.batterySoC = new SampledResource<>(() -> this.source.volume.get() - this.sink.volume.get());
 ```
