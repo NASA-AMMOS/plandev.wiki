@@ -5,7 +5,7 @@ interface for the `ActivityType` being mapped. It is required that
 each Activity Type in an mission model have an associated Activity Mapper, to provide
 provide several capabilities surrounding serialization/deserialization of activity instances.
 
-The Merlin annotation processor can automatically [generate activity mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#generated-activity-mappers) for every activity type, even for those with custom-typed parameters (see [below](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#value-mappers)), but if it is desirable to create a custom activity mapper the interface is described below. 
+The Merlin annotation processor can automatically [generate activity mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#generated-activity-mappers) for every activity type, even for those with custom-typed parameters, but if it is desirable to create a custom activity mapper the interface is described below. 
 
 ## `ActivityMapper` Interface
 
@@ -113,7 +113,7 @@ Notice there are just 3 methods to implement for a `ValueMapper`.
 The first is `getValueSchema()`, which should return a `ValueSchema`
 describing the structure of the value being mapped (see [here](https://github.com/NASA-AMMOS/aerie/wiki/Value-Schemas) for more info)
 
-The next two methods are inverses of each other: `deserializeValue()` and `serializeValue()`. It is the job of `deserializeValue()` to take a `SerializedValue` and map it, if possible, into the mapper's supported value. Meanwhile, `serializeValue()` takes an instance of the mapper's supported value and turns it into a `SerializedValue` (see [below](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#SerializedValue)).
+The next two methods are inverses of each other: `deserializeValue()` and `serializeValue()`. It is the job of `deserializeValue()` to take a `SerializedValue` and map it, if possible, into the mapper's supported value. Meanwhile, `serializeValue()` takes an instance of the mapper's supported value and turns it into a [`SerializedValue`](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue).
 
 There are plenty of examples of value mappers over in the [contrib module](https://github.com/NASA-AMMOS/aerie/tree/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/mappers).
 
