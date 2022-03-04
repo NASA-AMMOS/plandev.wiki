@@ -14,7 +14,7 @@ Alternatively, a resource may be **derived** or **sampled** from an existing res
 
 A derived resource is constructed from an existing resource given a mapping transformation.
 
-For example, the [Imager](https://github.com/NASA-AMMOS/aerie/blob/cc1114a389ee66d299adf852608d5b907b2226f4/foo-adaptation/src/main/java/gov/nasa/jpl/aerie/fooadaptation/models/Imager.java) sample model defines an "imaging in progress" resource with:
+For example, the [Imager](https://github.com/NASA-AMMOS/aerie/blob/e3048083b78b7d3b6e2c9479e7f85a35b9047b6d/examples/foo-missionmodel/src/main/java/gov/nasa/jpl/aerie/foomissionmodel/models/Imager.java) sample model defines an "imaging in progress" resource with:
 ```java
 this.imagingInProgress = this.imagerMode.map($ -> $ != ImagerMode.OFF);
 ```
