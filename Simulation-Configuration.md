@@ -2,9 +2,7 @@ The Aerie web application provides a graphical user interface to set and update 
 
 ## Using Web-App GUI
 
-Navigate to the [plans page](https://aerie-staging.jpl.nasa.gov/#/plans).
-As seen in **Figure 1**, the plan creation form includes a "Simulation Configuration" section that accepts a user-provided file.
-Specifically, the user-provided file is expected to be a serialized (JSON) set of mission model arguments.
+Navigate to the plans page. As seen in **Figure 1**, the plan creation form includes a "Simulation Configuration" section that accepts a user-provided file. Specifically, the user-provided file is expected to be a serialized (JSON) set of mission model arguments.
 
 ![](images/sim-config-plans.png)
 *Figure 1: Plan creation and selection view.*
