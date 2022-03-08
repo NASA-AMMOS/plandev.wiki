@@ -29,7 +29,9 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **State**: the value of a resource/variable at an instant in time. E.g. "The state of the radioMode resource is ON" 
 
-**Simulation Results**: the output of a Merlin simulation run. The simulation results include, simulated activity spans, their arguments (root activities and those arising from decomposition), and the resource profiles.   
+**Simulation**: Plan simulation is the act of predicting the usage and behavior of mission resources, over time, under the influence of planned activities. Put differently, simulation is an analysis of the effects of a plan upon mission resources.
+
+**Simulation Results**: the output of a Merlin simulation run. The simulation results include, simulated activity spans, their arguments (root activities and those arising from decomposition), resource profiles, and events. 
 
 **Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
 
@@ -73,12 +75,10 @@ Resources Types
 * Guides-horz/vert
 * Layers
 * Model
-
 * Rows
 * Rule
 * Rule/Goal/Profile
 * Schedule
-* Simulation
 * Timelines
 * Type
 * View
