@@ -45,11 +45,13 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Profile**: the **time-dependent evolution** behavior of a resource. 
 
+**Register**: 
+
 **Resource**:  expresses the **time-dependent evolution** of quantities of interest to the mission.
 
 **State**: the value of a resource/variable at an instant in time. E.g. "The state of the radioMode resource is ON" 
 
-**Simulation Results**:
+**Simulation Results**: the output of a Merlin simulation run. The simulation results include, simulated activity spans, their arguments (root activities and those arising from decomposition), and the resource profiles.   
 
 **SPICE**: NASA's Navigation and Ancillary Information Facility (NAIF) offers NASA flight projects and NASA funded researchers the "SPICE" observation geometry information system to assist scientists in planning and interpreting scientific observations from space-based instruments aboard robotic planetary spacecraft. In the Merlin context SPICE is most commonly incorporated to a mission model as a Java library. The library is configured with data files called "kernels" and then a mission model will query the library for an assortment of mission specific geometric data. [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html)
 
@@ -63,7 +65,7 @@ Resources Types
 * Guides-horz/vert
 * Layers
 * Model
-* Register
+
 * Rows
 * Rule
 * Rule/Goal/Profile
