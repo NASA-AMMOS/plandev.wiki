@@ -1,7 +1,7 @@
-[Aerie Domain]()
-[Simulation and Modeling]()
-[Scheduling]()
-[Technologies]()
+* [Aerie Domain](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#aerie-domain)
+* [Simulation and Modeling](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#simulation-and-modeling)
+* [Scheduling](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#scheduling)
+* [Technologies](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#technologies)
 
 ## Aerie Domain
 
