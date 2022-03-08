@@ -23,7 +23,7 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Profile**: the **time-dependent evolution** behavior of a resource. 
 
-**Register**: 
+**Register**: is a model of a resource which can have its value set and this value remains until it is set with a different value. The term register here is used to clearly indicate the semantics of this resource; the semantics of setting a memory register. 
 
 **Resource**:  expresses the **time-dependent evolution** of quantities of interest to the mission.
 
