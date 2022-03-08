@@ -8,6 +8,8 @@
 
 **Cell**: allows a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
 
+**Constraint**: an expression built up with the Aerie constraints eDSL, which evaluates to a set of windows during which the condition(s) defined by the expression is true or false. 
+
 **Decomposition**: 
 A method for modeling the behavior of an activity (root activity) by composing a set of activities. Each composed activity describes some smaller aspect of behavior. The root activity orchestrates the execution of each child activity by interleaving function calls to `spawn()`, `delay()`, and `call()`. The goal of decomposition is to allow mission modelers to modularize their activity modeling code and to provide greater visibility into the simulated behavior of an activity. For example, consider an activity which models taking an observation with a particular spacecraft instrument. The process of taking an observation may include the distinct phases of instrument startup, take observation, and instrument shutdown. The mission modeler can decide to modularize their modeling and use decomposition to model each of the three phases separately and then compose them with a root activity called "observation" which orchestrates the execution of each of the three activities.          
 
@@ -34,7 +36,6 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 ## Aerie Domain
 
 **Aerie deployment**: The term 'adaptation' sometimes means an integrated system using some third-party elements. We refer to a particular configuration of the Aerie system as an 'Aerie Deployment', in the context of a broader ground data system (GDS) deployment.
-
 
 **Banananation**: the tongue-in-cheek named toy mission model used by Aerie to provide extremely simple examples of mission modelling capabilities. 
 
@@ -64,10 +65,9 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 **SPICE**: NASA's Navigation and Ancillary Information Facility (NAIF) offers NASA flight projects and NASA funded researchers the "SPICE" observation geometry information system to assist scientists in planning and interpreting scientific observations from space-based instruments aboard robotic planetary spacecraft. In the Merlin context SPICE is most commonly incorporated to a mission model as a Java library. The library is configured with data files called "kernels" and then a mission model will query the library for an assortment of mission specific geometric data. [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html)
 
 
-
 Resources Types
 
-* Constraint
+
 * Dynamics
 * Effect/Event
 * Guides-horz/vert
