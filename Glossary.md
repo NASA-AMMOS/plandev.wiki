@@ -35,6 +35,8 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
 
+**Window**: 
+
 ## Aerie Domain
 
 **Aerie deployment**: The term 'adaptation' sometimes means an integrated system using some third-party elements. We refer to a particular configuration of the Aerie system as an 'Aerie Deployment', in the context of a broader ground data system (GDS) deployment.
@@ -66,23 +68,23 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **SPICE**: NASA's Navigation and Ancillary Information Facility (NAIF) offers NASA flight projects and NASA funded researchers the "SPICE" observation geometry information system to assist scientists in planning and interpreting scientific observations from space-based instruments aboard robotic planetary spacecraft. In the Merlin context SPICE is most commonly incorporated to a mission model as a Java library. The library is configured with data files called "kernels" and then a mission model will query the library for an assortment of mission specific geometric data. [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html)
 
+**Worker**: Aerie provides a multi-tenancy capability so that many users can run simulations concurrently. Simulation multi-tenancy is achieved by configuring Aerie to launch multiple simulation worker containers. Each simulation worker can execute a sand-boxed simulation run.
 
 Resources Types
-
-
 * Dynamics
 * Effect/Event
-* Guides-horz/vert
-* Layers
 * Model
-* Rows
 * Rule
 * Rule/Goal/Profile
 * Schedule
-* Timelines
 * Type
-* View
-* Window
-* Worker
- 
+
+
+
+## Aerie Client User Interface
+* Guides-horz/vert
+* Layers
+* Rows
+* Timelines
+* View 
   
