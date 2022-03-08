@@ -90,8 +90,12 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 ## Aerie Client User Interface
 **Guides-horz/vert**:
+
 **Layers**:
+
 **Rows**:
+
 **Timelines**:
+
 **View**:
   
