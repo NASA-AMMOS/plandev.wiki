@@ -1,3 +1,16 @@
+[Aerie Domain]()
+[Simulation and Modeling]()
+[Scheduling]()
+[Technologies]()
+
+## Aerie Domain
+
+**Aerie deployment**: The term 'adaptation' sometimes means an integrated system using some third-party elements. We refer to a particular configuration of the Aerie system as an 'Aerie Deployment', in the context of a broader ground data system (GDS) deployment.
+
+**Banananation**: the tongue-in-cheek named toy mission model used by Aerie to provide extremely simple examples of mission modelling capabilities. 
+
+**Planner**: A person responsible for deciding how to concretely achieve a set of mission objectives over the course of a span of time, formalized as a plan, with the expectation that this plan will be executed by other mission elements, including (and especially) by a spacecraft's onboard system. The planner's concern is with achieving those objectives while balancing reward against risk. Planners iteratively perform scheduling and simulation in a feedback loop to refine their plans. Automated schedulers may themselves utilize simulation artifacts to inform their decisions.
+
 ## Simulation and Modeling
 
 **Activity**: is a modeled unit of mission system behavior to be utilized for simulations during planning. Activities emit events which can have various effects on modeled resources, and these effects can be modulated through input parameters.
@@ -37,13 +50,9 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Window**: 
 
-## Aerie Domain
+## Scheduling
 
-**Aerie deployment**: The term 'adaptation' sometimes means an integrated system using some third-party elements. We refer to a particular configuration of the Aerie system as an 'Aerie Deployment', in the context of a broader ground data system (GDS) deployment.
-
-**Banananation**: the tongue-in-cheek named toy mission model used by Aerie to provide extremely simple examples of mission modelling capabilities. 
-
-**Planner**: A person responsible for deciding how to concretely achieve a set of mission objectives over the course of a span of time, formalized as a plan, with the expectation that this plan will be executed by other mission elements, including (and especially) by a spacecraft's onboard system. The planner's concern is with achieving those objectives while balancing reward against risk. Planners iteratively perform scheduling and simulation in a feedback loop to refine their plans. Automated schedulers may themselves utilize simulation artifacts to inform their decisions.
+* Rule/Goal/Profile
 
 ## Technologies
 **API**: Application Programming Interface. 
@@ -75,7 +84,7 @@ Resources Types
 * Effect/Event
 * Model
 * Rule
-* Rule/Goal/Profile
+
 * Schedule
 * Type
 
