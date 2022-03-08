@@ -24,10 +24,14 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Argument**: a value given to a function or assigned to an Activity Parameter.
 
+**Call**: is a function in the Merlin simulation modeling API. Call() executes a provided task and blocks until that task has completed. Typically Call() is used by a mission modeler who wants to execute an activity and wait for it's completion before continuing execution of their modeling code. Call() has a few function signatures so that it can be used to call an activity type and arguments or a Java lambda/Runnable.
+
 **Cell**: allows a mission model to express **time-dependent state** in a way that can be tracked and managed by the host system.
 
 **Decomposition**: 
 A method for modeling the behavior of an activity (root activity) by composing a set of activities. Each composed activity describes some smaller aspect of behavior. The root activity orchestrates the execution of each child activity by interleaving function calls to `spawn()`, `delay()`, and `call()`. The goal of decomposition is to allow mission modelers to modularize their activity modeling code and to provide greater visibility into the simulated behavior of an activity. For example, consider an activity which models taking an observation with a particular spacecraft instrument. The process of taking an observation may include the distinct phases of instrument startup, take observation, and instrument shutdown. The mission modeler can decide to modularize their modeling and use decomposition to model each of the three phases separately and then compose them with a root activity called "observation" which orchestrates the execution of each of the three activities.          
+
+**Delay**: is a function in the Merlin simulation modeling API. A modeler can delay (pause) an activity's execution during simulation effectively modeling some passage of simulated time, before resuming further modeling. 
 
 **Docker**: [Docker](https://www.docker.com/) is a set of platform as a service (PaaS) products that use OS-level virtualization to deliver software in packages called containers.
 
@@ -43,12 +47,12 @@ A method for modeling the behavior of an activity (root activity) by composing a
 
 Resources Types
 
-* Call
+
 * Constraint
 
 
 
-* Delay
+
 
 
 * Dynamics
