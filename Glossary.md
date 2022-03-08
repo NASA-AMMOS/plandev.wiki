@@ -2,6 +2,7 @@
 * [Simulation and Modeling](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#simulation-and-modeling)
 * [Scheduling](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#scheduling)
 * [Technologies](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#technologies)
+* [Aerie Client User Interface](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#aerie-client-user-interface)
 
 ## Aerie Domain
 
@@ -10,6 +11,8 @@
 **Banananation**: the tongue-in-cheek named toy mission model used by Aerie to provide extremely simple examples of mission modelling capabilities. 
 
 **Planner**: A person responsible for deciding how to concretely achieve a set of mission objectives over the course of a span of time, formalized as a plan, with the expectation that this plan will be executed by other mission elements, including (and especially) by a spacecraft's onboard system. The planner's concern is with achieving those objectives while balancing reward against risk. Planners iteratively perform scheduling and simulation in a feedback loop to refine their plans. Automated schedulers may themselves utilize simulation artifacts to inform their decisions.
+
+**Schedule**:
 
 ## Simulation and Modeling
 
@@ -28,6 +31,10 @@ A method for modeling the behavior of an activity (root activity) by composing a
 
 **Delay**: is a function in the Merlin simulation modeling API. A modeler can delay (pause) an activity's execution during simulation effectively modeling some passage of simulated time, before resuming further modeling. 
 
+**Dynamics**:
+
+**Effect/Event**:
+
 **Mission model**: Aerie has ceased using the term 'adaptation'; Aerie uses the term 'mission model' to denote the modeling code written in Java, packaged as a JAR, and consulted by the Merlin simulator. It is more specific to the purpose of the code, not overloaded with other extant meanings, and better coheres with the modeling domain.
  
 The term 'adaptation' means too many things in too many contexts. Take for example the term 'mission planning adaptation'. It is unclear whether the speaker refers solely to the APGen .aaf files, or also includes any modeling integrations, or includes further the integrated software deployment which produces resource profiles and associated analyses. The term is also very JPL-centric; different terms are used in the wider domains of planning, modeling, and simulation.
@@ -39,6 +46,8 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 **Register**: is a model of a resource which can have its value set and this value remains until it is set with a different value. The term register here is used to clearly indicate the semantics of this resource; the semantics of setting a memory register. 
 
 **Resource**:  expresses the **time-dependent evolution** of quantities of interest to the mission.
+
+**Resources Types**:
 
 **State**: the value of a resource/variable at an instant in time. E.g. "The state of the radioMode resource is ON" 
 
@@ -52,7 +61,7 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 ## Scheduling
 
-* Rule/Goal/Profile
+**Rule/Goal**:
 
 ## Technologies
 **API**: Application Programming Interface. 
@@ -79,21 +88,10 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Worker**: Aerie provides a multi-tenancy capability so that many users can run simulations concurrently. Simulation multi-tenancy is achieved by configuring Aerie to launch multiple simulation worker containers. Each simulation worker can execute a sand-boxed simulation run.
 
-Resources Types
-* Dynamics
-* Effect/Event
-* Model
-* Rule
-
-* Schedule
-* Type
-
-
-
 ## Aerie Client User Interface
-* Guides-horz/vert
-* Layers
-* Rows
-* Timelines
-* View 
+**Guides-horz/vert**:
+**Layers**:
+**Rows**:
+**Timelines**:
+**View**:
   
