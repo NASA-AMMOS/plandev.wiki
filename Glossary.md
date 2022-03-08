@@ -1,6 +1,6 @@
 ## Aerie 
 
-**Aerie deployment**: The term 'adaptation' sometimes means an integrated system using some third-party elements. We refer to a particular configuration of the Aerie system as an 'Aerie Deployment', in the context of a broader 'GDS' deployment.
+**Aerie deployment**: The term 'adaptation' sometimes means an integrated system using some third-party elements. We refer to a particular configuration of the Aerie system as an 'Aerie Deployment', in the context of a broader ground data system (GDS) deployment.
 
 **API**: Application Programming Interface. 
 
@@ -35,7 +35,17 @@ A method for modeling the behavior of an activity (root activity) by composing a
 
 **Docker**: [Docker](https://www.docker.com/) is a set of platform as a service (PaaS) products that use OS-level virtualization to deliver software in packages called containers.
 
+**GraphQL**: is an open-source data query and manipulation language for APIs, and a runtime for fulfilling queries with existing data. [graphql.org](https://graphql.org/)
+
+**JAR**: A [JAR](https://en.wikipedia.org/wiki/JAR_(file_format)) is a package file format typically used to aggregate many Java class files and associated metadata and resources into one file for distribution. JAR files are archive files that include a Java-specific manifest file. They are built on the ZIP format and typically have a .jar file extension.
+
+**JUnit**: is a unit testing framework for the Java programming language. [junit.org](https://junit.org/junit5/)
+
+**JVM**: A [Java virtual machine](https://en.wikipedia.org/wiki/Java_virtual_machine) is a virtual machine that enables a computer to run Java programs as well as programs written in other languages that are also compiled to Java bytecode.
+
 **Parameter**: a named variable (and data type) in a function description or Activity definition, utilized within the function/Activity definition.
+
+**PostgreSQL**: [PostgreSQL](https://www.postgresql.org/), also known as Postgres, is a free and open-source relational database management system emphasizing extensibility and SQL compliance.
 
 **Profile**: the **time-dependent evolution** behavior of a resource. 
 
@@ -45,27 +55,16 @@ A method for modeling the behavior of an activity (root activity) by composing a
 
 **Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
 
+
 Resources Types
 
-
 * Constraint
-
-
-
-
-
-
 * Dynamics
 * Effect/Event
-* GraphQL
-* Guides-horz/vert
 
-* JAR
-* JUnit
-* JVM
+* Guides-horz/vert
 * Layers
 * Model
-* PostgreSQL
 * Register
 * Results
 * Rows
