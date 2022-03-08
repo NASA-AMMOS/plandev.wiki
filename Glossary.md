@@ -1,8 +1,9 @@
 * [Aerie Domain](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#aerie-domain)
-* [Simulation and Modeling](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#simulation-and-modeling)
-* [Scheduling](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#scheduling)
-* [Technologies](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#technologies)
 * [Aerie Client User Interface](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#aerie-client-user-interface)
+* [Scheduling](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#scheduling)
+* [Simulation and Modeling](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#simulation-and-modeling)
+* [Technologies](https://github.com/NASA-AMMOS/aerie/wiki/Glossary#technologies)
+
 
 ## Aerie Domain
 
@@ -13,6 +14,21 @@
 **Planner**: A person responsible for deciding how to concretely achieve a set of mission objectives over the course of a span of time, formalized as a plan, with the expectation that this plan will be executed by other mission elements, including (and especially) by a spacecraft's onboard system. The planner's concern is with achieving those objectives while balancing reward against risk. Planners iteratively perform scheduling and simulation in a feedback loop to refine their plans. Automated schedulers may themselves utilize simulation artifacts to inform their decisions.
 
 **Schedule**:
+
+## Aerie Client User Interface
+**Guides-horz/vert**:
+
+**Layers**:
+
+**Rows**:
+
+**Timelines**:
+
+**View**:
+
+## Scheduling
+
+**Rule/Goal**:
 
 ## Simulation and Modeling
 
@@ -59,10 +75,6 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **Window**: 
 
-## Scheduling
-
-**Rule/Goal**:
-
 ## Technologies
 **API**: Application Programming Interface. 
 
@@ -87,15 +99,4 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 **SPICE**: NASA's Navigation and Ancillary Information Facility (NAIF) offers NASA flight projects and NASA funded researchers the "SPICE" observation geometry information system to assist scientists in planning and interpreting scientific observations from space-based instruments aboard robotic planetary spacecraft. In the Merlin context SPICE is most commonly incorporated to a mission model as a Java library. The library is configured with data files called "kernels" and then a mission model will query the library for an assortment of mission specific geometric data. [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html)
 
 **Worker**: Aerie provides a multi-tenancy capability so that many users can run simulations concurrently. Simulation multi-tenancy is achieved by configuring Aerie to launch multiple simulation worker containers. Each simulation worker can execute a sand-boxed simulation run.
-
-## Aerie Client User Interface
-**Guides-horz/vert**:
-
-**Layers**:
-
-**Rows**:
-
-**Timelines**:
-
-**View**:
   
