@@ -50,8 +50,11 @@ The term 'adaptation' means too many things in too many contexts. Take for examp
 
 **State**: the value of a resource/variable at an instant in time. E.g. "The state of the radioMode resource is ON" 
 
-**Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
+**Simulation Results**:
 
+**SPICE**: NASA's Navigation and Ancillary Information Facility (NAIF) offers NASA flight projects and NASA funded researchers the "SPICE" observation geometry information system to assist scientists in planning and interpreting scientific observations from space-based instruments aboard robotic planetary spacecraft. In the Merlin context SPICE is most commonly incorporated to a mission model as a Java library. The library is configured with data files called "kernels" and then a mission model will query the library for an assortment of mission specific geometric data. [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html)
+
+**Task**: allows a mission model to describe **time-dependent processes** that affect mission state.
 
 Resources Types
 
@@ -62,13 +65,11 @@ Resources Types
 * Layers
 * Model
 * Register
-* Results
 * Rows
 * Rule
 * Rule/Goal/Profile
 * Schedule
 * Simulation
-* SPICE
 * Timelines
 * Type
 * View
