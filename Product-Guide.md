@@ -23,15 +23,6 @@ ghcr.io/nasa-ammos/aerie-commanding:latest
 ghcr.io/nasa-ammos/aerie-ui:latest
 ```
 
-### Internal
-
-Goto the [Artifactory Aerie Docker repository](https://artifactory.jpl.nasa.gov/artifactory/webapp/#/artifacts/browse/tree/General/docker-release-local/gov/nasa/jpl/aerie) and log in with your JPL credentials. The latest released containers are:
-
-```
-docker-release-local/gov/nasa/jpl/aerie-code-server/<release-X.X.X>
-docker-release-local/gov/nasa/jpl/aerie-editor/<release-X.X.X>
-```
-
 ## Known Issues
 
 1. When using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
@@ -117,14 +108,14 @@ You can install and use a Network File System with Aerie. Please see the [deploy
 
 # Mission Model Development
 
-Aerie provides seven libraries that can be imported by a project from JPL Artifactory. They are:
-* **contrib** at maven-libs-release-local/gov/nasa/jpl/aerie/contrib
-* **merlin-framework** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework
-* **merlin-framework-processor** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-processor
-* **merlin-framework-junit** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-framework-junit
-* **merlin-sdk** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-sdk
-* **merlin-driver** at maven-libs-release-local/gov/nasa/jpl/aerie/merlin-driver
-* **parsing-utilities** at maven-libs-release-local/gov/nasa/jpl/aerie/parsin-utilities
+Aerie provides seven libraries that can be imported by a project. They are:
+* [contrib](https://github.com/NASA-AMMOS/aerie/packages/1171107)
+* [merlin-framework] (https://github.com/NASA-AMMOS/aerie/packages/1171109)
+* [merlin-framework-processor] (https://github.com/NASA-AMMOS/aerie/packages/1171111)
+* [merlin-framework-junit](https://github.com/NASA-AMMOS/aerie/packages/1171110)
+* [merlin-sdk] (https://github.com/NASA-AMMOS/aerie/packages/1171112)
+* [merlin-driver](https://github.com/NASA-AMMOS/aerie/packages/1171108)
+* [parsing-utilities](https://github.com/NASA-AMMOS/aerie/packages/1171113)
 
 ## Software Requirements
 
