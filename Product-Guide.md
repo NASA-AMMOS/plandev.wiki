@@ -75,7 +75,7 @@ Hasura | 8080
 
 # Administration
 
-This product is using Docker containers to run the application. There are total of five Docker containers that are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 80 from the UI container is exposed to outside.
+This product is using Docker containers to run the application. The Docker containers are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 80 from the UI container should be exposed publicly/outside the docker network.
 
 ## Configuration
 
