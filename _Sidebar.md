@@ -1,5 +1,6 @@
 ## [Mission Modeler Guide](https://github.com/NASA-AMMOS/aerie/wiki/Mission-Modeler-Guide)
   * [Foundations of Simulation & Modeling](https://github.com/NASA-AMMOS/aerie/wiki/Foundations-of-Simulation-&-Modeling)
+    * [Simulation Mechanics](https://github.com/NASA-AMMOS/aerie/wiki/Simulation-Mechanics)
   * [Creating a Mission Simulation Overview](https://github.com/NASA-AMMOS/aerie/wiki/Creating-A-Mission-Simulation-Overview)
   * [Developing a Mission Model](https://github.com/NASA-AMMOS/aerie/wiki/Developing-a-Mission-Model)
   * [Configuring a Mission Model](https://github.com/NASA-AMMOS/aerie/wiki/Configuring-a-Mission-Model)
