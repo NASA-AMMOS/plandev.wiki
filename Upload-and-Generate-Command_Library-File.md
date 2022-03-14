@@ -4,7 +4,7 @@ We recommend using the latest command dictionary as a starting point. This will 
 
 **Upload**
 
-Uploading a command dictionary is very simple using graphQL. In order to upload a command dictionary, Login to the Aerie UI and navigate to the GraphQL Playground. From there, you will use our pre-defined mutation to update the command dictionary. Base64 encoding is a common way to represent the binary data used in the command dictionary as text. This setup process requires a developer to convert the command dictionary into a base64 string. Follow the steps below:
+Uploading a command dictionary is very simple using graphQL. In order to upload a command dictionary, login to the Aerie UI and navigate to the GraphQL Playground. From there, you will use our pre-defined mutation to upload the command dictionary. Base64 encoding is a common way to represent the binary data used in the command dictionary as text. This setup process requires a developer to convert the command dictionary into a base64 string. Follow the steps below:
 
 1. Copy the command dictionary XML content to https://www.base64encode.org/ and encode it to base64
 2. Run this graphQL command below to upload the file 
