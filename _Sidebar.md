@@ -15,7 +15,8 @@
   * [Glossary](https://github.com/NASA-AMMOS/aerie/wiki/Glossary)
 
 ## [Command Expansion Guide](https://github.com/NASA-AMMOS/aerie/wiki/Command-Expansion-Guide)
-  * [Upload and Generate Command Library](https://github.com/NASA-AMMOS/aerie/wiki/Upload-and-Generate-Command_Library-File)
+  * [Upload and Generate Command Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Upload-and-Generate-Command_Library-File)
+  * [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity_Type-library)
 
 ## [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.com/NASA-AMMOS/aerie/wiki/Merlin-Activity-Plans)
