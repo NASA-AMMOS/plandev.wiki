@@ -58,8 +58,9 @@ function Subroutine() {
 }
 ```
 
+## Writting
 
-Below is a simple expansion logic for `activity_type` BakeBananaBread.
+You start typing in the editor, and notice that each command is validated type checked. This means as you write out your logic, the editor will ensure all commands are valid, and that each argument meets the requirements.
 
 <img width="1261" alt="Screen Shot 2022-03-14 at 1 56 06 PM" src="https://user-images.githubusercontent.com/70245883/158259867-213ae4b3-a247-47e5-a6a8-c052598d830f.png">
 
