@@ -18,6 +18,7 @@
   * [Upload and Generate Command Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Upload-and-Generate-Command_Library-File)
   * [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity_Type-library)
   * [Setup IDE and Writing Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Setup-IDE-and-Writting--Expansion-Logic)
+  * [Submit Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Submit-Expansion-Logic)
 
 ## [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.com/NASA-AMMOS/aerie/wiki/Merlin-Activity-Plans)
