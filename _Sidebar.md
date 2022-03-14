@@ -14,7 +14,7 @@
   * [Precomputed Profiles](https://github.com/NASA-AMMOS/aerie/wiki/Precomputed-Profiles)
   * [Glossary](https://github.com/NASA-AMMOS/aerie/wiki/Glossary)
 
-## [Command Expansion Guide] (https://github.com/NASA-AMMOS/aerie/wiki/Command-Expansion-Guide)
+## [Command Expansion Guide](https://github.com/NASA-AMMOS/aerie/wiki/Command-Expansion-Guide)
 
 ## [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.com/NASA-AMMOS/aerie/wiki/Merlin-Activity-Plans)
