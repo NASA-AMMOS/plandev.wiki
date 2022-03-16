@@ -76,7 +76,7 @@ The workload that can be submitted to Aerie is highly dependent on the computati
 
 # Administration
 
-This product is using Docker containers to run the application. The Docker containers are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. Only port 80 from the UI container should be exposed publicly/outside the docker network.
+This product is using Docker containers to run the application. The Docker containers are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. See the above [TCP Port Requirements](#TCP Port Requirements) for which containers should be exposed publicly/outside the docker network.
 
 ## Configuration
 
