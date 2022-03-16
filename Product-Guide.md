@@ -71,8 +71,8 @@ The workload that can be submitted to Aerie is highly dependent on the computati
 | Aerie Merlin | 27183 | No |
 | Aerie Scheduler | 27193 | No |
 | Aerie UI | 80 | Yes |
-| Postgres | 5432 | No |
 | Hasura | 8080 | Yes |
+| Postgres | 5432 | No |
 
 # Administration
 
