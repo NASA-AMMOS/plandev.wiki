@@ -76,13 +76,12 @@ The workload that can be submitted to Aerie is highly dependent on the computati
 
 # Administration
 
-This product is using Docker containers to run the application. The Docker containers are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. See the above [TCP Port Requirements](#TCP Port Requirements) for which containers should be exposed publicly/outside the docker network.
+This product is using Docker containers to run the application. The Docker containers are internally bridged (connected) to run the application. Containers can be restarted in case of any issues using Docker CLI. See the above [TCP Port Requirements](#TCP-Port-Requirements) for which containers should be exposed publicly/outside the docker network.
 
 ## Configuration
 
 The `merlin` Docker image can be configured by mounting a JSON configuration file and providing the path to that file as a command-line argument to the container.
 For instance, if using Docker Compose and assuming the file is mounted at `/srv/config.json`, the line `command: /srv/config.json` can be added to the `merlin` container definition.
-
 
 ## Environment Variables
 
