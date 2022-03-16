@@ -64,14 +64,15 @@ The workload that can be submitted to Aerie is highly dependent on the computati
 
 ## TCP Port Requirements
 
-Service | Port
---- | ---
-Merlin Server | 27183
-Aerie UI | 80
-Aerie Gateway | 9000
-Postgres | 5432
-Commanding | 3000
-Hasura | 8080
+| Service | Port | Public |
+| --- | --- | --- |
+| Aerie Commanding | 3000 | No |
+| Aerie Gateway | 9000 | Yes |
+| Aerie Merlin | 27183 | No |
+| Aerie Scheduler | 27193 | No |
+| Aerie UI | 80 | Yes |
+| Postgres | 5432 | No |
+| Hasura | 8080 | Yes |
 
 # Administration
 
