@@ -20,6 +20,7 @@
   * [Setup IDE and Writing Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Setup-IDE-and-Writting--Expansion-Logic)
   * [Submit Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Submit-Expansion-Logic)
   * [Create an Expansion Set](https://github.com/NASA-AMMOS/aerie/wiki/Create-an-Expansion-Set)
+  * [Expand the Plan](https://github.com/NASA-AMMOS/aerie/wiki/Expand-the-Plan)
 
 ## [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.com/NASA-AMMOS/aerie/wiki/Merlin-Activity-Plans)
