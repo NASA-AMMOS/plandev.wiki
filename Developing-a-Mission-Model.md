@@ -4,10 +4,10 @@ A mission model defines the behavior of any measurable mission resources, and a 
 
 Aerie provides seven libraries that can be imported by a project. They are:
 * [contrib](https://github.com/NASA-AMMOS/aerie/packages/1171107)
-* [merlin-framework] (https://github.com/NASA-AMMOS/aerie/packages/1171109)
-* [merlin-framework-processor] (https://github.com/NASA-AMMOS/aerie/packages/1171111)
+* [merlin-framework](https://github.com/NASA-AMMOS/aerie/packages/1171109)
+* [merlin-framework-processor](https://github.com/NASA-AMMOS/aerie/packages/1171111)
 * [merlin-framework-junit](https://github.com/NASA-AMMOS/aerie/packages/1171110)
-* [merlin-sdk] (https://github.com/NASA-AMMOS/aerie/packages/1171112)
+* [merlin-sdk](https://github.com/NASA-AMMOS/aerie/packages/1171112)
 * [merlin-driver](https://github.com/NASA-AMMOS/aerie/packages/1171108)
 * [parsing-utilities](https://github.com/NASA-AMMOS/aerie/packages/1171113)
 
