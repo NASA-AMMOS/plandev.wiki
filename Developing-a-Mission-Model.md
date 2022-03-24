@@ -12,7 +12,7 @@ Aerie provides seven libraries that can be imported by a project. They are:
 * [parsing-utilities](https://github.com/NASA-AMMOS/aerie/packages/1171113)
 
 
-## `package-info.java`
+## Package-info File
 A mission model must contain, at the very least, a `package-info.java` containing annotations that describe the highest-level features of the mission model. For example:
 
 ```java
