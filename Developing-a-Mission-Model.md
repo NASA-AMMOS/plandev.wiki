@@ -11,7 +11,6 @@ Aerie provides seven libraries that can be imported by a project. They are:
 * [merlin-driver](https://github.com/NASA-AMMOS/aerie/packages/1171108)
 * [parsing-utilities](https://github.com/NASA-AMMOS/aerie/packages/1171113)
 
-
 ## Package-info File
 A mission model must contain, at the very least, a `package-info.java` containing annotations that describe the highest-level features of the mission model. For example:
 
@@ -38,7 +37,7 @@ This `package-info.java` identifies the top-level class representing the mission
 The `@WithMappers` annotation informs the annotation processor of a set of serialization rules for activity parameters of various types; the [`BasicValueMappers`](https://github.com/NASA-AMMOS/aerie/blob/develop/contrib/src/main/java/gov/nasa/jpl/aerie/contrib/serialization/rulesets/BasicValueMappers.java) ruleset covers most primitive Java types. Mission modelers may also create their own rulesets, specifying rules for mapping custom value types. If multiple mapper classes are included via the `@WithMappers` annotations, and multiple mappers declare a mapping rule to the same data type, the rule found in the earlier declared mapper will take precedence. For more information on allowing custom values, see [value mappers](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#value-mappers).
 
 
-## `Mission.java`
+## Mission Model Class
 The top-level mission model is responsible for defining all of the mission resources and their behavior when affected by activities. Of course, the top-level model may delegate to smaller, more focused models based on the needs of the mission. The top-level model is received by activities, however, so it must make accessible any resources or methods to be used therein.
 
 ```java
