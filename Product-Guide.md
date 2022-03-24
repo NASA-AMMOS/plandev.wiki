@@ -106,17 +106,6 @@ Aerie database containers are isolated to connect only with service containers i
 
 You can install and use a Network File System with Aerie. Please see the [deployment documentation](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment/NFS.md) for complete instructions.
 
-# Mission Model Development
-
-Aerie provides seven libraries that can be imported by a project. They are:
-* [contrib](https://github.com/NASA-AMMOS/aerie/packages/1171107)
-* [merlin-framework] (https://github.com/NASA-AMMOS/aerie/packages/1171109)
-* [merlin-framework-processor] (https://github.com/NASA-AMMOS/aerie/packages/1171111)
-* [merlin-framework-junit](https://github.com/NASA-AMMOS/aerie/packages/1171110)
-* [merlin-sdk] (https://github.com/NASA-AMMOS/aerie/packages/1171112)
-* [merlin-driver](https://github.com/NASA-AMMOS/aerie/packages/1171108)
-* [parsing-utilities](https://github.com/NASA-AMMOS/aerie/packages/1171113)
-
 ## Software Requirements
 
 Name | Version
