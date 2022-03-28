@@ -1,4 +1,4 @@
-Now it is time to start writing the expansion logic for the activity type. The recommended IDE is Visual Studio Code as a future Aerie service will be embedding this IDE as a web editor. Another option is IntelliJ but you will need the paid Ultimate version to use the typescript plugin.
+Now it is time to start writing the expansion logic for the activity type. The recommended IDE is Visual Studio Code as we are looking at embedding this IDE as a web editor as a future service. Another option is IntelliJ but you will need the paid Ultimate version to use the typescript plugin.
 
 Recommended IDE:
 * Visual Studio Code: https://code.visualstudio.com/
@@ -16,16 +16,9 @@ Setup:
  
 <img width="1404" alt="Screen Shot 2022-03-14 at 1 35 00 PM" src="https://user-images.githubusercontent.com/70245883/158256720-02186497-83ef-4e83-9ea5-23f3103980e3.png">
  
- 
-3. Adjust <activity_library>.ts
 
-For VSCode you will have to add `export {}` this to the top of <activity_library>.ts
- 
- 
-<img width="976" alt="Screen Shot 2022-03-14 at 1 36 10 PM" src="https://user-images.githubusercontent.com/70245883/158256870-ba3ae235-c411-4e71-b89a-5579d1bf444b.png">
-
-4. Create an expansion logic file. You can name it whatever you like. `ex. BakeBananaBreadExpansionLogic.ts`
-5. Add the following below which is a boilerplate template
+3. Create an expansion logic file. You can name it whatever you like. `ex. BakeBananaBreadExpansionLogic.ts`
+4. Add the following below which is a boilerplate template
 
 ```
 // This is the entry point for the expansion - name it whatever you want, it just has to be the default export
@@ -60,7 +53,7 @@ function Subroutine() {
 
 ## Writing
 
-As you start typing in the editor, and notice that each command is validated type checked. This means as you write out your logic, the editor will ensure all commands are valid, and that each argument meets the requirements.
+As you start typing in the editor, notice that each command is validated and type checked. This means as you write out your logic, the editor will ensure all commands are valid, and that each argument meets the requirements. When you are happy with your logic save your works.
 
 <img width="1261" alt="Screen Shot 2022-03-14 at 1 56 06 PM" src="https://user-images.githubusercontent.com/70245883/158259867-213ae4b3-a247-47e5-a6a8-c052598d830f.png">
 
