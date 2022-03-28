@@ -2,7 +2,7 @@
 
 This guide explains how to use the command expansion service with the latest version of Aerie. 
 
-The command expansion service allows you to generate commands from activity information within an Aerie Plan. With this service, you can create custom logic that can be assigned to an activity_type. This custom logic will be used by Aerie to generate the commands. Your custom logic will require some pre-generated libraries provided by the command expansion service.
+The command expansion service allows you to generate commands from activity information within an Aerie Plan. With this service, you can create custom logic that can be assigned to an activity_type. This custom logic will be used by Aerie to generate the commands. Your custom logic will require some pre-generated libraries provided by the command expansion service. An IDE will be used to write your custom logic.
 
 
 ### Prerequisites
