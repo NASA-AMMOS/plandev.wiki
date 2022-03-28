@@ -55,3 +55,5 @@ mutation expandAllInPlan {
   }
 }
 ```
+
+Continue to [Get Expanded Commands](https://github.com/NASA-AMMOS/aerie/wiki/Get-Expanded-Commands)
