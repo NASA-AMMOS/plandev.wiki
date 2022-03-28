@@ -13,4 +13,14 @@ query GetSimulationIDFromPlan {
 
 ```
 
-* 
+* An expansion_set defined
+
+In order to expand the plan enter the Hasura action below:
+
+```
+mutation expandAllInPlan {
+  expandAllActivities(expansionSetId: 1, simulationDatasetId: 1) {
+    ids
+  }
+}
+```
