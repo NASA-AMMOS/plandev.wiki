@@ -1,25 +1,55 @@
+### Introduction: 
 
-To expand the plan you will need to have setup a couple of things. 
+Now for the exciting part! We can finally expand the plan into commands. To do that, we'll need to have set up a couple of things with your plan. 
 
-* Add `activity_instances` to the plan which has expansion logic defined
-* Simulate the plan and get the latest plan simulation_id (Use the below graphQL command to get the plans `simulation_id`
+1. Add an `activity_instances` to the plan which has expansion logic defined in the `expansion_set`
+2. Run a simulation on the plan
+
+### Prerequisite
+
+At this time you will have to use the Hasura Action API in order to expand the plan into commands. You will have to retrieve some information needed to expand via the API. The following two values are needed:
+
+* `expansionSetID`
+* `simulationDatasetId`
+
+
+Below is the command to retrieve an `expansionSetID`
 
 ```
-query GetSimulationIDFromPlan {
+query getExpansionSet {
+  expansion_set(where: {mission_model_id: {_eq: 1}, command_dictionary: {id: {_eq: 1}}}) {
+    id
+  }
+}
+```
+
+Below are the commands to retrieve the `simulationDatasetId`
+
+```
+query GetSimulationIDFromPlanID {
   simulation(where: {plan_id: {_eq: 1}}) {
     id
   }
 }
+// id : 3 use below
 
+
+query GetSimulationDataSetFromSimulationID {
+  simulation_dataset(where: {simulation_id: {_eq: 3}}, order_by: {id: desc}, limit: 1) {
+    id
+  }
+}
+
+// id : 5
 ```
 
-* An expansion_set defined
+### Expanding
 
-In order to expand the plan enter the Hasura action below:
+Once you are ready set up the plan and retrieved the correct data you are ready to expand the plan. Below is an example of the Hasura Action you will use to expand the plan. 
 
 ```
 mutation expandAllInPlan {
-  expandAllActivities(expansionSetId: 1, simulationDatasetId: 1) {
+  expandAllActivities(expansionSetId: 1, simulationDatasetId: 5) {
     ids
   }
 }
