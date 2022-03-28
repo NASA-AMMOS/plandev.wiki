@@ -1,6 +1,6 @@
 ### Introduction: 
 
-Now for the exciting part! We can finally expand the plan into commands. To do that, we'll need to have set up a couple of things with your plan. 
+Now for the exciting part! We can finally expand the plan into commands. To do that, we'll need to set up a couple of things with your plan. 
 
 1. Add an `activity_instances` to the plan which has expansion logic defined in the `expansion_set`
 2. Run a simulation on the plan
@@ -21,6 +21,7 @@ query getExpansionSet {
     id
   }
 }
+// id : 1
 ```
 
 Below are the commands to retrieve the `simulationDatasetId`
