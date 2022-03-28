@@ -41,4 +41,4 @@ mutation createExpansionSet {
 }
 ```
 
-
+Continue to [Expand the Plan](https://github.com/NASA-AMMOS/aerie/wiki/Expand-the-Plan)
