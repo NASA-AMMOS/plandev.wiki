@@ -35,3 +35,8 @@ query commandTypescript {
 
 2. Copy the base64 string and decode it here https://www.base64encode.org/
 3. Save this to a file named `<command_library>.ts`
+
+
+
+ Continue to [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity_Type-library)
+ 
