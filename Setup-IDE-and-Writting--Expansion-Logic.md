@@ -59,3 +59,4 @@ As you start typing in the editor, notice that each command is validated and typ
 
  
 
+Continue to [Submit Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Submit-Expansion-Logic)
