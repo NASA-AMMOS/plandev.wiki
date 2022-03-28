@@ -58,5 +58,6 @@ As you start typing in the editor, notice that each command is validated and typ
 <img width="1261" alt="Screen Shot 2022-03-14 at 1 56 06 PM" src="https://user-images.githubusercontent.com/70245883/158259867-213ae4b3-a247-47e5-a6a8-c052598d830f.png">
 
  
+## Submit
 
 Continue to [Submit Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Submit-Expansion-Logic)
