@@ -17,3 +17,6 @@ query activityTypescript {
 
 2. Decode the base64 string here https://www.base64decode.org/
 3. Save to a file <activity_type_library>.ts ex. BakeBananaBread_library.ts
+
+Continue to [Setup IDE and Writing Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Setup-IDE-and-Writting--Expansion-Logic)
+ 
