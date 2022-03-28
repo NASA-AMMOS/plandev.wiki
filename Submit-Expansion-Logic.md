@@ -17,3 +17,4 @@ mutation uploadExpansionLogic {
 }
 ```
 
+Continue to [Create an Expansion Set](https://github.com/NASA-AMMOS/aerie/wiki/Create-an-Expansion-Set)
