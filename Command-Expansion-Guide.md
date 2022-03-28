@@ -18,3 +18,4 @@ The command expansion service allows you to generate commands from activity info
 4. Upload the custom logic
 5. Create an Expansion Set 
 6. Expand the plan with the Expansion Set
+7. Retrieve the generated commands
