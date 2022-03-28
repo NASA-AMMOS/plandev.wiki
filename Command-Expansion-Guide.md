@@ -20,4 +20,4 @@ The command expansion service allows you to generate commands from activity info
 6. Expand the plan with the Expansion Set
 7. Retrieve the generated commands
 
-Continue to 
+Continue to [Upload and Generate Command Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Upload-and-Generate-Command_Library-File)
