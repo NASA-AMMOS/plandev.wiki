@@ -66,4 +66,17 @@ query getAllExpansionSet {
 }
 ```
 
+Get an `expansion_set` for a particular `mission_model` or `command dictionary`
+```
+query getSpecificExpansionSet {
+  expansion_set(where: {command_dictionary: {id: {_eq: 1}}, mission_model_id: {_eq: 1}}) {
+    id
+    expansion_rules {
+      activity_type
+      id
+    }
+  }
+}
+```
+
 Continue to [Expand the Plan](https://github.com/NASA-AMMOS/aerie/wiki/Expand-the-Plan)
