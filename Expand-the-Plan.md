@@ -46,7 +46,7 @@ query GetSimulationDataSetFromSimulationID {
 
 ### Expanding
 
-Once you are ready set up the plan and retrieved the correct data you are ready to expand the plan. Below is an example of the Hasura Action you will use to expand the plan. 
+Once you are ready, set up the plan, and retrieve the correct data. Below is an example of the Hasura Action you will use to expand the plan. 
 
 ```
 mutation expandAllInPlan {
