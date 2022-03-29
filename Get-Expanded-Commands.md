@@ -4,17 +4,19 @@ When the plan has been expanded you will be able to retrieve the generated comma
 
 ```
 query getAllExpandedCommands {
-  activity_instance_commands(where: { expansion_run: { id: { _eq: 1 } } }) {
-    commands
+  activity_instance_commands(where: {expansion_run: {id: {_eq: 1}}}) {
     activity_instance_id
+    commands
+    errors
   }
 }
 ```
 
 ```
 query getCommandsByActivityInstance {
-  activity_instance_commands(where: {activity_instance_id: {_eq: 2}, expansion_run: {id: {_eq: 1}}}) {
+  activity_instance_commands(where: {activity_instance_id: {_eq: 1}, expansion_run: {id: {_eq: 1}}}) {
     commands
+    errors
   }
 }
 ```
