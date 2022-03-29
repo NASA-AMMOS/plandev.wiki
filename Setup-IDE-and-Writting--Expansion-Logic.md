@@ -53,9 +53,8 @@ function Subroutine() {
 
 As you start typing in the editor, notice that each command is validated and type checked. This means as you write out your logic, the editor will ensure all commands are valid, and that each argument meets the requirements. When you are happy with your logic save your works.
 
-<img width="1261" alt="Screen Shot 2022-03-14 at 1 56 06 PM" src="https://user-images.githubusercontent.com/70245883/158259867-213ae4b3-a247-47e5-a6a8-c052598d830f.png">
+<img width="1297" alt="Screen Shot 2022-03-29 at 8 47 47 AM" src="https://user-images.githubusercontent.com/70245883/160652341-3a2fde89-dc21-4a1f-be70-03b0549d9f9b.png">
 
- 
 ## Submit
 
 Continue to [Submit Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Submit-Expansion-Logic)
