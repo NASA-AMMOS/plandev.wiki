@@ -19,7 +19,7 @@ mutation uploadExpansionLogic {
 
 **Retrieve**
 
-If you would like to retrieve an expansion logic for an activity type you can use this GraphQL api below:
+If you would like to retrieve an expansion logic for modification use this GraphQL API below:
 
 ```
 query MyQuery {
