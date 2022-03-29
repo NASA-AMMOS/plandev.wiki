@@ -1,6 +1,6 @@
 **Upload**
 
-Once you've defined your expansion logic you need to upload it back to the commanding server and link it to the `activity_type` you wrote it for. At this time each `activity_type` can only have one expansion logic associated with it. Below you can use the GraphGl to upload the expansion logic. Remember that the logic file needs to be encoded as base64:
+Once you've defined your expansion logic you need to upload it back to the commanding server and link it to the `activity_type` you wrote it for. At this time each `activity_type` can only have one expansion logic associated with it. Below you can use the GraphGL to upload the expansion logic. Remember that the logic file needs to be encoded as base64:
 
 
 1. Convert your expansion logic to base64 using https://www.base64decode.org/
