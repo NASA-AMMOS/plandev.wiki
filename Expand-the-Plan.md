@@ -50,7 +50,7 @@ Once you are ready, set up the plan, and retrieve the correct data. Below is an 
 
 ```
 mutation expandAllInPlan {
-  expandAllActivities(expansionSetId: 1, simulationDatasetId: 2) {
+  expandAllActivities(expansionSetId: 1, simulationDatasetId: 5) {
     id
     expandedActivityInstances {
       commands
