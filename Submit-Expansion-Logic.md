@@ -23,7 +23,7 @@ If you would like to retrieve an expansion logic for an activity type you can us
 
 ```
 query MyQuery {
-  expansion_rule(where: {activity_type: {_eq: "BakeBananaBread"}}) {
+  expansion_rule(where: {id: {_eq: "1"}}) {
     expansion_logic
     activity_type
     id
