@@ -28,9 +28,6 @@ export default function CommandExpansion(
     activityInstance: ActivityType;
   }
 ): ExpansionReturn {
-  // Example of other relevant utilities
-  context.warn(`Example Warning: this is a warning`);
-
   // Commands are fully strongly typed, and intellisense in the authoring editor will
   // guide users to write correct expansions
   return [
