@@ -17,4 +17,18 @@ mutation uploadExpansionLogic {
 }
 ```
 
+**Retrieve**
+
+If you would like to retrieve an expansion logic for an activity type you can use this GraphQL api below:
+
+```
+query MyQuery {
+  expansion_rule(where: {activity_type: {_eq: "BakeBananaBread"}}) {
+    expansion_logic
+    activity_type
+    id
+  }
+}
+```
+
 Continue to [Create an Expansion Set](https://github.com/NASA-AMMOS/aerie/wiki/Create-an-Expansion-Set)
