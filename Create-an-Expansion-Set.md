@@ -10,7 +10,7 @@ For example, say you have a mission model and command dictionary version 1. You 
 An alternative is that you can use the "expansion_set". This will allow you to copy over a set of logic into a new "expansion_set" without manually changing anything in your code. Some expansion logic might not be valid anymore but the user can decide which expansion logic to copy over to the new set containing the update command dictionary or mission model.
 
 A future feature will inform users of which expansion rules are compatible/incompatible for the selected mission model and command dictionary,
-making the migration of expansion sets easier.
+making the migration of expansion_sets easier.
 
 **Ex. 1**
 
