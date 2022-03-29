@@ -25,10 +25,8 @@ Setup:
 export default function CommandExpansion(
   // Everything related to this activity
   props: {
-    activity: ActivityType;
-  },
-  // Injection of other relevant utilities
-  context: Context
+    activityInstance: ActivityType;
+  }
 ): ExpansionReturn {
   // Example of other relevant utilities
   context.warn(`Example Warning: this is a warning`);
