@@ -31,4 +31,15 @@ query MyQuery {
 }
 ```
 
+Retrieve a specific activity_type's logic
+```
+query MyQuery {
+  expansion_rule(where: {activity_type: {_eq: "BakeBananaBread"}}) {
+    expansion_logic
+    activity_type
+    id
+  }
+}
+```
+
 Continue to [Create an Expansion Set](https://github.com/NASA-AMMOS/aerie/wiki/Create-an-Expansion-Set)
