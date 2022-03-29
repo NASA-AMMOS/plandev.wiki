@@ -51,7 +51,8 @@ Once you are ready set up the plan and retrieved the correct data you are ready 
 ```
 mutation expandAllInPlan {
   expandAllActivities(expansionSetId: 1, simulationDatasetId: 5) {
-    ids
+    id
+    expandedActivityInstances
   }
 }
 ```
