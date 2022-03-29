@@ -44,4 +44,26 @@ mutation createExpansionSet {
 }
 ```
 
+## List Expansion Sets
+
+Below is a way to list the created expansion sets in GraphGL:
+
+```
+query getAllExpansionSet {
+  expansion_set {
+    id
+    command_dictionary {
+      version
+    }
+    mission_model {
+      id
+    }
+    expansion_rules {
+      activity_type
+      id
+    }
+  }
+}
+```
+
 Continue to [Expand the Plan](https://github.com/NASA-AMMOS/aerie/wiki/Expand-the-Plan)
