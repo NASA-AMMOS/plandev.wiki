@@ -9,6 +9,9 @@ For example, say you have a mission model and command dictionary version 1. You 
 
 An alternative is that you can use the "expansion_set". This will allow you to copy over a set of logic into a new "expansion_set" without manually changing anything in your code. Some expansion logic might not be valid anymore but the user can decide which expansion logic to copy over to the new set containing the update command dictionary or mission model.
 
+A future feature will inform users of which expansion rules are compatible/incompatible for the selected mission model and command dictionary,
+making the migration of expansion sets easier.
+
 **Ex. 1**
 
 That was a lot to take in. Let's create our own expansion set and tie everything together. Below is an example GraphGL to create an "expansion_set". With the 4 expansion logic defined we want to group them with command dictionary and mission model version 1.
