@@ -5,9 +5,9 @@ Think of an "expansion_set" as a way of grouping expansion logic to different ve
 
 **But why the need for an "expansion_set"?** 
 
-For example, say you have a mission model and command dictionary version 1. You have written expansion logic that uses commands from the command dictionary and knows how to execute them with the mission model. Then later the command dictionary or mission model is updated to version 2. The updates made will most likely be in new commands by adding or removing old unused ones. If your original expansion logic was created to only be compatible with the previous version of the command dictionary and mission model, you need to go through and rewrite/update your existing logic for all the activity_types. 
+For example, say you have a mission model and command dictionary version 1. You have written expansion logic that uses commands from the command dictionary. Later the command dictionary or mission model is updated to version 2.  If your original expansion logic was created to only be compatible with the previous version of the command dictionary or mission model, you need to go through and rewrite/update your existing logic for all the activity_types.
 
-An alternative is that you can use the "expansion_set". This will allow you to copy over a set of logic into a new "expansion_set" without manually changing anything in your code. Some expansion logic might not be valid anymore but the user can decide which expansion logic to copy over to the new set containing the update command dictionary or mission model.
+An alternative is that you can use the "expansion_set". This will allow you to copy over a set of expansion logic into a new "expansion_set" without manually changing anything in your code. Some expansion logic might not be valid anymore but the user can decide which expansion logic to copy over to the new set containing the updated command dictionary or mission model.
 
 A future feature will inform users of which expansion rules are compatible/incompatible for the selected mission model and command dictionary,
 making the migration of expansion_sets easier.
