@@ -1,3 +1,5 @@
+**Note: Automated scheduling eDSL is under heavy development. This documentation will change regularly.**
+
 ## Introduction
 
 This guide explains how to use the scheduling service with the latest version of Aerie. 
