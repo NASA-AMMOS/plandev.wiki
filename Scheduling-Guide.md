@@ -1,0 +1,115 @@
+## Introduction
+
+This guide explains how to use the scheduling service with the latest version of Aerie. 
+
+The scheduling service allows you to add activities to a plan based on goals that you define. These goals are defined in [TypeScript](https://www.typescriptlang.org/), using a library provided by Aerie.
+
+> This guide assumes some very basic familiarity with programming (terminology like functions, arguments, return values, types, and objects will not be explained), but it does not assume the reader has seen TypeScript or JavaScript before.
+
+### Prerequisites
+
+* You will need to have uploaded a Mission Model
+* You will need to have created a plan from that mission model
+
+### Steps
+
+1. Authoring a new goal
+2. Specifying the order of goals
+3. Running the scheduler
+
+## Authoring a new goal
+
+In the Aerie UI, open the scheduling pane, and click `New Goal`. This will open a text editor, with the following default text:
+
+```typescript
+export default (): Goal => {
+  // Your code here
+}
+```
+
+This is a TypeScript function that takes no arguments and returns a Goal.
+
+To unpack all of the parts:
+-  `export default` signals to Aerie that this is the function that defines the Goal.
+- `() => {}` in TypeScript is called an [arrow function](https://www.tutorialsteacher.com/typescript/arrow-function).
+  - The parenthesis `()` represent the parameters that the function takes. Scheduling goals cannot take any parameters, so these parenthesis must be empty.
+  - The curly braces `{}` represent the definition of the goal. The return statement for the function must go inside the braces.
+- The `: Goal` part signifies that this function returns a Goal. TypeScript will check that the function does indeed return a Goal - if it does not, it will underline your code in red.
+
+The code provided when you click `New Goal` is incomplete - the function does not yet return a Goal, so you should see the word `Goal` underlined in red:
+![Screen Shot 2022-04-04 at 9 47 26 AM](https://user-images.githubusercontent.com/1189602/161592529-5abff638-bec7-4c19-a0c0-639e1bf35d98.png)
+
+Mousing over the word Goal, you should see something akin to the following message:
+```
+A function whose declared type is neither 'void' nor 'any' must return a value.
+```
+
+This message means that the function has promised to return a value, but it currently lacks a return statement. Between the curly braces, add the following code: `return Goal.ActivityRecurrenceGoal()`:
+
+```typescript
+export default (): Goal => {
+  return Goal.ActivityRecurrenceGoal() // <---- this is the new code
+}
+```
+
+Now, the editor should tell you that `ActivityRecurrenceGoal()` takes one argument.
+![Screen Shot 2022-04-04 at 9 53 48 AM](https://user-images.githubusercontent.com/1189602/161593612-b23560ea-c3b9-44c8-bac4-620e98d76356.png)
+
+The argument that we're missing is the "options" object. Objects in typescript are defined using curly braces `{}` with key-value pairs, like so: 
+
+```typescript
+{
+  key: value
+}
+```
+
+If we pass an empty object `{}` to `ActivityRecurrenceGoal`, we will get a new error message that will tell us what keys our object will need:
+```typescript
+export default (): Goal => {
+  return Goal.ActivityRecurrenceGoal({}) // <---- the empty object is written as {}
+}
+```
+
+```
+Argument of type '{}' is not assignable to parameter of type '{ activityTemplate: ActivityTemplate; interval: number; }'.
+  Type '{}' is missing the following properties from type '{ activityTemplate: ActivityTemplate; interval: number; }': activityTemplate, interval
+```
+
+This error message tells us that our object is missing two keys: `activityTemplate`, and `interval`. If we look up the definition of `ActivityRecurrenceGoal` in the scheduling documentation, we will see that it does indeed need an activity template and an interval. Let's add those:
+
+```typescript
+export default (): Goal => {
+    return Goal.ActivityRecurrenceGoal({
+        activityTemplate: null,
+        interval: 24 * 60 * 60 * 1000 * 1000 // 24 hours in microseconds
+    })
+}
+```
+
+Now, we just need to finish specifying the **activityTemplate**. Start by typing `ActivityTemplates.` (note the period), and select an activity type. Provide your activity an object with the arguments that that activity takes. Once the editor is no longer underlining your code, hit `Schedule & Analyze` and observe that your new activities were added to the plan.
+
+
+## Specifying the order of goals
+
+The Aerie scheduler accepts a list of goals, and tries to satisfy them one by one by adding activities to your plan. We refer to this list of goals as a **scheduling specification**. Currently, Aerie creates one scheduling specification per plan. A goal's **priority** is simply a number reflecting that goal's position in the scheduling specification. The first goal will always have priority `0`, and the n-th goal will always have priority `n - 1`.
+
+## Scheduling DSL Documentation
+Here you will find the full set of features in the scheduling DSL.
+
+### ActivityTemplate
+An ActivityTemplate specifies the type of an activity, as well as the arguments it should be given. ActivityTemplates are generated for each mission model. You can get the full list of ActivityTemplates by typing `ActivityTemplates.` (note the period) into the scheduling goal editor, and viewing the auto-complete options.
+
+### Goal Types
+#### Activity Recurrence Goal
+The Activity Recurrence Goal (sometimes referred to as a "frequency goal") specifies that a certain activity should occur repeatedly throughout the plan, at some given interval.
+##### Inputs
+- **activityTemplate**: the description of the activity whose recurrence we're interested in.
+- **interval**: a Duration of time specifying how often this activity must occur
+
+##### Behavior
+This interval is treated as an upper bound - so if the activity occurs more frequently, that is not considered a failure.
+
+The scheduler will find places in the plan where the given activity has not occurred within the given interval, and it will place an instance of that activity there.
+
+> Note: The interval is measured between the _start times_ of two activity instances. Neither the duration, nor the end time of the activity are examined by this goal.
+
