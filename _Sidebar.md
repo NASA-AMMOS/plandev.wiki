@@ -12,6 +12,7 @@
   * [Creating Plans](https://github.com/NASA-AMMOS/aerie/wiki/Creating-Plans)
   * [Constraints](https://github.com/NASA-AMMOS/aerie/wiki/Constraints)
   * [Precomputed Profiles](https://github.com/NASA-AMMOS/aerie/wiki/Precomputed-Profiles)
+  * [Automated Scheduling](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide)
   * [Glossary](https://github.com/NASA-AMMOS/aerie/wiki/Glossary)
 
 ## [Command Expansion Guide](https://github.com/NASA-AMMOS/aerie/wiki/Command-Expansion-Guide)
