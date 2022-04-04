@@ -15,9 +15,9 @@ The scheduling service allows you to add activities to a plan based on goals tha
 
 ### Steps
 
-1. Authoring a new goal
-2. Specifying the order of goals
-3. Running the scheduler
+1. [Authoring a new goal](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#authoring-a-new-goal)
+2. [Specifying the order of goals](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#specifying-the-order-of-goals)
+3. [Running the scheduler](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#scheduling-dsl-documentation)
 
 ## Authoring a new goal
 
