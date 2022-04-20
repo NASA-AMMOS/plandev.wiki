@@ -18,7 +18,7 @@ individual simulations may set missing arguments or override existing arguments 
 Formalized loosely, the sets of arguments at play here are:
 - **T**, the template-defined arguments provided at plan creation time.
 - **S**, the simulation-defined arguments provided prior to simulation invocation.
-- **E**, the effective set of arguments derived from the intersection between **T** and **S**. Any duplicates will be resolved as **S** arguments. This set is ultimately used in a simulation.
+- **M**, the merged set of arguments derived from the union between **T** and **S**. Any duplicates will be resolved using arguments from **S**. This set is ultimately used in a simulation.
 
 ## Using GraphQL API
 
