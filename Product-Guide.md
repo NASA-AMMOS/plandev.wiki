@@ -69,7 +69,7 @@ The workload that can be submitted to Aerie is highly dependent on the computati
 | Aerie Commanding | 27184 | No |
 | Aerie Gateway | 9000 | Yes |
 | Aerie Merlin | 27183 | No |
-| Aerie Merlin Worker | none | No |
+| Aerie Merlin Worker | None | No |
 | Aerie Scheduler | 27185 | No |
 | Aerie UI | 80 | Yes |
 | Hasura | 8080 | Yes |
