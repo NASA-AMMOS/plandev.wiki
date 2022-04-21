@@ -180,7 +180,7 @@ public Map<String, Long> run(final Mission mission) {
 
 ## Duration Types
 
-The scheduler places activities in a plan to try achieving scheduling goals. 
+The scheduler (see [Scheduling Guide](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide)) places activities in a plan to try achieving scheduling goals. 
 
 As the effect model of an activity is not accessible to the scheduler, its duration can only be computed by simulation. Satisfying temporal constraints associated with the scheduling of this activity ("activity A must end before activity B ") may lead to multiple simulations and thus more computation time. 
 
