@@ -177,7 +177,7 @@ public Map<String, Long> run(final Mission mission) {
 }
 ```
 
- # Duration types
+## Duration types
 
 The scheduler places activities in a plan to try achieving scheduling goals. 
 
