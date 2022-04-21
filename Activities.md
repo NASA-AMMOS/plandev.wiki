@@ -244,10 +244,10 @@ public final class RunHeater {
         final double totalEnergyUsed = durationInSeconds * energyConsumptionRate;
         mission.batteryCapacity.use(totalEnergyUsed);
 		
-		durationPowerOff = 100L;
-		durationPowerOn = durationInSeconds - durationPowerOff;
+	durationPowerOff = 100L;
+	durationPowerOn = durationInSeconds - durationPowerOff;
 	
-		delay(durationPowerOn, Duration.SECONDS);
+	delay(durationPowerOn, Duration.SECONDS);
         call(new PowerOffHeater(durationPowerOff))
     }
 }
