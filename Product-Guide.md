@@ -64,7 +64,7 @@ The workload that can be submitted to Aerie is highly dependent on the computati
 
 ## TCP Port Requirements
 
-| Service | Port | Public |
+| Service | Default Port | Public |
 | --- | --- | --- |
 | Aerie Commanding | 27184 | No |
 | Aerie Gateway | 9000 | Yes |
