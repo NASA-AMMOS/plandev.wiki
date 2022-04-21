@@ -176,3 +176,84 @@ public Map<String, Long> run(final Mission mission) {
                   "energy_consumption_rate", (Long) energyConsumptionRate);
 }
 ```
+
+ # Duration types
+
+The scheduler places activities in a plan to try achieving scheduling goals. 
+
+As the effect model of an activity is not accessible to the scheduler, its duration can only be computed by simulation. Satisfying temporal constraints associated with the scheduling of this activity ("activity A must end before activity B ") may lead to multiple simulations and thus more computation time. 
+
+However, it is possible to provide information about how the duration of an activity is determined to help the scheduler.
+
+ The duration of an activity is said to be: 
+ -  **controllable** if it is ***only*** determined by one of the activity parameter.
+ -  **uncontrollable** otherwise. 
+
+By default, the duration of an activity is uncontrollable. To specify that the duration of an activity is controllable, the `@ControllableDuration` annotation can be added to the effect model method such as in the example below:
+
+```java
+@ActivityType("RunHeater")
+public final class RunHeater {
+    private static final int energyConsumptionRate = 1000;
+
+    @Parameter
+    public long durationInSeconds;
+
+    @Validation("duration must be positive")
+    public boolean validateDuration() {
+        return durationInSeconds > 0;
+    }
+
+    @EffectModel
+    @ControllableDuration(parameterName = "durationInSeconds")
+    public void run(final Mission mission) {
+        spawn(new PowerOnHeater());
+
+        final double totalEnergyUsed = durationInSeconds * energyConsumptionRate;
+        mission.batteryCapacity.use(totalEnergyUsed);
+
+        delay(durationInSeconds, Duration.SECONDS);
+    }
+}
+```
+
+Note that compared to the `RunHeater` activity present in the previous paragraphs, the `call(new PowerOffHeater())` at the end of the effect model has been removed because (1) it would have made the duration of the activity depend on the duration of the `PowerOffHeater` activity, (2) we assume `PowerOffHeater` has an uncontrollable duration.
+Spawning another activity does not affect the duration of this activity as they run in parallel.
+
+However, let's say `PowerOffHeater` also has a controllable duration that is passed through a parameter, we could write the following activity:
+
+```java
+@ActivityType("RunHeater")
+public final class RunHeater {
+    private static final int energyConsumptionRate = 1000;
+
+    @Parameter
+    public long durationInSeconds;
+
+    @Validation("duration must be positive")
+    public boolean validateDuration() {
+        return durationInSeconds > 0;
+    }
+
+    @EffectModel
+    @ControllableDuration(parameterName = "durationInSeconds")
+    public void run(final Mission mission) {
+        spawn(new PowerOnHeater());
+
+        final double totalEnergyUsed = durationInSeconds * energyConsumptionRate;
+        mission.batteryCapacity.use(totalEnergyUsed);
+		
+		durationPowerOff = 100L;
+		durationPowerOn = durationInSeconds - durationPowerOff;
+	
+		delay(durationPowerOn, Duration.SECONDS);
+        call(new PowerOffHeater(durationPowerOff))
+    }
+}
+```
+
+Even though the duration of `RunHeater` depends on the (fixed) duration of `PowerOffHeater` , we know its duration will be equal to `durationInSeconds`, making the activity effectively controllable. 
+
+The annotation `@ControllableDuration(parameterName = "durationInSeconds")` has no other effect than to tell the scheduler that the duration of this activity can be controlled via the `durationInSeconds` parameter.  It acts like a contract between the mission model and the scheduler, ensuring that the duration of the activity will be equal to the duration specified by `durationInSeconds`. 
+
+After being given this information, the scheduler considers it can control the duration of the activity which will thus require less simulations, significantly improving scheduling performance for this activity type. 
