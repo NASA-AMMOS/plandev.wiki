@@ -7,6 +7,17 @@ See the [UI view JSON schema specification](https://github.com/NASA-AMMOS/aerie-
 This is the main interface for the planning UI view.
 
 ```ts
+type ViewActivityTable = {
+  columnDefs: ColumnDef[];
+  id: number;
+};
+
+type ViewIFrame = {
+  id: number;
+  src: string;
+  title: string;
+};
+
 type ViewMeta = {
   owner: string;
   timeCreated: number;
@@ -15,7 +26,10 @@ type ViewMeta = {
 };
 
 type ViewPlan = {
-  sections: ViewPlanSection[];
+  activityTables: ViewActivityTable[];
+  iFrames: ViewIFrame[];
+  layout: Grid;
+  timelines: Timeline[];
 };
 
 interface View {
@@ -39,29 +53,19 @@ For example, here is a JSON object that implements the `View` interface:
   },
   "name": "Example View",
   "plan": {
-    "sections": []
+    "activityTables": []
+    "iFrames": [],
+    "layout": {},
+    "timelines": []
   }
 }
 ```
 
-## View Plan Sections
+## View Layout
 
-A planning UI view consists of a list of sections, and each `ViewPlanSection` has the following interface:
-
+A planning UI view consists of a layout which describes the different visible components and how they are arranged in rows and columns of a grid.
+ 
 ```ts
-interface ViewPlanSection {
-  id: number;
-  iframe?: {
-    src: string;
-  };
-  size: number;
-  table?: {
-    columns: string[];
-    type: 'activity';
-  };
-  timeline?: Timeline;
-  type: 'iframe' | 'table' | 'timeline';
-}
 ```
 
 ### Types
