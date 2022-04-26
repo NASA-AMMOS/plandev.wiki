@@ -4,7 +4,7 @@ See the [UI view JSON schema specification](https://github.com/NASA-AMMOS/aerie-
 
 ## View
 
-This is the main interface for the planning UI view.
+This is the main type interface for the planning UI view:
 
 ```ts
 type ViewActivityTable = {
@@ -63,8 +63,8 @@ For example, here is a JSON object that implements the `View` interface:
 
 ## View Layout (Grid)
 
-A planning UI view consists of a layout which describes the different visible components and how they are arranged in rows and columns. The layout follows the `Grid` type definitions:
- 
+A planning UI view consists of a layout which describes the different visible components and how they are arranged in resizeable rows and columns. The layout follows the following `Grid` type definitions:
+
 ```ts
 type GridComponentName =
   | 'ActivityForm'
@@ -120,7 +120,7 @@ type GridRows = {
 type Grid = GridColumns | GridComponent | GridGutter | GridRows;
 ```
 
-An example grid layout JSON definition:
+For example, here is a grid layout definition in JSON:
 
 ```json
 {
