@@ -120,7 +120,44 @@ type GridRows = {
 type Grid = GridColumns | GridComponent | GridGutter | GridRows;
 ```
 
-### View Timeline
+An example grid layout JSON definition:
+
+```json
+{
+  "columnSizes": "1fr 3px 2fr 3px 1fr",
+  "columns": [
+    { "componentName": "ActivityForm", "id": 1, "type": "component" },
+    { "id": 2, "track": 1, "type": "gutter" },
+    {
+      "id": 3,
+      "rowSizes": "70% 3px 1fr",
+      "rows": [
+        {
+          "componentName": "Timeline",
+          "id": 4,
+          "timelineId": 0,
+          "type": "component"
+        },
+        { "id": 5, "track": 1, "type": "gutter" },
+        {
+          "activityTableId": 0,
+          "componentName": "ActivityTable",
+          "id": 6,
+          "type": "component"
+        }
+      ],
+      "type": "rows"
+    },
+    { "id": 7, "track": 3, "type": "gutter" },
+    { "componentName": "ActivityTypes", "id": 8, "type": "component" }
+  ],
+  "gridName": "Activities",
+  "id": 0,
+  "type": "columns"
+}
+```
+
+## View Timeline
 
 The `timeline` section allows you to specify visualizations of time-ordered data (i.e. activities or resources). Here is the interface of a timeline:
 
