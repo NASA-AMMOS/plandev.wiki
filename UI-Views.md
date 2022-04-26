@@ -61,7 +61,7 @@ For example, here is a JSON object that implements the `View` interface:
 }
 ```
 
-## View Layout
+## View Layout (Grid)
 
 A planning UI view consists of a layout which describes the different visible components and how they are arranged in rows and columns. The layout follows the `Grid` type definitions:
  
@@ -120,48 +120,9 @@ type GridRows = {
 type Grid = GridColumns | GridComponent | GridGutter | GridRows;
 ```
 
-### Types
+### View Timeline
 
-There are currently three types of supported sections: `iframe`, `table`, and `timeline`. The following sections will detail how to create each of these section types.
-
-#### Inline Frame (iframe)
-
-The [iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) section allows you to embed a custom HTML page inside of the section. The `src` property is a URL of the HTML page you are embedding in the section. Here is a basic example of specifying an iframe section:
-
-```json
-{
-  "id": 0,
-  "iframe": {
-    "src": "https://iss-sim.spacex.com/"
-  },
-  "size": 100,
-  "type": "iframe"
-}
-```
-
-#### Table
-
-The `table` section allows you to view data as a table with columns and rows. You can currently only create table sections for activity data. The table object specifies the columns you want to see in your data. For example if you want to see an activities `startTimestamp` property you specify it in the column. There is also a special `select` column that allows the column to be selected. Here is a basic example of specifying a table section:
-
-```json
-{
-  "id": 1,
-  "size": 100,
-  "table": {
-    "columns": [
-      "select",
-      "type",
-      "startTimestamp"
-    ],
-    "type": "activity"
-  },
-  "type": "table"
-}
-```
-
-#### Timeline
-
-The `timeline` section allows you to specify visualizations of time-ordered data. Here is the interface of a timeline:
+The `timeline` section allows you to specify visualizations of time-ordered data (i.e. activities or resources). Here is the interface of a timeline:
 
 ```ts
 interface Timeline {
