@@ -159,7 +159,7 @@ For example, here is a grid layout definition in JSON:
 
 ## View Timeline
 
-The `timeline` section allows you to specify visualizations of time-ordered data (i.e. activities or resources). Here is the interface of a timeline:
+The `timelines` section allows you to specify a list of `timeline` visualizations which display time-ordered data (i.e. activities or resources). Here is the interface of a timeline:
 
 ```ts
 interface Timeline {
