@@ -49,7 +49,7 @@ For example, here is a JSON object that implements the `View` interface:
     "owner": "system",
     "timeCreated": 1615235211527,
     "timeUpdated": 1615235211527,
-    "version": "0.10.0"
+    "version": "0.11.1"
   },
   "name": "Example View",
   "plan": {
@@ -63,9 +63,61 @@ For example, here is a JSON object that implements the `View` interface:
 
 ## View Layout
 
-A planning UI view consists of a layout which describes the different visible components and how they are arranged in rows and columns of a grid.
+A planning UI view consists of a layout which describes the different visible components and how they are arranged in rows and columns. The layout follows the `Grid` type definitions:
  
 ```ts
+type GridComponentName =
+  | 'ActivityForm'
+  | 'ActivityTable'
+  | 'ActivityTypes'
+  | 'ConstraintEditor'
+  | 'Constraints'
+  | 'ConstraintViolations'
+  | 'IFrame'
+  | 'SchedulingEditor'
+  | 'Scheduling'
+  | 'Simulation'
+  | 'Timeline'
+  | 'TimelineForm'
+  | 'ViewEditor'
+  | 'Views';
+
+type GridComponent = {
+  activityTableId?: number;
+  componentName: GridComponentName;
+  gridName?: GridName;
+  iFrameId?: number;
+  id: number;
+  timelineId?: number;
+  type: 'component';
+};
+
+type GridColumns = {
+  gridName?: GridName;
+  id: number;
+  columns: Grid[];
+  columnSizes: string;
+  type: 'columns';
+};
+
+type GridGutter = {
+  gridName?: GridName;
+  id: number;
+  track: number;
+  type: 'gutter';
+};
+
+type GridName = 'Activities' | 'Constraints' | 'Custom' | 'Scheduling' | 'Simulation' | 'Timeline' | 'Views';
+
+type GridRows = {
+  gridName?: GridName;
+  id: number;
+  rows: Grid[];
+  rowSizes: string;
+  type: 'rows';
+};
+
+type Grid = GridColumns | GridComponent | GridGutter | GridRows;
 ```
 
 ### Types
