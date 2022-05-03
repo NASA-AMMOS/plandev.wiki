@@ -23,7 +23,7 @@ mutation createExpansionSet {
     missionModelId: 1
     expansionIds: [1,2,4,9]
   ) {
-    expansionSetID
+    id
   }
 }
 ```
@@ -39,7 +39,7 @@ mutation createExpansionSet {
     missionModelId: 2
     expansionIds: [1,2,9]
   ) {
-    expansionSetID
+    id
   }
 }
 ```
