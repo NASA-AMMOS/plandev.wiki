@@ -17,3 +17,5 @@ mutation LinkActivityToSequence(
     }
 }
 ```
+
+Note: An activity instance can only be associated with one sequence
