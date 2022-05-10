@@ -23,8 +23,9 @@
   * [Create an Expansion Set](https://github.com/NASA-AMMOS/aerie/wiki/Create-an-Expansion-Set)
   * [Expand the Plan](https://github.com/NASA-AMMOS/aerie/wiki/Expand-the-Plan)
   * [Get Expanded Commands](https://github.com/NASA-AMMOS/aerie/wiki/Get-Expanded-Commands)
-  * [Creating Sequences](https://github.com/NASA-AMMOS/aerie/wiki/Creating-Sequences)
-  * [Linking Activity Instances to Sequences](https://github.com/NASA-AMMOS/aerie/wiki/Linking-Activity-Instances-to-Sequences)
+  * [Create Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Create-Sequence)
+  * [Link Activity Instance to a Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Link-Activity-Instance-to-a-Sequences)
+  * [Retrieve SeqJson Serialization of a Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Retrieve-SeqJson-Serialization-of-a-Sequence)
 
 ## [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.com/NASA-AMMOS/aerie/wiki/Merlin-Activity-Plans)
