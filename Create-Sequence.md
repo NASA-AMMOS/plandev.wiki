@@ -20,3 +20,5 @@ mutation CreateSequence(
 Where the seqId is the id you want assigned to the sequence and simulationDatasetId is the id of the simulation dataset for the simulation you wish to create the sequence for.
 
 Note: You can only have one of any given seqId for a given simulationDataset
+
+Continue to [Link Activity to Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Link-Activity-Instance-to-Sequence)
