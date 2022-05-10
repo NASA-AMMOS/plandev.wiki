@@ -24,6 +24,7 @@
   * [Expand the Plan](https://github.com/NASA-AMMOS/aerie/wiki/Expand-the-Plan)
   * [Get Expanded Commands](https://github.com/NASA-AMMOS/aerie/wiki/Get-Expanded-Commands)
   * [Creating Sequences](https://github.com/NASA-AMMOS/aerie/wiki/Creating-Sequences)
+  * [Linking Activity Instances to Sequences](https://github.com/NASA-AMMOS/aerie/wiki/Linking-Activity-Instances-to-Sequences)
 
 ## [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.com/NASA-AMMOS/aerie/wiki/Merlin-Activity-Plans)
