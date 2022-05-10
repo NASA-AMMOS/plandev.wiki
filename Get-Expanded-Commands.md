@@ -20,3 +20,5 @@ query getCommandsByActivityInstance {
   }
 }
 ```
+
+Continue to [Create Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Create-Sequence)
