@@ -19,3 +19,5 @@ mutation LinkActivityToSequence(
 ```
 
 Note: An activity instance can only be associated with one sequence
+
+Continue to [Retrieve SeqJson Serialization of Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Retrieve-SeqJson-Serialization-of-Sequence)
