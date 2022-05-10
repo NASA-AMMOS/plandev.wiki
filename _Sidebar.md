@@ -24,7 +24,7 @@
   * [Expand the Plan](https://github.com/NASA-AMMOS/aerie/wiki/Expand-the-Plan)
   * [Get Expanded Commands](https://github.com/NASA-AMMOS/aerie/wiki/Get-Expanded-Commands)
   * [Create Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Create-Sequence)
-  * [Link Activity Instance to a Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Link-Activity-Instance-to-a-Sequences)
+  * [Link Activity Instance to a Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Link-Activity-Instance-to-a-Sequence)
   * [Retrieve SeqJson Serialization of a Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Retrieve-SeqJson-Serialization-of-a-Sequence)
 
 ## [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
