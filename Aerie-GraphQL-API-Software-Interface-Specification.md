@@ -180,7 +180,7 @@ query {
     name
     start_time
     duration
-  	model_id
+    model_id
   }
 }
 ```
@@ -205,7 +205,7 @@ Returns activity instances
 ```graphql
 query {
   plan_by_pk(id: 1) {	
-		activities {
+      activities {
       id
       type
       arguments
