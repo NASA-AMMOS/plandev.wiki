@@ -21,4 +21,4 @@ Where the seqId is the id you want assigned to the sequence and simulationDatase
 
 Note: You can only have one of any given seqId for a given simulationDataset
 
-Continue to [Link Activity to Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Link-Activity-Instance-to-Sequence)
+Continue to [Link Simulated Activity to Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Link-Simulated-Activity-to-Sequence)
