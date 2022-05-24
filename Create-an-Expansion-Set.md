@@ -16,7 +16,7 @@ making the migration of expansion_sets easier.
 
 That was a lot to take in. Let's create our own expansion set and tie everything together. Below is an example GraphGL to create an "expansion_set". With the 4 expansion logic defined we want to group them with command dictionary and mission model version 1.
 
-```
+```gql
 mutation createExpansionSet {
   createExpansionSet(
     commandDictionaryId: 1
@@ -32,7 +32,7 @@ mutation createExpansionSet {
 
 Now let us say the mission model has changed and out of the 4 activity_types defined in the mission model we are dropping one of them. We will only copy over the expansion logic that is valid in this new set.
 
-```
+```gql
 mutation createExpansionSet {
   createExpansionSet(
     commandDictionaryId: 1
@@ -48,7 +48,7 @@ mutation createExpansionSet {
 
 Below is a way to list the created expansion sets in GraphGL:
 
-```
+```gql
 query getAllExpansionSet {
   expansion_set {
     id
@@ -66,8 +66,9 @@ query getAllExpansionSet {
 }
 ```
 
-Get an `expansion_set` for a particular `mission_model` or `command dictionary`
-```
+Get an `expansion_set` for a particular `mission_model` or `command dictionary`:
+
+```gql
 query getSpecificExpansionSet {
   expansion_set(where: {command_dictionary: {id: {_eq: 1}}, mission_model_id: {_eq: 1}}) {
     id
