@@ -11,7 +11,7 @@ Uploading a command dictionary is very simple using graphQL. In order to upload 
 
 Take the base64 string and add it to the call at <INSERT>
 
-```
+```gql
 mutation Upload {
   uploadDictionary(dictionary: "<INSERT>") {
     id
@@ -25,7 +25,7 @@ A successful upload will return an `id` used to retrieve the library. Running th
 
 1. Run this graphQL command below
 
-```
+```gql
 query commandTypescript {
   getCommandTypeScript(commandDictionaryId: "1") {
     typescript
