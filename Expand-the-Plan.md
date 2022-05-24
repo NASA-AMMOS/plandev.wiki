@@ -15,7 +15,7 @@ At this time you will have to use the Hasura Action API in order to expand the p
 
 Below is the command to retrieve an `expansionSetID`
 
-```
+```gql
 query getExpansionSet {
   expansion_set(where: {mission_model_id: {_eq: 1}, command_dictionary: {id: {_eq: 1}}}) {
     id
@@ -26,7 +26,7 @@ query getExpansionSet {
 
 Below are the commands to retrieve the `simulationDatasetId`
 
-```
+```gql
 query GetSimulationIDFromPlanID {
   simulation(where: {plan_id: {_eq: 1}}) {
     id
@@ -48,7 +48,7 @@ query GetSimulationDataSetFromSimulationID {
 
 Once you are ready, set up the plan, and retrieve the correct data. Below is an example of the Hasura Action you will use to expand the plan. 
 
-```
+```gql
 mutation expandAllInPlan {
   expandAllActivities(expansionSetId: 1, simulationDatasetId: 5) {
     id
