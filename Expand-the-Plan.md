@@ -21,7 +21,7 @@ query getExpansionSet {
     id
   }
 }
-// id : 1
+# id : 1
 ```
 
 Below are the commands to retrieve the `simulationDatasetId`
@@ -32,7 +32,7 @@ query GetSimulationIDFromPlanID {
     id
   }
 }
-// id : 3 use below
+# id : 3 use below
 
 
 query GetSimulationDataSetFromSimulationID {
@@ -41,7 +41,7 @@ query GetSimulationDataSetFromSimulationID {
   }
 }
 
-// id : 5
+# id : 5
 ```
 
 ### Expanding
