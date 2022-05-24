@@ -1,6 +1,19 @@
-Once a sequence is created, you can link simulated activities to the sequence. Linking simulated activities to a sequence specifies that that activity's commands should be included in the sequence.
+Once a sequence is created, you can link simulated activities to the sequence. Linking simulated activities to a sequence specifies that that activity's commands should be included in the sequence. You can retrieve the simulated activities to determine which to associated with the following query
+```graphql
+query GetSimulatedActivities(
+    $simulationDatasetId: Int!
+) {
+    simulated_activity(where: { simulation_dataset_id: {_eq: $simulationDatasetId } }) {
+        id
+        start_offset
+        duration
+        activity_type_name
+        attributes
+    }
+}
+```
 
-Linking an activity to a sequence is a simple API call
+Linking an activity to a sequence is then a simple API call using the id from above
 
 ```graphql
 mutation LinkSimulatedActivityToSequence(
