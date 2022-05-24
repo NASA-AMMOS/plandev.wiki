@@ -1,4 +1,4 @@
-Once a sequence is created, you can link simulated activities to the sequence. Linking simulated activities to a sequence specifies that that activity's commands should be included in the sequence. You can retrieve the simulated activities for a simulation dataset to determine which to associated with the following query
+Once a sequence is created, you can link simulated activities to the sequence. Linking simulated activities to a sequence specifies that that activity's commands should be included in the sequence. Note that a simulated activity is NOT the same as an activity inserted in the plan, but the result of simulation on that plan and the ids are NOT interchangeable. You can retrieve the simulated activities for a simulation dataset to determine which to associated with the following query
 ```graphql
 query GetSimulatedActivities(
     $simulationDatasetId: Int!
