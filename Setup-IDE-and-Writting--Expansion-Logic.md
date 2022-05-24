@@ -20,7 +20,7 @@ Setup:
 3. Create an expansion logic file. You can name it whatever you like. `ex. BakeBananaBreadExpansionLogic.ts`
 4. Add the following below which is a boilerplate template
 
-```
+```ts
 // This is the entry point for the expansion - name it whatever you want, it just has to be the default export
 export default function CommandExpansion(
   // Everything related to this activity
