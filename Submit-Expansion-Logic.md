@@ -6,7 +6,7 @@ Once you've defined your expansion logic you need to upload it back to the comma
 1. Convert your expansion logic to base64 using https://www.base64decode.org/
 2. Use the GraphQL to upload the expansion logic file for the activity_type
 
-```
+```gql
 mutation uploadExpansionLogic {
   addCommandExpansionTypeScript(
     activityTypeName: "BakeBananaBread"
@@ -21,7 +21,7 @@ mutation uploadExpansionLogic {
 
 If you would like to retrieve an expansion logic for modification use this GraphQL API below:
 
-```
+```gql
 query MyQuery {
   expansion_rule(where: {id: {_eq: "1"}}) {
     expansion_logic
@@ -31,8 +31,9 @@ query MyQuery {
 }
 ```
 
-Retrieve a specific activity_type's logic
-```
+Retrieve a specific activity_type's logic:
+
+```gql
 query MyQuery {
   expansion_rule(where: {activity_type: {_eq: "BakeBananaBread"}}) {
     expansion_logic
