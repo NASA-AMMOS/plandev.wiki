@@ -4,7 +4,7 @@ Upon the selection of an `activity_type`, the command expansion service will gen
 
 1. Run the graphQL query below
 
-```
+```gql
 query activityTypescript {
   getActivityTypeScript(
     activityTypeName: "BakeBananaBread"
