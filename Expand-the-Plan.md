@@ -1,4 +1,4 @@
-### Introduction: 
+### Introduction
 
 Now for the exciting part! We can finally expand the plan into commands. To do that, we'll need to set up a couple of things with your plan. 
 
@@ -11,7 +11,6 @@ At this time you will have to use the Hasura Action API in order to expand the p
 
 * `expansionSetID`
 * `simulationDatasetId`
-
 
 Below is the query to retrieve an `expansionSetID`:
 
@@ -41,7 +40,7 @@ query GetSimulationDatasetId {
 
 ### Expanding
 
-Once you are ready, set up the plan, and retrieve the correct data. Below is an example of the Hasura Action you can use to expand a plan: 
+Below is an example of the Hasura Action you can use to expand a plan: 
 
 ```gql
 mutation ExpandPlan {
