@@ -13,7 +13,7 @@ At this time you will have to use the Hasura Action API in order to expand the p
 * `simulationDatasetId`
 
 
-Below is the query to retrieve an `expansionSetID`
+Below is the query to retrieve an `expansionSetID`:
 
 ```gql
 query GetExpansionSet {
@@ -25,7 +25,7 @@ query GetExpansionSet {
 # id : 1
 ```
 
-Below is the query to retrieve the `simulationDatasetId`
+Below is the query to retrieve the `simulationDatasetId`:
 
 ```gql
 query GetSimulationDatasetId {
