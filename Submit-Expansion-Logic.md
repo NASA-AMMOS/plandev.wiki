@@ -16,15 +16,15 @@ mutation UploadExpansionLogic(
 }
 ```
 
-where `$activityTypeName` is the name of the activity type of the expansion and `$expansionLogic` is the typescript string of the expansion rule logic.
-
 **Retrieve**
 
 If you would like to retrieve an expansion logic for modification use this GraphQL API below:
 
 ```gql
-query MyQuery {
-  expansion_rule(where: {id: {_eq: "1"}}) {
+query GetExpansionLogic(
+  $expansionRuleId: Int!
+) {
+  expansion_rule(where: {id: {_eq: $expansionRuleId}}) {
     expansion_logic
     activity_type
     id
@@ -32,11 +32,13 @@ query MyQuery {
 }
 ```
 
-Retrieve a specific activity_type's logic:
+Retrieve a specific activity_type's various expansion logics:
 
 ```gql
-query MyQuery {
-  expansion_rule(where: {activity_type: {_eq: "BakeBananaBread"}}) {
+query GetExpansionLogic(
+  $activityType: String!
+) {
+  expansion_rule(where: {activity_type: {_eq: $activityType}}) {
     expansion_logic
     activity_type
     id
