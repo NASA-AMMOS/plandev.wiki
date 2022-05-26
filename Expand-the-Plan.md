@@ -29,7 +29,7 @@ Below is the query to retrieve the `simulationDatasetId`
 
 ```gql
 query GetSimulationDatasetId {
-  simulation(where: { plan_id: { _eq: 1 } }, order_by: { dataset: { id: desc} }, limit: 1) {
+  simulation(where: { plan_id: { _eq: 1 } }, order_by: { dataset: { id: desc } }, limit: 1) {
     dataset {
       id
     }
