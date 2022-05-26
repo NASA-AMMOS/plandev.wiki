@@ -4,11 +4,13 @@ We recommend using the latest command dictionary as a starting point. This will 
 
 **Upload**
 
-Uploading a command dictionary is very simple using graphQL. In order to upload a command dictionary, login to the Aerie UI and navigate to the GraphQL Playground. From there, you will use our pre-defined mutation to upload the command dictionary. Run this graphQL mutation below to upload the command dictionary where <INSERT> is the string of the command dictionary xml
+Uploading a command dictionary is very simple using graphQL. In order to upload a command dictionary, login to the Aerie UI and navigate to the GraphQL Playground. From there, you will use our pre-defined mutation to upload the command dictionary. Run this graphQL mutation below to upload the command dictionary.
 
 ```gql
-mutation Upload {
-  uploadDictionary(dictionary: "<INSERT>") {
+mutation Upload(
+  $commandDictionaryString: String!
+) {
+  uploadDictionary(dictionary: $commandDictionaryString) {
     id
   }
 }
@@ -21,8 +23,10 @@ A successful upload will return an `id` used to retrieve the library. Running th
 1. Run this graphQL command below
 
 ```gql
-query commandTypescript {
-  getCommandTypeScript(commandDictionaryId: "1") {
+query GetCommandTypescript(
+  $commandDictionaryId: String!
+) {
+  getCommandTypeScript(commandDictionaryId: $commandDictionaryId) {
     typescript
   }
 }
