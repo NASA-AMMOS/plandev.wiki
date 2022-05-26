@@ -13,22 +13,23 @@ At this time you will have to use the Hasura Action API in order to expand the p
 * `simulationDatasetId`
 
 
-Below is the command to retrieve an `expansionSetID`
+Below is the query to retrieve an `expansionSetID`
 
 ```gql
-query getExpansionSet {
-  expansion_set(where: {mission_model_id: {_eq: 1}, command_dictionary: {id: {_eq: 1}}}) {
+query GetExpansionSet {
+  expansion_set(where: { mission_model_id: { _eq: 1 }, command_dictionary: { id: { _eq: 1} } }) {
     id
   }
 }
+
 # id : 1
 ```
 
 Below is the query to retrieve the `simulationDatasetId`
 
 ```gql
-query GetSimulationDataset {
-  simulation(where: { plan_id: { _eq: 1} }, order_by: { dataset: { id: desc} }, limit: 1) {
+query GetSimulationDatasetId {
+  simulation(where: { plan_id: { _eq: 1 } }, order_by: { dataset: { id: desc} }, limit: 1) {
     dataset {
       id
     }
