@@ -12,19 +12,33 @@ An alternative is that you can use the "expansion_set". This will allow you to c
 A future feature will inform users of which expansion rules are compatible/incompatible for the selected mission model and command dictionary,
 making the migration of expansion_sets easier.
 
+The below GraphQL creates and expansion set for a given command dictionary and mission model which includes the provided expansions.
+
+```gql
+mutation CreateExpansionSet(
+  $commandDictionaryId: Int!
+  $missionModelId: Int!
+  $expansionIds: [Int!]!
+) {
+  createExpansionSet(
+    commandDictionaryId: $commandDictionaryId
+    missionModelId: $missionModelId
+    expansionIds: $expansionIds
+  ) {
+    id
+  }
+}
+```
+
 **Ex. 1**
 
 That was a lot to take in. Let's create our own expansion set and tie everything together. Below is an example GraphGL to create an "expansion_set". With the 4 expansion logic defined we want to group them with command dictionary and mission model version 1.
 
-```gql
-mutation createExpansionSet {
-  createExpansionSet(
-    commandDictionaryId: 1
-    missionModelId: 1
-    expansionIds: [1,2,4,9]
-  ) {
-    id
-  }
+```json
+{
+  "commandDictionaryId": 1,
+  "missionModelId": 1,
+  "expansionIds": [1,2,4,9]
 }
 ```
 
@@ -33,14 +47,10 @@ mutation createExpansionSet {
 Now let us say the mission model has changed and out of the 4 activity_types defined in the mission model we are dropping one of them. We will only copy over the expansion logic that is valid in this new set.
 
 ```gql
-mutation createExpansionSet {
-  createExpansionSet(
-    commandDictionaryId: 1
-    missionModelId: 2
-    expansionIds: [1,2,9]
-  ) {
-    id
-  }
+{
+  "commandDictionaryId": 1,
+  "missionModelId": 2,
+  "expansionIds": [1,2,9]
 }
 ```
 
@@ -49,7 +59,7 @@ mutation createExpansionSet {
 Below is a way to list the created expansion sets in GraphGL:
 
 ```gql
-query getAllExpansionSet {
+query GetAllExpansionSets {
   expansion_set {
     id
     command_dictionary {
@@ -66,11 +76,14 @@ query getAllExpansionSet {
 }
 ```
 
-Get an `expansion_set` for a particular `mission_model` or `command dictionary`:
+Get all `expansion_set`'s for a particular `mission_model` or `command dictionary`:
 
 ```gql
-query getSpecificExpansionSet {
-  expansion_set(where: {command_dictionary: {id: {_eq: 1}}, mission_model_id: {_eq: 1}}) {
+query GetSpecificExpansionSet(
+  $commandDictionaryId: Int!
+  $missionModelId: Int!
+) {
+  expansion_set(where: {command_dictionary: {id: {_eq: $commandDictionaryId}}, mission_model_id: {_eq: $missionModelId}}) {
     id
     expansion_rules {
       activity_type
