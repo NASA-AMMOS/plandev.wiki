@@ -24,20 +24,14 @@ query getExpansionSet {
 # id : 1
 ```
 
-Below are the commands to retrieve the `simulationDatasetId`
+Below is the query to retrieve the `simulationDatasetId`
 
 ```gql
-query GetSimulationIDFromPlanID {
-  simulation(where: {plan_id: {_eq: 1}}) {
-    id
-  }
-}
-# id : 3 use below
-
-
-query GetSimulationDataSetFromSimulationID {
-  simulation_dataset(where: {simulation_id: {_eq: 3}}, order_by: {id: desc}, limit: 1) {
-    id
+query GetSimulationDataset {
+  simulation(where: { plan_id: { _eq: 1} }, order_by: { dataset: { id: desc} }, limit: 1) {
+    dataset {
+      id
+    }
   }
 }
 
