@@ -44,7 +44,7 @@ query GetSimulationDatasetId {
 Once you are ready, set up the plan, and retrieve the correct data. Below is an example of the Hasura Action you will use to expand the plan. 
 
 ```gql
-mutation expandAllInPlan {
+mutation ExpandAllInPlan {
   expandAllActivities(expansionSetId: 1, simulationDatasetId: 5) {
     id
     expandedActivityInstances {
