@@ -41,7 +41,7 @@ query GetSimulationDatasetId {
 
 ### Expanding
 
-Once you are ready, set up the plan, and retrieve the correct data. Below is an example of the Hasura Action you will use to expand the plan. 
+Once you are ready, set up the plan, and retrieve the correct data. Below is an example of the Hasura Action you can use to expand a plan: 
 
 ```gql
 mutation ExpandPlan {
