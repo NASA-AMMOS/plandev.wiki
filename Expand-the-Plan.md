@@ -53,8 +53,12 @@ mutation expandAllInPlan {
   expandAllActivities(expansionSetId: 1, simulationDatasetId: 5) {
     id
     expandedActivityInstances {
-      commands
-      errors
+      commands {
+        id
+      }
+      errors {
+        message
+      }
     }
   }
 }
