@@ -4,12 +4,7 @@ We recommend using the latest command dictionary as a starting point. This will 
 
 **Upload**
 
-Uploading a command dictionary is very simple using graphQL. In order to upload a command dictionary, login to the Aerie UI and navigate to the GraphQL Playground. From there, you will use our pre-defined mutation to upload the command dictionary. Base64 encoding is a common way to represent the binary data used in the command dictionary as text. This setup process requires a user to convert the command dictionary into a base64 string. Follow the steps below:
-
-1. Encode the command dictionary XML content as a base64 string
-2. Run this graphQL command below to upload the file 
-
-Take the base64 string and add it to the call at <INSERT>
+Uploading a command dictionary is very simple using graphQL. In order to upload a command dictionary, login to the Aerie UI and navigate to the GraphQL Playground. From there, you will use our pre-defined mutation to upload the command dictionary. Run this graphQL mutation below to upload the command dictionary where <INSERT> is the string of the command dictionary xml
 
 ```gql
 mutation Upload {
@@ -21,7 +16,7 @@ mutation Upload {
 
 **Download Command Library**
 
-A successful upload will return an `id` used to retrieve the library. Running the graphQL query below will retrieve the typescript library. The user will have to decode the base64 string returned:
+A successful upload will return an `id` used to retrieve the library. Running the graphQL query below will retrieve the typescript library.
 
 1. Run this graphQL command below
 
@@ -33,9 +28,7 @@ query commandTypescript {
 }
 ```
 
-2. Copy the base64 string and decode it here https://www.base64encode.org/
-3. Save this to a file named `<command_library>.ts`
-
+2. Save this to a file named `<command_library>.ts`
 
 
  Continue to [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity_Type-library)
