@@ -15,8 +15,11 @@ At this time you will have to use the Hasura Action API in order to expand the p
 Below is the query to retrieve an `expansionSetID`:
 
 ```gql
-query GetExpansionSet {
-  expansion_set(where: { mission_model_id: { _eq: 1 }, command_dictionary: { id: { _eq: 1} } }) {
+query GetExpansionSet(
+  $commandDictionaryId: Int!
+  $missionModelId: Int!
+) {
+  expansion_set(where: { mission_model_id: { _eq: $missionModelId }, command_dictionary: { id: { _eq: $commandDictionaryId} } }) {
     id
   }
 }
@@ -27,8 +30,10 @@ query GetExpansionSet {
 Below is the query to retrieve the `simulationDatasetId`:
 
 ```gql
-query GetSimulationDatasetId {
-  simulation(where: { plan_id: { _eq: 1 } }, order_by: { dataset: { id: desc } }, limit: 1) {
+query GetSimulationDatasetId(
+  $planId: Int!
+) {
+  simulation(where: { plan_id: { _eq: $planId } }, order_by: { dataset: { id: desc } }, limit: 1) {
     dataset {
       id
     }
@@ -42,9 +47,12 @@ query GetSimulationDatasetId {
 
 Below is an example of the Hasura Action you can use to expand a plan: 
 
-```gql
-mutation ExpandPlan {
-  expandAllActivities(expansionSetId: 1, simulationDatasetId: 5) {
+```graphql
+mutation ExpandPlan(
+  $expansionSetId: Int!
+  $simulationDatasetId: Int!
+) {
+  expandAllActivities(expansionSetId: $expansionSetId, simulationDatasetId: $simulationDatasetId) {
     id
     expandedActivityInstances {
       commands {
