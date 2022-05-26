@@ -1,21 +1,22 @@
 **Upload**
 
-Once you've defined your expansion logic you need to upload it back to the commanding server and link it to the `activity_type` you wrote it for. Below you can use the GraphGL to upload the expansion logic. Remember that the logic file needs to be encoded as base64:
-
-
-1. Convert your expansion logic to base64 using https://www.base64decode.org/
-2. Use the GraphQL to upload the expansion logic file for the activity_type
+Once you've defined your expansion logic you need to upload it back to the commanding server and link it to the `activity_type` you wrote it for. Below you can use the GraphGL to upload the expansion logic. Use the GraphQL to upload the expansion logic file for the activity_type
 
 ```gql
-mutation uploadExpansionLogic {
+mutation UploadExpansionLogic(
+  $activityTypeName: String!
+  $expansionLogic: String!
+) {
   addCommandExpansionTypeScript(
-    activityTypeName: "BakeBananaBread"
-    expansionLogic: "aGVsbG8gd29ybGQK"
+    activityTypeName: $activityTypeName
+    expansionLogic: $expansionLogic
   ) {
     id
   }
 }
 ```
+
+where `$activityTypeName` is the name of the activity type of the expansion and `$expansionLogic` is the typescript string of the expansion rule logic.
 
 **Retrieve**
 
