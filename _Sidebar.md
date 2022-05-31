@@ -26,6 +26,7 @@
   * [Create Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Create-Sequence)
   * [Link Simulated Activity to Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Link-Simulated-Activity-to-Sequence)
   * [Retrieve SeqJson Serialization of Sequence](https://github.com/NASA-AMMOS/aerie/wiki/Retrieve-SeqJson-Serialization-of-Sequence)
+  * [Valid Sequence JSON Format](https://github.com/NASA-AMMOS/aerie/wiki/Valid-Sequence-JSON-Format)
 
 ## [User Guide](https://github.com/NASA-AMMOS/aerie/wiki/User-Guide)
   * [Merlin Activity Plans](https://github.com/NASA-AMMOS/aerie/wiki/Merlin-Activity-Plans)
