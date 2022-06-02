@@ -56,7 +56,7 @@ mutation ExpandPlan(
     id
     expandedActivityInstances {
       commands {
-        id
+        stem
       }
       errors {
         message
