@@ -3,37 +3,37 @@
 * [Creating A Constraint](#creating-a-constraint-in-aerie)
 * [Constraint Examples](#constraint-examples)
 * [Constraint Violation Examples](#violation-examples)
-* [Constraint Definition Nodes](#constraint-definition-nodes)
+* [Constraints API](#constraints-api)
 
 ## Overview
 When analyzing a simulation's results, it may be useful to detect windows where certain conditions are met. Constraints are the Aerie tool for fulfilling that role. A constraint is a condition on activities and resources that must hold through an entire simulation. If a constraint does not hold true at any point in a simulation, this is considered a violation. The results yielded by a simulation run will include a list of violation windows for every constraint that has been violated.
 
 ## Defining Constraints
-Constraints are defined by JSON via the Aerie GraphQL API or in the Aerie UI. To define a constraint, a JSON object must be constructed matching the format of the various nodes we have defined (see our [comprehensive list of constraint definition nodes](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#constraint-definition-nodes)). Each node has a set of required fields, and a return type. For example, the `Transition` node requires a discrete resource, an "old" state and a "new" state, and returns a set of windows where that resource transitions from the "old" state to the "new" state.
-
-Activity constraints are special in that the activity types involved must be declared at the start of the definition using the `ForEachActivity` node. This node requires three arguments: the activity type, an alias, and a constraint expression. The activity type should be the type of the activity being constrained, and the expression should be either another `ForEachActivity` or an expression that yields violation windows. The alias, however, is a string that is used to represent an instance of the activity type while defining the rest of the constraint expression. When evaluating constraints, this alias is replaced with each instance of the activity type and evaluated. For examples of this, see [below](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#constraint-examples).
+Constraints are defined in with a typescript API via the Aerie GraphQL API or in the Aerie UI. To define a constraint, a Constraint object must be constructed and returned from an `export default function` (see our [comprehensive documentation of the constraints API](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#constraints-api)).
 
 ## Creating a Constraint in Aerie
-Constraints can be created via the Aerie GraphQL API. For an example of how to create a constraint for a mission model see the example, [Creating a constraints for a mission model](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#creating-a-constraints-for-a-mission-model) detailed in the [Aerie GraphQL API Software Interface Specification](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification).
+Constraints can be created via the Aerie GraphQL API. For an example of how to create a constraint for a mission model see the example, [Creating a constraint for a mission model](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification#creating-a-constraints-for-a-mission-model) detailed in the [Aerie GraphQL API Software Interface Specification](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API-Software-Interface-Specification).
 
 ## Constraint Examples
-To define a constraint, you will need to build it up from nodes of our [constraint syntax tree](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#constraint-definition-nodes). To help get you started, here are a few examples:
+To define a constraint, you will need to build it up by constructing and transforming objects in the [constraint API](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#constraints-api). To help get you started, here are a few examples:
 
 #### Constraint Example 1
-Let's start off with a basic constraint that a resource, let's call it `BatteryTemperature`, doesn't exceed some threshold, say 340. We do so by using `RealResource` to get the `BatteryTemperature` resource, and `RealValue` to get a real number we can compare a real resource profile to.
-```jsokn
-{
-  "type": "LessThanOrEqual",
-  "left": {
-    "type": "RealResource",
-    "name": "BatteryTemperature"
-  },
-  "right": {
-    "type": "RealValue",
-    "value": 340
-  }
-}
+Let's start off with a basic constraint that a resource, let's call it `BatteryTemperature`, doesn't exceed some threshold, say 340. We do so by using `Real.Resource(...)` to get the `BatteryTemperature` resource, and `Real.Value(...)` to get a real number we can compare a real resource profile to.
+
+```typescript
+export default (): Constraint => Real.Resource("BatteryTemperature")
+    .lessThanOrEqual(Real.Value(340))
 ```
+
+The `Real.Resource(...)` function creates an object that refers to the `BatteryTemperature` real resource profile. The `.lessThanOrEqual(...)` method then expects either another real profile or a number literal as argument. In the above example, we passed it a real profile which has the value `340` for all time. We could instead omit `Real.Value(...)`, and `.lessThanOrEqual(...)` will automatically wrap the `340` literal in `Real.Value(...)` for us:
+
+```typescript
+// This is identical
+export default (): Constraint => Real.Resource("BatteryTemperature")
+    .lessThanOrEqual(340)
+```
+
+The result of `.lessThanOrEqual(...)` is a `Windows` object, representing the time windows when the condition is true.
 
 #### Constraint Example 2
 Now we examine a more complex constraint. Let's imagine a solar panel that rotates the panels to a certain angle. Suppose the panels can rotate as fast as 5 degrees per second, but are not allowed to go more than 3 degrees per second unless the spacecraft is operating in IDLE mode. For this we will use a real resource, PanelAngle, and a discrete resource, `OpMode`.
@@ -41,145 +41,57 @@ Now we examine a more complex constraint. Let's imagine a solar panel that rotat
 Note that this breaks down to two conditions, either of which must be true the entire simulation. This constraint should be satisfied as as either:
 1. The `OpMode` is `"IDLE"`
 2. The rate of the `PanelAngle` is no more than 3 degrees per second
-```json
-{
-  "type": "Or",
-  "expressions": [
-    {
-      "type": "EqualTo",
-      "left": {
-        "type": "DiscreteResource",
-        "name": "OpMode"
-      },
-      "right": {
-        "type": "DiscreteValue",
-        "value": "IDLE"
-      }
-    },
-    {
-      "type": "LessThan",
-      "left": {
-        "type": "Rate",
-        "profile": {
-          "type": "RealResource",
-          "name": "PanelAngle"
-        }
-      },
-      "right": {
-        "type": "RealValue",
-        "value": 3
-      }
-    }
-  ]
-}
+```typescript
+export default (): Constraint => Windows.Any(
+    Discrete.Resource("OpMode").equal("IDLE"),
+    Real.Resource("PanelAngle").rate().lessThan(3)
+)
 ```
 
+The API keeps track of the type schemas of all your Discrete and Real value profiles. Real profiles are easy; they are always numbers. The structures of Discrete profiles are defined by the simulation developer. For example, the `OpMode` resource might be defined as an enum of either `"IDLE"` or `"ACTIVE"`. If you tried to use a different value, like `Discrete.Resource("OpMode").equal("BOOGIE")`, it would throw a compile-time type error.
+
+Much like the previous example, the `.equal("IDLE")` method could instead be `.equal(Discrete.Value("IDLE"))`. The `equal` method and all such comparison operators operate on Discrete and Real profiles of the same type. If you provide a literal instead of a profile, it will be automatically wrapped in `Discrete.Value(...)` if it is the correct type.
+
 #### Constraint Example 3
-The first example of an activity constraint we present says that whenever an instance of `ActivityTypeA` occurs, the value of `ResourceX` must be less than 10.0. Notice the top level expression inside the `ForEachActivity` is an `Or` with the first expression meaning "not during an instance of activity A". This crucial step is what says that when the instance is not active, the reset of the constraint doesn't apply. If this part were left out, the constraint would say that `ResourceX` must be less than 10.0 throughout the entire simulation.
-```json
-{
-  "type": "ForEachActivity",
-  "activityType": "ActivityTypeA",
-  "alias": "actA",
-  "expression": {
-    "type": "Or",
-    "expressions": [
-      {
-        "type": "Not",
-        "expression": {
-          "type": "During",
-          "alias": "actA"
-        }
-      },
-      {
-        "type": "LessThan",
-        "left": {
-          "type": "RealResource",
-          "name": "ResourceX"
-        },
-        "right": {
-          "type": "RealValue",
-          "value": 10.0
-        }
-      }
-    ]
-  }
-}
+The first example of an activity constraint we present says that whenever an instance of `ActivityTypeA` occurs, the value of `ResourceX` must be less than 10.0.
+
+```typescript
+export default(): Constraint => Constraint.ForEachActivity(
+    ActivityType.ActivityTypeA,
+    instance => Real.Resource("ResourceX").lessThan(10)
+        .if(instance.window())
+)
+```
+
+For those unfamiliar with Typescript, the `instance => ...` syntax defines an anonymous function which the `Constraint.ForEachActivity(...)` function calls. `instance` is of the type `ActivityInstance<A extends ActivityType>`, and can be used to access the instance's window, start time, end time, and parameters.
+
+The `.if(instance.window())` is very important. Without it, the constraint would apply at all times, not just during `ActivityTypeA`. In general, `expressionWindows.if(conditionWindows)` means that `expressionWindows` is only checked during the windows of `conditionWindows`. It is equivalent to `Windows.Any(conditionWindows.not(), expressionWindows)`, meaning that the above example could also be written:
+
+```typescript
+export default(): Constraint => Constraint.ForEachActivity(
+    ActivityType.ActivityTypeA,
+    instance => Windows.Any(
+        instance.window().not(),
+        Real.Resource("ResourceX").lessThan(10)
+    )
+)
 ```
 
 #### Constraint Example 4
-As a final example, we present a complex constraint containing two activity types, and several nested expressions. Most constraints should be much simpler than this, but this demonstrates just how capable the constraint syntax tree is.
+As a final example, we present a complex constraint containing two activity types, and several nested expressions. Most constraints should be much simpler than this, but this demonstrates just how capable the constraints API is.
 
 The constraint below basically says this: For each pair of activities of type TypeA and TypeB, during the intersection of the two activities either parameter `b` of the TypeB instance must be false, or Resource ResC must be no greater than half of parameter `a` of the TypeA instance. Quite a mouthful, but here it is:
-```json
-{
-  "type": "ForEachActivity",
-  "activityType": "TypeA",
-  "alias": "A",
-  "expression": {
-    "type": "ForEachActivity",
-    "activityType": "TypeB",
-    "alias": "B",
-    "expression": {
-      "type": "Or",
-      "expressions": [
-        {
-          "type": "Or",
-          "expressions": [
-            {
-              "type": "Not",
-              "expression": {
-                "type": "LessThan",
-                "left": {
-                  "type": "Times",
-                  "profile": {
-                    "type": "RealResource",
-                    "name": "ResC"
-                  },
-                  "multiplier": 2.0
-                },
-                "right": {
-                  "type": "AsReal",
-                  "expression": {
-                    "type": "Parameter",
-                    "alias": "A",
-                    "name": "a"
-                  }
-                }
-              }
-            },
-            {
-              "type": "Equal",
-                "left": {
-                  "type": "DiscreteValue",
-                  "value": false
-                },
-                "right": {
-                  "type": "Parameter",
-                  "alias": "B",
-                  "name": "b"
-                }
-              }
-            ]
-          },
-          {
-            "type": "Not",
-            "expression": {
-              "type": "During",
-              "alias": "A"
-            }
-          },
-          {
-            "type": "Not",
-            "expression": {
-              "type": "During",
-              "alias": "B"
-          }
-        }
-      ]
-    }
-  }
-}
+```typescript
+export default(): Constraint => Constraint.ForEachActivity(
+    ActivityType.TypeA,
+    instanceA => Constraint.ForEachActivity(
+        ActivityType.TypeB,
+        instanceB => Windows.Any(
+            instanceB.parameters.b.equal(false),
+            Real.Resource("ResC").lessThanOrEqual(instanceA.parameters.a.times(0.5))
+        ).if(instanceA.window()).if(instanceB.window())
+    )
+)
 ```
 
 ## Violation Examples
@@ -205,192 +117,197 @@ A constraint is violated from 2 to 4 and also from 5 to 8. No activities are inv
 }
 ```
 
-## Constraint Definition Nodes
-Below we list all constraint definition nodes currently implemented in Aerie along with their required fields and return type. When defining a constraint, use names exactly as they appear here:
+## Constraints API
 
-### Activity Constraint Related Nodes
-Activity constraint related nodes make use of an `alias` field to represent individual activity instances. At constraint evaluation time, this alias is replaced with each instance of an activity type one at a time to determine which instances violate the provided constraint on an individual basis.
+Below we list all classes, constructors, and methods in the Constraints API, along with their arguments and return types. But before we do that, keep in mind that the entire API is a facade and does *none* of the constraint evaluation itself. So for example, when we say that `.lessThan(...)` returns a "set of windows", this is merely a helpful lie.
 
-##### `ForEachActivity`
-- **Return Type:** List of lists of violation windows
-- **Return Value:** One list of violation windows for each activity instance in violation of a constraint
-- **Required Fields:**
-    - `activityType`: String representation of the activity type of interest
-    - `alias`: String to represent instances of the provided activity type in the provided expression
-    - `expression`: Either `ForEachActivity` node or any node that returns a set of windows
+In reality, it returns a node of an Abstract Syntax Tree (AST) which represents the `LessThan` operation, which is serialized and sent to Merlin's Java backend to be evaluated there. Before the constraints API was released, constraint authors had to write a highly verbose JSON AST representing these operations. The API builds that same AST. Due to this architecture, it is not possible to use the constraint to actually *observe* the "set of windows" represented by `.lessThan(...)`, or the "discrete profile" represented by `Discrete.Resource(...)`, or any other value or object "returned" by the API.
 
-##### `ForbiddenActivityOverlap`
-- **Return Type:** List of lists of violation windows (each inner list will have exactly one element, the violation window)
-- **Return Value:** A list of violation windows where each forbidden overlap occurs
-- **Required Fields:**
-    - `activityType1`: String representation of the first activity type
-    - `activityType2`: String representation of the second activity type
+---
 
-##### `InstanceCardinality`
-- **Return Type:** List of violation windows
-- **Return Value:** A list of violation windows where the number of instances of a given activity type is greater/less than the constrained value
-- **Required Fields:**
-    - `activityType`: String representation of the activity type of interest
-    - `minimum`: Integer representation of the minimum instances that should occur throughout the duration of a plan
-    - `maximum`: Integer representation of the maximum instances that should occur throughout the duration of a plan
+### `Constraint`
 
-##### `During`
-- **Return Type:** Set of windows
-- **Return Value:** The window from start to end of an activity instance
-- **Required Fields:**
-    - `alias`: String representing an activity instance as defined in a `ForEachActivity` node
+The `Constraint` class is what the constraint function returns, and can represent all possible constraints.
 
-##### `StartOf`
-- **Return Type:** Set of windows
-- **Return Value:** The start time of an activity instance
-- **Required Fields:**
-    - `alias`: String representing an activity instance as defined in a `ForEachActivity` node
+#### constructor `ForEachActivity`
+Evaluates a constraint on each instance of an activity type, and evaluates to the aggregated list of violations
+- **Arguments:**
+    - `activityType`: variant of `ActivityType`
+    - `expression`: A function of signature `(instance: ActivityInstance<A extends ActivityType>) => Constraint`
+- **Returns:** `Constraint`
 
-##### `EndOf`
-- **Return Type:** Set of windows
-- **Return Value:** The end time of an activity instance
-- **Required Fields:**
-    - `alias`: String representing an activity instance as defined in a `ForEachActivity` node
+#### constructor `ForbiddenActivityOverlap`
+Evaluates to a list of violations, one for each overlap between the given activity types.
+- **Arguments:**
+    - `activityType1`: variant of `ActivityType`
+    - `activityType2`: variant of `ActivityType`
+- **Returns:** `Constraint`
 
-##### `DiscreteParameter`
-- **Return Type:** `DiscreteProfile`
-- **Return Value:** Discrete profile of the specified parameter's value over the simulation bounds
-- **Required Fields:**
-    - `alias`: String representing an activity instance as defined in a `ForEachActivity` node
-    - `name`: String name of activity parameter to get the value of
+---
 
-##### `RealParameter`
-- **Return Type:** `LinearProfile`
-- **Return Value:** Linear profile of the specified parameter's value over the simulation bounds
-- **Required Fields:**
-    - `alias`: String representing an activity instance as defined in a `ForEachActivity` node
-    - `name`: String name of a real-valued activity parameter to get the value of
+### `ActivityType`
 
-### Resource Profile Nodes
-Resource constraint related nodes are generally used to define constraints on resources, though there are cases when they can be used in other ways i.e. constraining an activity parameter be less than some value.
+An enum of activity type names. The variants are generated automatically from the mission model.
 
-##### `RealResource`
-- **Return Type:** Linear profile
-- **Return Value:** The profile of a real resource, or linear profile sourced from a real-valued discrete profile
-- **Required Fields:**
-    - `name`: String name of the resource to get the profile of
+---
 
-##### `RealValue`
-- **Return Type:** Linear profile
-- **Return Value:** A profile across the simulation bounds with constant value as provided
-- **Required Fields:**
+### `ActivityInstance<A extends ActivityType>`
+
+Represents an instance of an activity type. It is only intended to be created by the `ForEachActivity` constructor and accessed by the function 
+
+#### method `window`
+Gets the window from start to end of the activity instance
+- **Returns:** `Windows`
+
+#### method `start`
+Gets the instantaneous window at the start of the activity instance
+- **Returns:** `Windows`
+
+#### method `end`
+Gets the instantaneous window at the end of the activity instance
+- **Returns:** `Windows`
+
+#### getter method `parameters`
+Gets an object containing each of the activity parameters' referenced profile as a field
+- **Returns:** ActivityParameters<A extends ActivityType>
+
+---
+
+### `Windows`
+
+Represents a set of time intervals (a.k.a. windows).
+
+#### constructor `All`
+Computes the intersection of the input windows
+- **Arguments:**
+    - `...windows`: any number of `Windows` objects
+- **Returns:** `Windows`
+
+#### constructor `Any`
+Computes the union of the input windows
+- **Arguments:**
+    - `...windows`: any number of `Windows` objects
+- **Returns:** `Windows`
+
+#### method `if`
+Transforms a windows object, filtering `this`'s windows by only checking them during `condition`'s windows. `expressionWindows.if(conditionWindows)` is equivalent to `Windows.Any(conditionWindows.not(), expressionWindows)`.
+- **Arguments:**
+    - `condition`: `Windows`
+- **Returns:** `Windows`
+
+#### method `not`
+Transforms a `windows` object, inverting the windows. This is the compliment of the object with the plan bounds.
+- **Returns:** `Windows`
+
+#### method `violations`
+Converts a `Windows` object into a list of violations, one for each interval that does *not* have a window. This method is always optional, and only exists if you want to be explicit about converting a `Windows` object to a `Constraint`. If you don't call this method, it will be done for you.
+- **Returns:** `Constraint`
+
+---
+
+### `Real`
+
+A real number profile. This essentially represents a function from time to real numbers. You cannot sample or query the function from within the constraints API, but you can transform it and convert it into `Windows` when certain conditions are met.
+
+#### constructor `Resource`
+References the profile defined by a Real Resource. The string resource name is constrained to be a valid real resource name; hence the argument is `RealResourceName` instead of `string`. `RealResourceName` merely defines a small subset of all strings to be valid arguments.
+- **Arguments:**
+    - `name`: `RealResourceName` name of the resource to get the profile of
+- **Returns:** `Real`
+
+#### constructor `Value`
+Creates a constant profile which is equal to the argument for all time.
+This function is optional when used on the right side of an operator. For example, `Real.Resource("res").equal(Real.Value(3))` can be written as `Real.Resource("res").equal(3)`; but `Real.Value(3).equal(Real.Resource("res"))` *cannot* be written `3.equal(Real.Resource("res"))`.
+- **Arguments:**
     - `value`: Real number to build a profile from
+- **Returns:** `Real`
 
-##### `Plus`
-- **Return Type:** Linear profile
-- **Return Value:** The sum of two linear profiles
-- **Required Fields:**
-    - `left`: An expression that yields a linear profile
-    - `right`: An expression that yields a linear profile
+#### method `plus`
+Adds this real profile to another
+- **Arguments:**
+    - `other`: Either a `Real` or a `number`
+- **Returns:** `Real`
 
-##### `Times`
-- **Return Type:** Linear profile
-- **Return Value:** The profile achieved by multiplying a given profile by a real number
-- **Required Fields:**
-    - `profile`: An expression that yields a linear profile
-    - `multiplier`: Real number to multiply the profile by
+#### method `plus`
+Multiplies this real profile by a constant
+- **Arguments:**
+    - `multiplier`: `number`
+- **Returns:** `Real`
 
-##### `Rate`
-- **Return Type:** Linear profile
-- **Return Value:** Linear profile representing the rate of change of another linear profile
-- **Required Fields:**
-    - `profile`: An expression that yields a linear profile
+#### method `plus`
+Computes the derivative of the profile
+- **Returns:** `Real`
 
-##### `DiscreteResource`
-- **Return Type:** Discrete profile
-- **Return Value:** The profile of a  resource
-- **Required Fields:**
-    - `name`: String name of the resource to get the profile of
+#### method `lessThan`
+Computes the windows when this is less than another real profile.
+- **Arguments:**
+    - `other`: Either a `Real` or a `number`
+- **Returns:** Set of windows
 
-##### `DiscreteValue`
-- **Return Type:** Discrete profile
-- **Return Value:** A profile across the simulation bounds with constant value as provided
-- **Required Fields:**
-    - `value`: Any value that can be [serialized](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue)
+#### method `lessThanOrEqual`
+Computes the windows when this is less than or equal to another real profile.
+- **Arguments:**
+    - `other`: Either a `Real` or a `number`
+- **Returns:** Set of windows
 
-### Window Supplier Nodes
-##### `Transition`
-- **Return Type:** Set of windows
-- **Return Value:** Set of points where a discrete profile exhibits transition from one state to another
-- **Required Fields:**
-    - `profile`: Any expression that yields a discrete profile
-    - `from`: A [serializable](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue) value representing the state the profile must transition from
-    - `to`: A [serializable](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue) value representing the state the profile must transition from
+#### method `greaterThan`
+Computes the windows when this is greater than another real profile.
+- **Arguments:**
+    - `other`: Either a `Real` or a `number`
+- **Returns:** Set of windows
 
-##### `Changed`
-- **Return Type:** Set of windows
+#### method `greaterThanOrEqual`
+Computes the windows when this is greater than or equal to another real profile.
+- **Arguments:**
+    - `other`: Either a `Real` or a `number`
+- **Returns:** Set of windows
+
+### `Discrete<Schema>`
+
+A discrete value profile, where `Schema` is the type of the value. This essentially represents a function from time to *any* codomain (set of possible outputs), and the codomain is the `Schema` type. `Schema` is usually decided by the resource or activity parameter that you want to access, and the `Discrete` class imposes a type requirement that any comparisons must be between Discrete objects of the same `Schema` type.
+
+You cannot sample or query the function from within the constraints API, but you can transform it and convert it into `Windows` when certain conditions are met.
+
+#### constructor `Resource`
+References the profile defined by a Discrete Resource. The string resource name is constrained to be a valid real resource name; hence the argument is `R extends ResourceName` instead of `string`. `ResourceName` merely defines a small subset of all strings to be valid arguments. `DiscreteResourceSchema<R>` matches resource name to the discrete `Schema` (profile codomain).
+- **Arguments:**
+    - `name`: `R extends ResourceName`;  name of the resource to get the profile of
+- **Returns:** `Discrete<DiscreteResourceSchema<R>>`
+
+#### constructor `Value`
+Creates a constant profile which is equal to the argument for all time.
+This function is optional when used on the right side of an operator. For example, `Real.Resource("res").equal(Real.Value(3))` can be written as `Real.Resource("res").equal(3)`; but `Real.Value(3).equal(Real.Resource("res"))` *cannot* be written `3.equal(Real.Resource("res"))`.
+- **Arguments:**
+    - `value`: any type `Schema`; Any value that can be [serialized](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue)
+- **Returns:** `Discrete<Schema>`
+
+#### method `transition`
+Returns the set of instantaneous windows when the profile transitions from one specific state to another.
+- **Arguments:**
+    - `from`: instance of `Schema` representing the state the profile must transition from
+    - `to`: instance of `Schema` representing the state the profile must transition from
+- **Returns:** `Windows`
+
+---
+
+###  WIP
+
+#### `Changed`
+- **Returns:** Set of windows
 - **Return Value:** All windows where a given profile is not constant
 - **Required Fields:**
     - `expression`: Any expression yielding a profile
 
-##### `Equal`
-- **Return Type:** Set of windows
+#### `Equal`
+- **Returns:** Set of windows
 - **Return Value:** Windows where a one profile is equal to another
 - **Required Fields:**
     - `left`: Expression yielding a profile to be equal to another
     - `right`: Expression yielding a profile to compare `left` against (must be same type of profile)
 
-##### `NotEqual`
-- **Return Type:** Set of windows
+#### `NotEqual`
+- **Returns:** Set of windows
 - **Return Value:** Windows where a one profile is not equal to another
 - **Required Fields:**
     - `left`: Expression yielding a profile to be not equal to another
     - `right`: Expression yielding a profile to compare `left` against (must be same type of profile)
-
-##### `LessThan`
-- **Return Type:** Set of windows
-- **Return Value:** Windows where a linear profile is less than another linear profile
-- **Required Fields:**
-    - `left`: Expression yielding a linear profile to be less than another
-    - `right`: Expression yielding a Linear profile to compare `left` against
-
-##### `GreaterThan`
-- **Return Type:** Set of windows
-- **Return Value:** Windows where a linear profile is greater than another linear profile
-- **Required Fields:**
-    - `left`: Expression yielding a linear profile to be greater than to another
-    - `right`: Expression yielding a linear profile to compare `left` against
-
-##### `LessThanOrEqual`
-- **Return Type:** Set of windows
-- **Return Value:** Windows where a linear profile is less than or equal to another linear profile
-- **Required Fields:**
-    - `left`: Expression yielding a linear profile to be less than or equal to another
-    - `right`: Expression yielding a linear profile to compare `left` against
-
-##### `GreaterThanOrEqual`
-- **Return Type:** Set of windows
-- **Return Value:** Windows where a linear profile is greater than or equal to another linear profile
-- **Required Fields:**
-    - `left`: Expression yielding a linear profile to be greater than or equal to another
-    - `right`: Expression yielding a linear profile to compare `left` against
-
-##### `And`
-- **Return Type:** Set of windows
-- **Return Value:** Intersection of windows from all provided expressions
-- **Required Fields:**
-    - `expressions`: List of expressions that yield sets of windows
-
-##### `Or`
-- **Return Type:** Set of windows
-- **Return Value:** Union of windows from all provided expressions
-- **Required Fields:**
-    - `expressions`: List of expressions that yield sets of windows
-
-##### `Not`
-- **Return Type:** Set of windows
-- **Return Value:** The subtraction of windows from an expression from simulation bounds
-- **Required Fields:**
-    - `expression`: Expression yielding sets of windows
-
-##### `IfThen`
-- **Return Type:** Set of windows
-- **Return Value:** The `Not` of the condition `Or`'d with the expression
-- **Required Fields:**
-    - `condition`: Expression yielding a set of windows
-    - `expression`: Expression yielding a set of windows
