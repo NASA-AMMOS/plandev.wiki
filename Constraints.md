@@ -266,13 +266,13 @@ Computes the windows when this is greater than or equal to another real profile.
 Computes the instantaneous windows when the profile changes
 - **Returns:** `Windows`
 
-#### `Equal`
+#### method `Equal`
 Computes the windows when this profile is equal to another
 - **Arguments:**
     - `other`: `Real`
 - **Returns:** `Windows`
 
-#### `NotEqual`
+#### method `NotEqual`
 Computes the windows when this profile is not equal to another
 - **Arguments:**
     - `other`: `Real`
@@ -306,17 +306,17 @@ Returns the set of instantaneous windows when the profile transitions from one s
     - `to`: instance of `Schema` representing the state the profile must transition from
 - **Returns:** `Windows`
 
-#### `Changed`
+#### method `Changed`
 Computes the instantaneous windows when the profile changes
 - **Returns:** `Windows`
 
-#### `Equal`
+#### method `Equal`
 Computes the windows when this profile is equal to another
 - **Arguments:**
     - `other`: `Discrete<Schema>`
 - **Returns:** `Windows`
 
-#### `NotEqual`
+#### method `NotEqual`
 Computes the windows when this profile is not equal to another
 - **Arguments:**
     - `other`: `Discrete<Schema>`
