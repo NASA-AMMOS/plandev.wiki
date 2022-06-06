@@ -25,13 +25,46 @@ In order to generate SCMFS, we need a Sequence JSON containing the mandatory fie
           } || {
             "tag": "hh:mm:ss.sss",
             "type": "EPOCH_RELATIVE"
-          },
-          "metadata": {}
+          }
         },...]
+```
+
+### Real World Example with an Europa Clipper Command Dictionary
+
+Here is an example expansion logic for a single Activity in a AERIE plan.
+
+```
+    REAS_TX_ENABLE("DIS_CHIRP_DIS_RF", "DIS_CHIRP_DIS_RF"),
+    SEQ_VAR_CMD({ dynamic_arg1: "dynamic_2", opcode: 2 }).absoluteTiming(
+      Temporal.Instant.from("2022-04-20T20:17:13Z")
+    ),
+    DDM_DMP_EHA_PERIODIC({
+      criteria_ops_cat1: "ALL",
+      channel_id1: 1,
+      criteria_ops_cat2: "AVS",
+      channel_id2: 2,
+      eha_evaluation_rate: "8 hz",
+      execution_duration: 3,
+      dp_priority: 62,
+    }).relativeTiming(Temporal.Duration.from({ minutes: 5 })),
+    AVS_SS_READ_CHECK_EMEM_NAND(10, 10, 10, false, 10),
+    DDM_DMP_EHA_PERIODIC({
+      channel_id2: 2,
+      channel_id1: 1,
+      criteria_ops_cat2: "AVS",
+      criteria_ops_cat1: "ALL",
+      eha_evaluation_rate: "8 hz",
+      execution_duration: 3,
+      dp_priority: 62,
+    }).epochTiming(Temporal.Duration.from({ minutes: 15 })),
+
+
 ```
 
 
 
+
+Below is the Sequence JSON file generate by AERIE:
 
 ```
 {
