@@ -262,6 +262,24 @@ Computes the windows when this is greater than or equal to another real profile.
     - `other`: Either a `Real` or a `number`
 - **Returns:** Set of windows
 
+#### `Changed`
+Computes the instantaneous windows when the profile changes
+- **Returns:** `Windows`
+
+#### `Equal`
+Computes the windows when this profile is equal to another
+- **Arguments:**
+    - `other`: `Real`
+- **Returns:** `Windows`
+
+#### `NotEqual`
+Computes the windows when this profile is not equal to another
+- **Arguments:**
+    - `other`: `Real`
+- **Returns:** `Windows`
+
+---
+
 ### `Discrete<Schema>`
 
 A discrete value profile, where `Schema` is the type of the value. This essentially represents a function from time to *any* codomain (set of possible outputs), and the codomain is the `Schema` type. `Schema` is usually decided by the resource or activity parameter that you want to access, and the `Discrete` class imposes a type requirement that any comparisons must be between Discrete objects of the same `Schema` type.
@@ -269,16 +287,16 @@ A discrete value profile, where `Schema` is the type of the value. This essentia
 You cannot sample or query the function from within the constraints API, but you can transform it and convert it into `Windows` when certain conditions are met.
 
 #### constructor `Resource`
-References the profile defined by a Discrete Resource. The string resource name is constrained to be a valid real resource name; hence the argument is `R extends ResourceName` instead of `string`. `ResourceName` merely defines a small subset of all strings to be valid arguments. `DiscreteResourceSchema<R>` matches resource name to the discrete `Schema` (profile codomain).
+References the profile defined by a Discrete Resource. The string resource name is constrained to be a valid real resource name; hence the argument type is `R extends ResourceName` instead of `string`. `ResourceName` merely defines a small subset of all strings to be valid arguments. `DiscreteResourceSchema<R>` matches resource name to the discrete `Schema` (profile codomain).
 - **Arguments:**
     - `name`: `R extends ResourceName`;  name of the resource to get the profile of
 - **Returns:** `Discrete<DiscreteResourceSchema<R>>`
 
 #### constructor `Value`
 Creates a constant profile which is equal to the argument for all time.
-This function is optional when used on the right side of an operator. For example, `Real.Resource("res").equal(Real.Value(3))` can be written as `Real.Resource("res").equal(3)`; but `Real.Value(3).equal(Real.Resource("res"))` *cannot* be written `3.equal(Real.Resource("res"))`.
+This function is optional when used on the right side of an operator. For example, `Discrete.Resource("res").equal(Discrete.Value("value"))` can be written as `Discrete.Resource("res").equal("value")`; but `Discrete.Value("value").equal(Discrete.Resource("res"))` *cannot* be written `"value".equal(Discrete.Resource("res"))`.
 - **Arguments:**
-    - `value`: any type `Schema`; Any value that can be [serialized](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue)
+    - `value`: any type, which determines `Schema`; Any value that can be [serialized](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Mappers#what-is-a-serializedvalue)
 - **Returns:** `Discrete<Schema>`
 
 #### method `transition`
@@ -288,26 +306,18 @@ Returns the set of instantaneous windows when the profile transitions from one s
     - `to`: instance of `Schema` representing the state the profile must transition from
 - **Returns:** `Windows`
 
----
-
-###  WIP
-
 #### `Changed`
-- **Returns:** Set of windows
-- **Return Value:** All windows where a given profile is not constant
-- **Required Fields:**
-    - `expression`: Any expression yielding a profile
+Computes the instantaneous windows when the profile changes
+- **Returns:** `Windows`
 
 #### `Equal`
-- **Returns:** Set of windows
-- **Return Value:** Windows where a one profile is equal to another
-- **Required Fields:**
-    - `left`: Expression yielding a profile to be equal to another
-    - `right`: Expression yielding a profile to compare `left` against (must be same type of profile)
+Computes the windows when this profile is equal to another
+- **Arguments:**
+    - `other`: `Discrete<Schema>`
+- **Returns:** `Windows`
 
 #### `NotEqual`
-- **Returns:** Set of windows
-- **Return Value:** Windows where a one profile is not equal to another
-- **Required Fields:**
-    - `left`: Expression yielding a profile to be not equal to another
-    - `right`: Expression yielding a profile to compare `left` against (must be same type of profile)
+Computes the windows when this profile is not equal to another
+- **Arguments:**
+    - `other`: `Discrete<Schema>`
+- **Returns:** `Windows`
