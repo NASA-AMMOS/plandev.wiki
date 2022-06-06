@@ -1,11 +1,37 @@
 
-As of Aerie 0.12.0, we have discussed with the JSON_Sequence_Format team that the bare minimum needed to generate SCMFS for Europa Clipper is below.
+We have discussed with the JSON Sequence Format team what will be the minimum needed to generate SCMFS for Europa Clipper.
 
-Mandatory Fields:
+In order to generate SCMFS, we need a Sequence JSON containing the mandatory fields below: 
 
-ID,
-onboard_path,
-onboard_name,
+```
+{
+      "id": "<seq_id>",
+      "metadata": {
+        "onboard_name": "<onboard_name>",
+        "onboard_path": "<onboard_path>"
+      },
+      "steps": [{
+          "type": "command",
+          "stem": "<command_stem>",
+          "args": [] || [ args1, args2, etc.],
+          "time": {
+            "type": "COMMAND_COMPLETE"
+          } || {
+            "tag": "YYYY-DDDThh:mm:ss.sss",
+            "type": "ABSOLUTE"
+          } || {
+            "tag": "hh:mm:ss.sss",
+            "type": "COMMAND_RELATIVE"
+          } || {
+            "tag": "hh:mm:ss.sss",
+            "type": "EPOCH_RELATIVE"
+          },
+          "metadata": {}
+        },...]
+```
+
+
+
 
 ```
 {
