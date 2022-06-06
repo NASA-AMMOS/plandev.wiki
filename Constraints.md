@@ -127,7 +127,7 @@ In reality, it returns a node of an Abstract Syntax Tree (AST) which represents 
 
 ### `Constraint`
 
-The `Constraint` class is what the constraint function returns, and can represent all possible constraints.
+The `Constraint` class is what the constraint function returns, and can represent all possible constraints. In some use cases, the constraint author will directly create a `Constraint`, such as with the constructor functions below. In many other use cases, the author will return a `Windows` object instead, which will be automatically converted to a `Constraint` as if they had called [the `windows.violations()` method]
 
 #### constructor `ForEachActivity`
 Evaluates a constraint on each instance of an activity type, and evaluates to the aggregated list of violations
