@@ -65,13 +65,13 @@ export default(): Constraint => Constraint.ForEachActivity(
 
 For those unfamiliar with Typescript, the `instance => ...` syntax defines an anonymous function which the `Constraint.ForEachActivity(...)` function calls. `instance` is of the type `ActivityInstance<A extends ActivityType>`, and can be used to access the instance's window, start time, end time, and parameters.
 
-The `.if(instance.window())` is very important. Without it, the constraint would apply at all times, not just during `ActivityTypeA`. In general, `expressionWindows.if(conditionWindows)` means that `expressionWindows` is only checked during the windows of `conditionWindows`. It is equivalent to `Windows.Any(conditionWindows.not(), expressionWindows)`, meaning that the above example could also be written:
+The `.if(instance.window())` is very important. Without it, the constraint would apply at all times, not just during `ActivityTypeA`. In general, `expressionWindows.if(conditionWindows)` means that `expressionWindows` is only checked during the windows of `conditionWindows`. It is equivalent to `Windows.Any(conditionWindows.invert(), expressionWindows)`, meaning that the above example could also be written:
 
 ```typescript
 export default(): Constraint => Constraint.ForEachActivity(
     ActivityType.ActivityTypeA,
     instance => Windows.Any(
-        instance.window().not(),
+        instance.window().invert(),
         Real.Resource("ResourceX").lessThan(10)
     )
 )
@@ -190,7 +190,7 @@ Computes the union of the input windows
 - **Returns:** `Windows`
 
 #### method `if`
-Transforms a windows object, filtering `this`'s windows by only checking them during `condition`'s windows. `expressionWindows.if(conditionWindows)` is equivalent to `Windows.Any(conditionWindows.not(), expressionWindows)`.
+Transforms a windows object, filtering `this`'s windows by only checking them during `condition`'s windows. `expressionWindows.if(conditionWindows)` is equivalent to `Windows.Any(conditionWindows.invert(), expressionWindows)`.
 - **Arguments:**
     - `condition`: `Windows`
 - **Returns:** `Windows`
