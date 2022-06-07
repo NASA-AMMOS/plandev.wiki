@@ -195,7 +195,7 @@ Transforms a windows object, filtering `this`'s windows by only checking them du
     - `condition`: `Windows`
 - **Returns:** `Windows`
 
-#### method `not`
+#### method `invert`
 Transforms a `windows` object, inverting the windows. This is the compliment of the object with the plan bounds.
 - **Returns:** `Windows`
 
@@ -262,17 +262,17 @@ Computes the windows when this is greater than or equal to another real profile.
     - `other`: Either a `Real` or a `number`
 - **Returns:** Set of windows
 
-#### `Changed`
+#### method `changes`
 Computes the instantaneous windows when the profile changes
 - **Returns:** `Windows`
 
-#### method `Equal`
+#### method `equal`
 Computes the windows when this profile is equal to another
 - **Arguments:**
     - `other`: `Real`
 - **Returns:** `Windows`
 
-#### method `NotEqual`
+#### method `notEqual`
 Computes the windows when this profile is not equal to another
 - **Arguments:**
     - `other`: `Real`
@@ -306,17 +306,17 @@ Returns the set of instantaneous windows when the profile transitions from one s
     - `to`: instance of `Schema` representing the state the profile must transition from
 - **Returns:** `Windows`
 
-#### method `Changed`
+#### method `changes`
 Computes the instantaneous windows when the profile changes
 - **Returns:** `Windows`
 
-#### method `Equal`
+#### method `equal`
 Computes the windows when this profile is equal to another
 - **Arguments:**
     - `other`: `Discrete<Schema>`
 - **Returns:** `Windows`
 
-#### method `NotEqual`
+#### method `notEqual`
 Computes the windows when this profile is not equal to another
 - **Arguments:**
     - `other`: `Discrete<Schema>`
