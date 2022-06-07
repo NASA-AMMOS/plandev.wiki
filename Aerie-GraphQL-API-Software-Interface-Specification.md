@@ -259,6 +259,15 @@ query {
 
 To read more about the response to the `simulate` action, see [Simulation Results](https://github.com/NASA-AMMOS/aerie/wiki/Simulation-Results)
 
+#### Query for all resource samples in simulated plan
+```graphql
+query {
+  resourceSamples(planId: 1) {
+    resourceSamples
+  }
+}
+```
+
 #### Query for all resource types in a mission model
 ```graphql
 query {
