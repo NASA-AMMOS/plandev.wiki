@@ -48,9 +48,33 @@ function Subroutine() {
 
 ## Writing
 
-As you start typing in the editor, notice that each command is validated and type checked. This means as you write out your logic, the editor will ensure all commands are valid, and that each argument meets the requirements. When you are happy with your logic save your works.
+As you start typing in the editor, notice that each command is validated and type-checked. This means as you write out your logic, the editor will ensure all commands are valid, and that each argument meets the requirements. When you are happy with your logic save your works.
 
 <img width="1297" alt="Screen Shot 2022-03-29 at 8 47 47 AM" src="https://user-images.githubusercontent.com/70245883/160652341-3a2fde89-dc21-4a1f-be70-03b0549d9f9b.png">
+
+## API
+
+Here is a list of API that AERIE provides to help you build your expansion logic.
+
+# Time
+
+You can specify a time argument for your commands. The time arguments supported are `absolute`, `relative`, and `epoch`. You will be using the Javascript Temporal Polyfill to represent time values. https://tc39.es/proposal-temporal/docs/
+
+
+* Absolute Time ([Temporal.Instant](https://tc39.es/proposal-temporal/docs/instant.html)):   YYYY-DDDThh:mm:ss
+* Relative Time ([Temporal.Duration](https://tc39.es/proposal-temporal/docs/duration.html)): hh:mm:ss
+* Epoch Time ([Temporal.Duration](https://tc39.es/proposal-temporal/docs/duration.html)):    hh:mm:ss
+
+
+```
+    BAKE_BREAD.absoluteTiming(
+      Temporal.Instant.from("2022-04-20T20:17:13Z")
+    ),
+   BAKE_BREAD.relativeTiming(Temporal.Duration.from({ minutes: 5 })),
+   BAKE_BREAD.epochTiming(Temporal.Duration.from({ minutes: 15 })),
+``` 
+
+
 
 ## Submit
 
