@@ -93,7 +93,7 @@ Now, we just need to finish specifying the **activityTemplate**. Start by typing
 
 ## Specifying the order of goals
 
-The Aerie scheduler accepts a list of goals, and tries to satisfy them one by one by adding activities to your plan. We refer to this list of goals as a **scheduling specification**. Currently, Aerie creates one scheduling specification per plan. A goal's **priority** is simply a number reflecting that goal's position in the scheduling specification. The first goal will always have priority `0`, and the n-th goal will always have priority `n - 1`.
+The Aerie scheduler accepts a list of goals, and tries to satisfy them one by one by adding activities to your plan. We refer to this list of goals as a **scheduling specification**. Currently, Aerie creates one scheduling specification per plan. A goal's **priority** is simply a number reflecting that goal's position in the scheduling specification. The first goal will always have priority `0`, and the n-th goal will always have priority `n - 1`. Within a scheduling specification, a scheduling goal can be toggled enabled or disabled. A disabled scheduling goal will not be excluding from scheduling execution. The priority ordering of the scheduling goals remains unchanged whether a goal is enabled or disabled.
 
 ## Scheduling DSL Documentation
 Here you will find the full set of features in the scheduling DSL.
