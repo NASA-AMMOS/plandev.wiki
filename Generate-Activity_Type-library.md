@@ -20,7 +20,7 @@ query GetActivityTypescript($activityTypeName: String!, $missionModelId: Int!) {
 
 2. Save to a file <activity_type>_activity-types.ts ex. BakeBananaBread_activity-types.ts
 
-## Return Values
+### Return Values
 
 * content - The typescript library for your activity_type
 * filepath - the filename of your library
