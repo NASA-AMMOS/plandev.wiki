@@ -5,20 +5,28 @@ Upon the selection of an `activity_type`, the command expansion service will gen
 1. Run the graphQL query below
 
 ```gql
-query GetActivityTypescript(
-  $activityTypeName: String!
-  $missionModelId: Int!
-) {
-  getActivityTypeScript(
-    activityTypeName: $activityTypeName
-    missionModelId: $missionModelId
-  ) {
-    typescript
+
+query GetActivityTypescript($activityTypeName: String!, $missionModelId: Int!) {
+  getActivityTypeScript(activityTypeName: $activityTypeName, missionModelId: $missionModelId) {
+    typescriptFiles {
+      content
+      filePath
+    }
+    reason
+    status
   }
 }
 ```
 
-2. Save to a file <activity_type_library>.ts ex. BakeBananaBread_library.ts
+2. Save to a file <activity_type>_activity-types.ts ex. BakeBananaBread_activity-types.ts
+
+## Return Values
+
+* content - The typescript library for your activity_type
+* filepath - the filename of your library
+* reason - If any errors were thrown when generating this library file, the error message would be stored here. If there are no errors, you will get a `null`
+* status - server-status ex. 404, 500, 200
+
 
 Continue to [Setup IDE and Writing Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Setup-IDE-and-Writting--Expansion-Logic)
  
