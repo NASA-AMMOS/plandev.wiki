@@ -196,12 +196,25 @@ Transforms a windows object, filtering `this`'s windows by only checking them du
 - **Returns:** `Windows`
 
 #### method `invert`
-Transforms a `windows` object, inverting the windows. This is the compliment of the object with the plan bounds.
+Transforms a `windows` object, inverting the windows. This is the complement of the object with the plan bounds.
+- **Returns:** `Windows`
+
+#### method `shorterThan`
+Transforms a `windows` object, returning the windows whose duration is shorter than `duration`.
+- **Arguments:**
+    - `duration`: `long`
+- **Returns:** `Windows`
+
+#### method `longerThan`
+Transforms a `windows` object, returning the windows whose duration is longer than `duration`.
+- **Arguments:**
+    - `duration`: `long`
 - **Returns:** `Windows`
 
 #### method `violations`
 Converts a `Windows` object into a list of violations, one for each interval that does *not* have a window. This method is always optional, and only exists if you want to be explicit about converting a `Windows` object to a `Constraint`. If you don't call this method, it will be done for you.
 - **Returns:** `Constraint`
+
 
 ---
 
