@@ -211,6 +211,13 @@ Transforms a `windows` object, returning the windows whose duration is longer th
     - `duration`: `long`
 - **Returns:** `Windows`
 
+#### method `shiftBy`
+Transforms a `windows` object, shifting the start and end of each window by a fixed positive or negative duration, respectively `fromStart` and `fromEnd`. Window [1,2] shifted by [-1,1] will become [0,3]. The same [1,2] shifted by [1,-2] will result in the `empty` window and disappear from the set of windows. 
+- **Arguments:**
+    - `fromStart`: `long`
+    - `fromEnd`: `long`
+- **Returns:** `Windows`
+
 #### method `violations`
 Converts a `Windows` object into a list of violations, one for each interval that does *not* have a window. This method is always optional, and only exists if you want to be explicit about converting a `Windows` object to a `Constraint`. If you don't call this method, it will be done for you.
 - **Returns:** `Constraint`
