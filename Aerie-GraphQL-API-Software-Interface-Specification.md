@@ -268,6 +268,15 @@ query {
 }
 ```
 
+#### Query for all constraint violations in simulated plan
+```graphql
+query {
+  constraintViolations(planId: 1) {
+    constraintViolations
+  }
+}
+```
+
 #### Query for all resource types in a mission model
 ```graphql
 query {
