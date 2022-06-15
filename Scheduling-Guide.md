@@ -115,12 +115,20 @@ The scheduler will find places in the plan where the given activity has not occu
 
 > Note: The interval is measured between the _start times_ of two activity instances. Neither the duration, nor the end time of the activity are examined by this goal.
 
-#### Coexistence Goal _(coming soon)_
+#### Coexistence Goal
 The Coexistence Goal specifies that a certain activity should occur once **for each** occurrence of some condition. Currently, that condition is limited to instances of a given activity type.
  
 ##### Inputs
 - **forEach**: a string specifying the type of activity to look for in the plan
 - **activityTemplate**: the description of the activity to insert after each activity identified by `forEach`
+- **startsAt**: optionally specify a specific time when the activity should start relative to the window
+- **startsWithin**: optionally specify a range when the activity should start relative to the window
+- **endsAt**: optionally specify a specific time when the activity should end relative to the window
+- **endsWithin**: optionally specify a range when the activity should end relative to the window
+
+NOTE: Either the start or end of the activity must be constrained.
+
+KNOWN ISSUE: If the end is unconstrained, the scheduler may fail to place the activity. To work around this, add an endsWithin constraint that encompasses your expectation for the duration of the activity - this will help the scheduler narrow the search space.
 
 ##### Behavior
 The scheduler will find places in the plan where the `forEach` condition is true, check if there is already a matching activity there, and if not, it will insert a new instance using the given `activityTemplate`. The newly inserted instance's start time will be equal to the existing instance's end time.
