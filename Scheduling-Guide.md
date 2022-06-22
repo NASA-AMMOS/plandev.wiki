@@ -125,7 +125,9 @@ Here you will find the full set of features in the scheduling DSL.
 Activities with uncontrollable durations have been found to behave somewhat unpredictably, in terms of when they are placed.
 
 ### ActivityTemplate
-An ActivityTemplate specifies the type of an activity, as well as the arguments it should be given. ActivityTemplates are generated for each mission model. You can get the full list of ActivityTemplates by typing `ActivityTemplates.` (note the period) into the scheduling goal editor, and viewing the auto-complete options.
+An ActivityTemplate specifies the type of an activity, as well as the arguments it should be given. ActivityTemplates are generated for each mission model. You can get the full list of ActivityTemplates by typing `ActivityTemplates.` (note the period) into the scheduling goal editor, and viewing the auto-complete options. 
+
+If the activity has parameters, pass them into the constructor in a dictionary as key-value pairs (i.e. `ActivityTemplate.ParamActivity({ param:1 })`). If the activity has no parameters, do not pass a dictionary (i.e. `ActivityTemplate.ParameterlessActivity()`).
 
 ### Goal Types
 #### Activity Recurrence Goal
