@@ -88,7 +88,7 @@ export default (): Goal => {
 }
 ```
 
-Now, we just need to finish specifying the **activityTemplate**. Start by typing `ActivityTemplates.` (note the period), and select an activity type. Provide your activity an object with the arguments that that activity takes. Once the editor is no longer underlining your code, hit `Schedule & Analyze` and observe that your new activities were added to the plan.
+Now, we just need to finish specifying the **activityTemplate**. Start by typing `ActivityTemplates.` (note the period), and select an activity type. Provide your activity an object with the arguments that that activity takes. Once the editor is no longer underlining your code, save your goal, and hit `Schedule & Analyze` and observe that your new activities were added to the plan.
 
 
 ## Specifying the order of goals
