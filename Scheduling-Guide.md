@@ -154,8 +154,6 @@ The Coexistence Goal specifies that a certain activity should occur once **for e
 
 NOTE: Either the start or end of the activity must be constrained.
 
-KNOWN ISSUE: If the end is unconstrained, the scheduler may fail to place the activity. To work around this, add an endsWithin constraint that encompasses your expectation for the duration of the activity - this will help the scheduler narrow the search space.
-
 Examples:
 
 ```typescript
@@ -171,8 +169,12 @@ export default () => Goal.CoexistenceGoal({
   forEach: ActivityExpression.ofType(ActivityTypes.GrowBanana),
   activityTemplate: ActivityTemplates.PeelBanana({peelDirection: "fromStem"}),
   startsWithin: TimingConstraint.range(WindowProperty.END, Operator.PLUS, 5 * 60 * 1000 * 1000)
+  endsWithin: TimingConstraint.range(WindowProperty.END, Operator.PLUS, 6 * 60 * 1000 * 1000)
 })
 ```
+
+KNOWN ISSUE: If the end is unconstrained, the scheduler may fail to place the activity. To work around this, add an endsWithin constraint that encompasses your expectation for the duration of the activity - this will help the scheduler narrow the search space.
+
 
 ##### Behavior
 The scheduler will find places in the plan where the `forEach` condition is true, check if there is already a matching activity there, and if not, it will insert a new instance using the given `activityTemplate`. The newly inserted instance's start time will be equal to the existing instance's end time.
