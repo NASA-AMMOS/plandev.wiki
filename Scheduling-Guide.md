@@ -168,7 +168,7 @@ export default () => Goal.CoexistenceGoal({
 export default () => Goal.CoexistenceGoal({
   forEach: ActivityExpression.ofType(ActivityTypes.GrowBanana),
   activityTemplate: ActivityTemplates.PeelBanana({peelDirection: "fromStem"}),
-  startsWithin: TimingConstraint.range(WindowProperty.END, Operator.PLUS, 5 * 60 * 1000 * 1000)
+  startsWithin: TimingConstraint.range(WindowProperty.END, Operator.PLUS, 5 * 60 * 1000 * 1000),
   endsWithin: TimingConstraint.range(WindowProperty.END, Operator.PLUS, 6 * 60 * 1000 * 1000)
 })
 ```
