@@ -166,11 +166,9 @@ The Cardinality Goal specifies that a certain activity should occur in the plan 
 - **specification**: an object with either an `occurrence` field, a `duration` field, or both (see examples below).
 
 ##### Behavior
-This interval is treated as an upper bound - so if the activity occurs more frequently, that is not considered a failure.
+The duration and occurrence are treated as lower bounds - so if the activity occurs more times, or for a longer duration, that is not considered a failure, and the scheduler will not add any more activities. 
 
-The scheduler will find places in the plan where the given activity has not occurred within the given interval, and it will place an instance of that activity there.
-
-> Note: The interval is measured between the _start times_ of two activity instances. Neither the duration, nor the end time of the activity are examined by this goal.
+The scheduler will identify whether it not the plan has enough occurrences or total duration of the given activity template. If not, it will add activities until satisfaction.
 
 ##### Examples
 
