@@ -95,29 +95,6 @@ Now, we just need to finish specifying the **activityTemplate**. Start by typing
 
 The Aerie scheduler accepts a list of goals, and tries to satisfy them one by one by adding activities to your plan. We refer to this list of goals as a **scheduling specification**. Currently, Aerie creates one scheduling specification per plan. A goal's **priority** is simply a number reflecting that goal's position in the scheduling specification. The first goal will always have priority `0`, and the n-th goal will always have priority `n - 1`. Within a scheduling specification, a scheduling goal can be toggled enabled or disabled. A disabled scheduling goal will be excluded from scheduling execution. The priority ordering of the scheduling goals remains unchanged whether a goal is enabled or disabled.
 
-## Restricting when a goal applied
-The Aerie scheduler provides support for restricting _when_ a goal applies with the `Goal.applyWhen()` node. This node allows users to provide a `Window` (which could be a time or a resource-based window) and a goal to apply within that window.
-
-The `Goal.applyWhen()` node, like the goals, takes one argument - an `options` argument, which requires two key-value pairs: a `goal` (which needs to be some declaration of a goal), and a window. What follows is an example that applies a daily recurrence goal only when a given resource is greater than 2. If the resource is less than two, then the goal is no longer applied.
-
-![image](https://user-images.githubusercontent.com/50245172/174857280-481bc639-e6f8-41e1-a8e2-f1439fe9c6cc.png)
-
-#### Notes on boundaries:
-* If you are trying to schedule an activity, or a recurrence within a window but that window cuts off either the activity or the recurrence interval (depending on the goal type), it will not be scheduled. For example, if you had a recurrence interval of 3 seconds, scheduling a 2 second activity each recurrence, and had the following window, you'd get the following:
-```
-RECURRENCE INTERVAL: [++-++-++-]
-GOAL WINDOW:         [+++++----]
-RESULT:              [++-------]
-```
-That, is, the second activity won't be scheduled as the goal window cuts off its recurrence interval. 
-* Scheduling is _local_, not global. This means for every window that is matched (as it is possible to have disjoint windows, imagine a resource that fluctuates upward and downward but only applying that goal when the resource is over a certain value), the goal is applied individually. So, for that same recurrence interval setup as before, we could have:
-```
-RECURRENCE INTERVAL: [++-++-++-++-]
-GOAL WINDOW:         [+++++--+++--]
-RESULT:              [++-----++---] //(the second one is applied independently of the first!)
-```
-* When mapping out a temporal window to apply a goal over, keep in mind that the ending boundary of the goal is _exclusive_, i.e. if I want to apply a goal in the window of 10-12 seconds, it will apply only on seconds 10 and 11. This is in line with the [fencepost problem](https://icarus.cs.weber.edu/~dab/cs1410/textbook/3.Control/fencepost.html).
-
 ## Scheduling DSL Documentation
 Here you will find the full set of features in the scheduling DSL.
 
