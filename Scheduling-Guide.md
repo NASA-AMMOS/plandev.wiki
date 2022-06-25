@@ -157,3 +157,66 @@ KNOWN ISSUE: If the end is unconstrained, the scheduler may fail to place the ac
 
 ##### Behavior
 The scheduler will find places in the plan where the `forEach` condition is true, check if there is already a matching activity there, and if not, it will insert a new instance using the given `activityTemplate`. The newly inserted instance's start time will be equal to the existing instance's end time.
+
+#### Cardinality Goal
+The Cardinality Goal specifies that a certain activity should occur in the plan either a certain number of times, or for a certain total duration. 
+##### Inputs
+- **activityTemplate**: the description of the activity whose recurrence we're interested in.
+- **inPeriod**: the temporal context in which to check this goal
+- **specification**: an object with either an `occurrence` field, a `duration` field, or both (see examples below).
+
+##### Behavior
+This interval is treated as an upper bound - so if the activity occurs more frequently, that is not considered a failure.
+
+The scheduler will find places in the plan where the given activity has not occurred within the given interval, and it will place an instance of that activity there.
+
+> Note: The interval is measured between the _start times_ of two activity instances. Neither the duration, nor the end time of the activity are examined by this goal.
+
+##### Examples
+
+Setting a lower bound on the total duration:
+
+```typescript
+export default function myGoal() {
+    return Goal.CardinalityGoal({
+        activityTemplate: ActivityTemplates.GrowBanana({
+            quantity: 1,
+            growingDuration: 1000000,
+        }),
+        inPeriod: { start: 0, end: 10000000 },
+        specification: { duration: 10 * 1000000 }
+    })
+}
+```
+
+Setting a lower bound on the number of occurrences:
+
+```typescript
+export default function myGoal() {
+    return Goal.CardinalityGoal({
+        activityTemplate: ActivityTemplates.GrowBanana({
+            quantity: 1,
+            growingDuration: 1000000,
+        }),
+        inPeriod: { start: 0, end: 10000000 },
+        specification: { occurrence: 10 }
+    })
+}
+```
+
+Combining the two:
+
+```typescript
+export default function myGoal() {
+    return Goal.CardinalityGoal({
+        activityTemplate: ActivityTemplates.GrowBanana({
+            quantity: 1,
+            growingDuration: 1000000,
+        }),
+        inPeriod: { start: 0, end: 10000000 },
+        specification: { occurrence: 10, duration: 10 * 1000000 }
+    })
+}
+```
+
+NOTE: In order to avoid placing multiple activities at the same start time, the Cardinality goal introduces an assumed mutual exclusion constraint - namely that new activities will not be allowed to overlap with existing activities.
