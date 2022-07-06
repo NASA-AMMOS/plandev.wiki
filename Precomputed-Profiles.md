@@ -49,7 +49,7 @@ This example shows an external dataset being uploaded to the plan with ID `2` st
 ```
 mutation {
   addExternalDataset(
-    planId: "2", 
+    planId: 2, 
     datasetStart: "2018-331T04:00:00", 
     profileSet: {
       batteryEnergy: {
