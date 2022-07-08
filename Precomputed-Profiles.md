@@ -10,7 +10,7 @@ To upload a set of precomputed profiles, you will need to add what is called an 
 ## GraphQL Mutation: `addExternalDataset`
 The `addExternalDataset` GraphQL mutation takes three parameters as specified below:
 - `planId`:
-    Type: String
+    Type: Int
     Description: The ID of the plan to associate the external dataset with.
 - `datasetStart`:
     Type: String
