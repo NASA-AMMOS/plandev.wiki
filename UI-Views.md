@@ -34,7 +34,7 @@ type ViewDefinition = {
 };
 ```
 
-For example, here is a JSON object that implements the `ViewDefinition` interface:
+For example, here is a JSON object that implements an empty `ViewDefinition` interface:
 
 ```json
 {
