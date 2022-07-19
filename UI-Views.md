@@ -18,40 +18,26 @@ type ViewIFrame = {
   title: string;
 };
 
-type ViewMeta = {
-  owner: string;
-  timeCreated: number;
-  timeUpdated: number;
-  version: string;
-};
-
-type ViewPlan = {
-  activityTables: ViewActivityTable[];
-  iFrames: ViewIFrame[];
-  layout: Grid;
-  timelines: Timeline[];
-};
-
-interface View {
-  id: number;
-  meta: ViewMeta;
+type ViewInsertInput = {
+  definition: ViewDefinition;
   name: string;
-  plan: ViewPlan;
-}
+  owner: string;
+};
+
+type ViewDefinition = {
+  plan: {
+    activityTables: ViewActivityTable[];
+    iFrames: ViewIFrame[];
+    layout: Grid;
+    timelines: Timeline[];
+  };
+};
 ```
 
-For example, here is a JSON object that implements the `View` interface:
+For example, here is a JSON object that implements the `ViewDefinition` interface:
 
 ```json
 {
-  "id": 0,
-  "meta": {
-    "owner": "system",
-    "timeCreated": 1615235211527,
-    "timeUpdated": 1615235211527,
-    "version": "0.11.1"
-  },
-  "name": "Example View",
   "plan": {
     "activityTables": []
     "iFrames": [],
@@ -63,7 +49,7 @@ For example, here is a JSON object that implements the `View` interface:
 
 ## View Layout (Grid)
 
-A planning UI view consists of a layout which describes the different visible components and how they are arranged in resizeable rows and columns. The layout follows the following `Grid` type definitions:
+A planning UI view consists of a layout which describes the different visible components and how they are arranged in re-sizeable rows and columns. The layout follows the following `Grid` type definitions:
 
 ```ts
 type GridComponentName =
