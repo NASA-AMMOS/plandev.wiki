@@ -218,3 +218,26 @@ export default function myGoal() {
 ```
 
 NOTE: In order to avoid placing multiple activities at the same start time, the Cardinality goal introduces an assumed mutual exclusion constraint - namely that new activities will not be allowed to overlap with existing activities.
+
+## Restricting when a goal applied
+The Aerie scheduler provides support for restricting _when_ a goal applies with the `.applyWhen()` method on Goals. This node allows users to provide a `Window` (which could be a time or a resource-based window) and a goal to apply within that window.
+
+The `.applyWhen()` method, takes one argument: the window (in the form of an expression) that the goal should apply over. What follows is an example that applies a daily recurrence goal only when a given resource is greater than 2. If the resource is less than two, then the goal is no longer applied.
+
+<img width="579" alt="image" src="https://user-images.githubusercontent.com/50245172/179789289-7317ca5c-753d-4dfc-8998-5b08b99cf470.png">
+
+#### Notes on boundaries:
+* If you are trying to schedule an activity, or a recurrence within a window but that window cuts off either the activity or the recurrence interval (depending on the goal type), it will not be scheduled. For example, if you had a recurrence interval of 3 seconds, scheduling a 2 second activity each recurrence, and had the following window, you'd get the following:
+```
+RECURRENCE INTERVAL: [++-++-++-]
+GOAL WINDOW:         [+++++----]
+RESULT:              [++-------]
+```
+That, is, the second activity won't be scheduled as the goal window cuts off its recurrence interval. 
+* Scheduling is _local_, not global. This means for every window that is matched (as it is possible to have disjoint windows, imagine a resource that fluctuates upward and downward but only applying that goal when the resource is over a certain value), the goal is applied individually. So, for that same recurrence interval setup as before, we could have:
+```
+RECURRENCE INTERVAL: [++-++-++-++-]
+GOAL WINDOW:         [+++++--+++--]
+RESULT:              [++-----++---] //(the second one is applied independently of the first!)
+```
+* When mapping out a temporal window to apply a goal over, keep in mind that the ending boundary of the goal is _exclusive_, i.e. if I want to apply a goal in the window of 10-12 seconds, it will apply only on seconds 10 and 11. This is in line with the [fencepost problem](https://icarus.cs.weber.edu/~dab/cs1410/textbook/3.Control/fencepost.html).
