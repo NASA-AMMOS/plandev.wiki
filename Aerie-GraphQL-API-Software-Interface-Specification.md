@@ -344,7 +344,7 @@ mutation {
     object: {
       duration: "432000 seconds 0 milliseconds"
       model_id: 1
-      name: "My First plan"
+      name: "My First Plan"
       start_time: "2020-001T00:00:00"
     }
   ) {
