@@ -213,7 +213,7 @@ query {
 }
 ```
 
-#### Query All Activity Instances for a Plan
+#### Query for All Activity Instances for a Plan
 
 You can either query `plan_by_pk` for all activity instances for a single plan, or query `plan` for all activity instances from *all* plans.
 
@@ -231,7 +231,7 @@ query {
 }
 ```
 
-#### Query Mission Model for a Plan
+#### Query the Mission Model of a Plan
 
 ```graphql
 query {
@@ -247,7 +247,7 @@ query {
 }
 ```
 
-#### Query Activity Types within a Mission Model from a Plan
+#### Query for All Activity Types within a Mission Model of a Plan
 
 Returns a list of activity types. For each activity type, the name, parameter schema, which parameters are required (must be defined).
 
@@ -307,6 +307,22 @@ query {
   resourceTypes(missionModelId: 1) {
     name
     schema
+  }
+}
+```
+
+#### Create Plan
+
+```gql
+mutation {
+  insert_plan_one(object: {
+  duration: "432000 seconds 0 milliseconds",
+  model_id: 1,
+  name: "My First plan",
+  start_time: "2020-001T00:00:00"
+}) {
+    id
+    revision
   }
 }
 ```
