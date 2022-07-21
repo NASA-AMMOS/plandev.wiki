@@ -4,7 +4,7 @@ This document describes the Aerie GraphQL API, software interface provided by th
 
 ## Terminology and Notation
 
-No special notation is used in this document. See Appendix A for complete GraphQL Scheme definition.
+No special notation is used in this document. See Appendix A for complete GraphQL Schema definition.
 
 ## Interface Overview
 
@@ -341,7 +341,7 @@ mutation {
 This query returns a set of effective arguments given a set of required (and overridden) arguments.
 
 ```graphql
-query TestGetActivityEffectiveArguments {
+query {
   getActivityEffectiveArguments(
     missionModelId: 1, 
     activityTypeName: "BakeBananaBread", 
@@ -374,7 +374,7 @@ Resulting in:
 When a required argument is not provided, the returned JSON will indicate which argument is missing. With `examples/banananation`'s `BakeBananaBread`, where only the `temperature` parameter has a default value:
 
 ```gql
-query TestGetActivityEffectiveArguments {
+query {
   getActivityEffectiveArguments(missionModelId: 1, activityTypeName: "BakeBananaBread", activityArguments: {}) {
     arguments
     errors
@@ -414,16 +414,14 @@ Resulting in:
 
 #### Query for Mission Model Configuration Effective Arguments
 
-The `getModelEffectiveArguments` returns the same structure as `getActivityEffectiveArguments`; a set of effective arguments given a set of required (and overridden) arguments.
-
-For example, `examples/config-without-defaults`'s all required arguments:
+The `getModelEffectiveArguments` returns the same structure as `getActivityEffectiveArguments`; a set of effective arguments given a set of required (and overridden) arguments. For example, `examples/config-without-defaults`'s has all required arguments:
 
 ```gql
-query TestGetModelEffectiveArguments {
+query {
   getModelEffectiveArguments(missionModelId: 1, modelArguments: {}) {
-    success
-    errors
     arguments
+    errors
+    success
   }
 }
 ```
@@ -434,7 +432,7 @@ Results in:
 {
   "data": {
     "getModelEffectiveArguments": {
-      "success": false,
+      "arguments": {},
       "errors": {
         "a": {
           "schema": {
@@ -455,7 +453,7 @@ Results in:
           "message": "Required argument for configuration \"Configuration\" not provided: \"c\" of type ValueSchema.STRING"
         }
       },
-      "arguments": {}
+      "success": false
     }
   }
 }
