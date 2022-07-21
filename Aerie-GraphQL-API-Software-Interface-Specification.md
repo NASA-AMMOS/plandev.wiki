@@ -1,6 +1,6 @@
 ## Purpose
 
-This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.12.0 release.
+This document describes the Aerie GraphQL API software interface provided by the Aerie 0.12.0 release.
 
 ## Terminology and Notation
 
@@ -276,6 +276,33 @@ query {
     reason
     simulationDatasetId
     status
+  }
+}
+```
+
+#### Query for Simulation Result Resources
+
+Profiles are simulated resources resulting from a simulation. The following query gets profiles for a given plan's latest simulation dataset (i.e. the latest resource simulation results):
+
+```gql
+query {
+  plan_by_pk(id: 1) {
+    duration
+    simulations(limit: 1) {
+      datasets(order_by: { id: desc }, limit: 1) {
+        dataset {
+          profiles {
+            name
+            profile_segments {
+              dynamics
+              start_offset
+            }
+            type
+          }
+        }
+      }
+    }
+    start_time
   }
 }
 ```
