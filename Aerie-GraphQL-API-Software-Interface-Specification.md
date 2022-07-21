@@ -162,7 +162,7 @@ A full description of these clients is found at [https://graphql.org/code/#graph
 ### Schema 
 
 The schema is too large to include here and in Aerie's automatic documentation generation (it creates a 300 pg. doc).
-The schema for your Aerie installation can be viewed at `https://<your_domain>:9000/playground` or the current Aerie release can be seen at https://aerie-staging.jpl.nasa.gov:9000/playground
+The schema for your Aerie installation can be viewed at `https://<your_domain>:9000/playground`.
 
 ### Usage
 
