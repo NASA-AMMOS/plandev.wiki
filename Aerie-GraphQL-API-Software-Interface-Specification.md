@@ -38,7 +38,7 @@ A standard GraphQL HTTP POST request should use the `application/json` content t
 {
   "query":  "...",
   "operationName":  "...",
-  "variables": { "myVariable":  "someValue", ... }
+  "variables": { "myVariable":  "someValue" }
 }
 ```
 
@@ -49,8 +49,8 @@ A standard GraphQL HTTP POST request should use the `application/json` content t
 Regardless of the method by which the query and variables are sent, the response is returned in the body of the request in JSON format. A query’s results may include some data and some errors, and those are returned in a JSON object of the form:
 ```json
 {
-  "data": { ... },
-  "errors": [ ... ]
+  "data": {},
+  "errors": []
 }
 ```
 
