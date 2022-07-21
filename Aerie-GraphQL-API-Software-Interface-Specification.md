@@ -172,50 +172,54 @@ It is important to understand the significance and power of a data graph based A
 The following queries are examples of what Aerie refers to as "canonical queries" because they map to commonly understood use cases and data structures within mission subsystems.
 When writing a GraphQL query, refer to the schema for all valid fields that one can specify in a particular query.
 
-#### Query all plans
+#### Query All Plans
+
 ```graphql
 query {
   plan {
+    duration
     id
+    model_id
     name
     start_time
-    duration
-    model_id
   }
 }
 ```
 
-#### Query a single plan
+#### Query a Single Plan
+
 ```graphql
 query {
-  plan_by_pk(id: 1) {	
+  plan_by_pk(id: 1) {
+    duration
     id
+    model_id
     name
     start_time
-    duration
-    model_id
   }
 }
 ```
 
-#### Query all activity instances from a plan
-You can either query "plan_by_pk" for all activity instances from a single plan or query "plan" for all activity instances from all the plans
+#### Query All Activity Instances for a Plan
 
-Returns activity instances
+You can either query `plan_by_pk` for all activity instances for a single plan, or query `plan` for all activity instances from *all* plans.
+
+The following query returns all activity instances for a single plan:
+
 ```graphql
 query {
   plan_by_pk(id: 1) {	
-      activities {
+    activities {
+      arguments
       id
       type
-      arguments
     } 
   }
 }
 ```
 
-#### Query mission model from a plan
-Returns mission model for a particular plan
+#### Query Mission Model for a Plan
+
 ```graphql
 query {
   plan_by_pk(id: 1) {	
@@ -231,7 +235,9 @@ query {
 ```
 
 #### Query activity types within a mission model from a plan
+
 Returns a list of activity types. For each activity type, the name, parameter schema, which parameters are required (must be defined).
+
 ```graphql
 query {
   plan_by_pk(id: 1) {	
