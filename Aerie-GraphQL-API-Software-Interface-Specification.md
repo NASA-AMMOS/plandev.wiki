@@ -164,10 +164,10 @@ The schema for your Aerie installation can be viewed at `https://<your_domain>:9
 
 ### Usage
 
-Aerie employs the Hasura GraphQL (https://hasura.io/) engine to generate the Aerie GraphQL API.
-It is important to understand the significance and power of a data graph based API. A small primer of the GraphQL syntax can be found at https://graphql.org/learn/schema/  
+Aerie employs the [Hasura](https://hasura.io/) GraphQL engine to generate the Aerie GraphQL API.
+It is important to understand the significance and power of a data graph based API. A small primer of the GraphQL syntax can be found [here](https://graphql.org/learn/schema/).
 
-#### Query / Subscription
+#### Queries & Subscriptions
 
 - Controlling Queries: https://hasura.io/docs/latest/graphql/core/databases/postgres/queries/index.html
 - Controlling Subscriptions: https://hasura.io/docs/latest/graphql/core/databases/postgres/subscriptions/index.html
