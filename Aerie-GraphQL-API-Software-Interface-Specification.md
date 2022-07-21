@@ -278,7 +278,7 @@ query {
 }
 ```
 
-#### Query for Resource Profiles in Simulated Plan
+#### Query for All Resource Profiles in Simulated Plan
 
 Profiles are simulated resources. The following query gets profiles for a given plan's latest simulation dataset (i.e. the latest resource simulation results):
 
