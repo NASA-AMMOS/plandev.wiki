@@ -354,6 +354,20 @@ mutation {
 }
 ```
 
+#### Create Simulation
+
+Each plan must have a least one associated simulation to cary out simulations. To create a simulation for a plan you can use the following query:
+
+```gql
+mutation {
+  insert_simulation_one(
+    object: { arguments: {}, plan_id: 1, simulation_template_id: null }
+  ) {
+    id
+  }
+}
+```
+
 #### Create Activity Instances
 
 ```graphql
