@@ -422,7 +422,7 @@ Resulting in:
           "message": "Required argument for activity \"BakeBananaBread\" not provided: \"glutenFree\" of type ValueSchema.BOOLEAN"
         }
       },
-      success": false
+      "success": false
     }
   }
 }
