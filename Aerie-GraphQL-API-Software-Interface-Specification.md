@@ -356,7 +356,7 @@ mutation {
 
 #### Create Simulation
 
-Each plan must have a least one associated simulation to cary out simulations. To create a simulation for a plan you can use the following query:
+Each plan must have a least one associated simulation to execute a simulation. To create a simulation for a plan you can use the following query:
 
 ```gql
 mutation {
