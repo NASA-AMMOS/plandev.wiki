@@ -4,7 +4,7 @@ This document describes the Aerie GraphQL API, software interface provided by th
 
 ## Terminology and Notation
 
-No special notation is used in this document. See Appendix A for complete GraphQL Schema definition.
+No special notation is used in this document.
 
 ## Interface Overview
 
