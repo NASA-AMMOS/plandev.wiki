@@ -185,7 +185,7 @@ It is important to understand the significance and power of a data graph based A
 The following queries are examples of what Aerie refers to as "canonical queries" because they map to commonly understood use cases and data structures within mission subsystems.
 When writing a GraphQL query, refer to the schema for all valid fields that one can specify in a particular query.
 
-#### Query All Plans
+#### Query for All Plans
 
 ```graphql
 query {
@@ -256,6 +256,7 @@ query {
   plan_by_pk(id: 1) {	
     mission_model {
       activity_types {
+        computed_attributes_value_schema
         name
         parameters
         required_parameters
@@ -265,22 +266,21 @@ query {
 }
 ```
 
-#### Run Simulation and Query the Result
+#### Run Simulation
 
-Returns a list of resource profiles, constraint failures, and the simulated activities.
+The following query starts a simulation, or returns information if the simulation has already started. The `simulationDatasetId` can be used to query for simulation results.
 
 ```graphql
 query { 
   simulate(planId: 1) {
     reason
-    results 
+    simulationDatasetId
+    status
   }
 }
 ```
 
-To read more about the response to the `simulate` action, see [Simulation Results](https://github.com/NASA-AMMOS/aerie/wiki/Simulation-Results)
-
-#### Query for all resource samples in simulated plan
+#### Query for All resource Samples in Simulated Plan
 
 ```graphql
 query {
@@ -290,7 +290,7 @@ query {
 }
 ```
 
-#### Query for all constraint violations in simulated plan
+#### Query for All Constraint Violations in Simulated Plan
 
 ```graphql
 query {
@@ -300,7 +300,7 @@ query {
 }
 ```
 
-#### Query for all resource types in a mission model
+#### Query for All Resource Types in a Mission Model
 
 ```graphql
 query {
@@ -311,13 +311,14 @@ query {
 }
 ```
 
-#### Creating activity instances
+#### Create Activity Instances
 
 ```graphql
 mutation {
   insert_activity(objects: [
-    {arguments: { name: "peelDirection", value: "fromTip" }, plan_id: 4, start_offset: "1749:01:35.575", type: "PeelBanana"}, 
-    {arguments: { name: "peelDirection", value: "fromTip" }, plan_id: 4, start_offset: "1750:01:35.575", type: "PeelBanana"}]) {
+    { arguments: { name: "peelDirection", value: "fromTip" }, plan_id: 4, start_offset: "1749:01:35.575", type: "PeelBanana" }, 
+    { arguments: { name: "peelDirection", value: "fromTip" }, plan_id: 4, start_offset: "1750:01:35.575", type: "PeelBanana" }
+  ]) {
     returning {
       id
       start_offset
@@ -326,16 +327,20 @@ mutation {
 }
 ```
 
-#### Query for activity effective arguments
+#### Query for Activity Effective Arguments
 
-The `getActivityEffectiveArguments` query returns a set of effective arguments given a set of required (and overridden) arguments.
+This query returns a set of effective arguments given a set of required (and overridden) arguments.
 
 ```graphql
 query TestGetActivityEffectiveArguments {
-  getActivityEffectiveArguments(missionModelId: 1, activityTypeName: "BakeBananaBread", activityArguments: {tbSugar: 1, glutenFree: false}) {
-    success
-    errors
+  getActivityEffectiveArguments(
+    missionModelId: 1, 
+    activityTypeName: "BakeBananaBread", 
+    activityArguments: { tbSugar: 1, glutenFree: false }
+  ) {
     arguments
+    errors
+    success
   }
 }
 ```
@@ -346,12 +351,12 @@ Resulting in:
 {
   "data": {
     "getActivityEffectiveArguments": {
-      "success": true,
       "arguments": {
         "temperature": 350,
         "tbSugar": 1,
         "glutenFree": false
-      }
+      },
+      "success": true
     }
   }
 }
