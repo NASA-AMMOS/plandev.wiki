@@ -282,7 +282,7 @@ query {
 
 #### Query for Simulation Result Resources
 
-Profiles are simulated resources resulting from a simulation. The following query gets profiles for a given plan's latest simulation dataset (i.e. the latest resource simulation results):
+Profiles are simulated resources. The following query gets profiles for a given plan's latest simulation dataset (i.e. the latest resource simulation results):
 
 ```gql
 query {
