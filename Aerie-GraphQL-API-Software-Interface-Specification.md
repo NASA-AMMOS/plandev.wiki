@@ -316,8 +316,17 @@ query {
 ```graphql
 mutation {
   insert_activity(objects: [
-    { arguments: { name: "peelDirection", value: "fromTip" }, plan_id: 4, start_offset: "1749:01:35.575", type: "PeelBanana" }, 
-    { arguments: { name: "peelDirection", value: "fromTip" }, plan_id: 4, start_offset: "1750:01:35.575", type: "PeelBanana" }
+    { 
+      arguments: { name: "peelDirection", value: "fromTip" }, 
+      plan_id: 4, 
+      start_offset: "1749:01:35.575", 
+      type: "PeelBanana" 
+    }, 
+    { arguments: { name: "peelDirection", value: "fromTip" }, 
+      plan_id: 4, 
+      start_offset: "1750:01:35.575", 
+      type: "PeelBanana" 
+    }
   ]) {
     returning {
       id
@@ -362,9 +371,7 @@ Resulting in:
 }
 ```
 
-When a required argument is not provided, the returned JSON will indicate which argument is missing. For example:
-
-With `examples/banananation`'s `BakeBananaBread`, where only the `temperature` parameter has a default value:
+When a required argument is not provided, the returned JSON will indicate which argument is missing. With `examples/banananation`'s `BakeBananaBread`, where only the `temperature` parameter has a default value:
 
 ```gql
 query TestGetActivityEffectiveArguments {
@@ -382,7 +389,9 @@ Resulting in:
 {
   "data": {
     "getActivityEffectiveArguments": {
-      "success": false,
+      "arguments": {
+        "temperature": 350
+      },
       "errors": {
         "tbSugar": {
           "schema": {
@@ -397,15 +406,13 @@ Resulting in:
           "message": "Required argument for activity \"BakeBananaBread\" not provided: \"glutenFree\" of type ValueSchema.BOOLEAN"
         }
       },
-      "arguments": {
-        "temperature": 350
-      }
+      success": false
     }
   }
 }
 ```
 
-#### Query for mission model configuration effective arguments
+#### Query for Mission Model Configuration Effective Arguments
 
 The `getModelEffectiveArguments` returns the same structure as `getActivityEffectiveArguments`; a set of effective arguments given a set of required (and overridden) arguments.
 
