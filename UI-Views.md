@@ -275,11 +275,26 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 
 ## View GraphQL Queries and Mutations
 
+### Get Single View by ID
+
+```gql
+query {
+  view_by_pk(id: 1) {
+    created_at
+    definition
+    id
+    name
+    owner
+    updated_at
+  }
+}
+```
+
 ### Get All Views
 
 ```gql
 query {
-  views: view {
+  view {
     created_at
     definition
     id
