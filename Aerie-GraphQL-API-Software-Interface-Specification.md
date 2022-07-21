@@ -278,7 +278,7 @@ query {
 }
 ```
 
-#### Query for Simulation Result Resources
+#### Query for Simulation Result Resources in Simulated Plan
 
 Profiles are simulated resources. The following query gets profiles for a given plan's latest simulation dataset (i.e. the latest resource simulation results):
 
@@ -305,7 +305,7 @@ query {
 }
 ```
 
-#### Query for All resource Samples in Simulated Plan
+#### Query for All Resource Samples in Simulated Plan
 
 ```graphql
 query {
