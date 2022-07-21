@@ -316,11 +316,11 @@ query {
 ```gql
 mutation {
   insert_plan_one(object: {
-  duration: "432000 seconds 0 milliseconds",
-  model_id: 1,
-  name: "My First plan",
-  start_time: "2020-001T00:00:00"
-}) {
+    duration: "432000 seconds 0 milliseconds",
+    model_id: 1,
+    name: "My First plan",
+    start_time: "2020-001T00:00:00"
+  }) {
     id
     revision
   }
