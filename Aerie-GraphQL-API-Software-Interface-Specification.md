@@ -93,7 +93,7 @@ Next, add the `authorization` header to the `HTTP HEADERS` section :
 You should now be able to make queries using the playground. For example try querying for all the plan ids:
 
 ```graphql
-query Plans {
+query {
   plan {
     id
   }
@@ -108,27 +108,25 @@ Requests can also be tested from the browser. Navigating to `https://<your_domai
 
 ```js
 fetch('', {
-  method:  'POST',
+  body: JSON.stringify({ query: '{plan{id}}' }),
   headers: {
-    'Authorization': 'SSO_COOKIE_VALUE_HERE',
+    Authorization: 'SSO_COOKIE_VALUE_HERE',
     'Content-Type': 'application/json',
-    'Accept': 'application/json',
+    Accept: 'application/json'
   },
-  body: JSON.stringify({ query: "{plan{id}}" })
+  method: 'POST'
 })
-.then(r => r.json())
-.then(data => console.log(data));
+  .then(r => r.json())
+  .then(data => console.log(data))
 ```
 
 The data returned is logged in the console as:
 
 ```json
 {
-"data": {
-  "plans": [
-    { "id":  1 },
-    { "id":  2 }
-  ]}
+  "data": {
+    "plans": [{ "id": 1 }, { "id": 2 }]
+  }
 }
 ```
 
@@ -342,12 +340,14 @@ query {
 
 ```gql
 mutation {
-  insert_plan_one(object: {
-    duration: "432000 seconds 0 milliseconds",
-    model_id: 1,
-    name: "My First plan",
-    start_time: "2020-001T00:00:00"
-  }) {
+  insert_plan_one(
+    object: {
+      duration: "432000 seconds 0 milliseconds"
+      model_id: 1
+      name: "My First plan"
+      start_time: "2020-001T00:00:00"
+    }
+  ) {
     id
     revision
   }
@@ -372,19 +372,22 @@ mutation {
 
 ```graphql
 mutation {
-  insert_activity(objects: [
-    { 
-      arguments: { name: "peelDirection", value: "fromTip" }, 
-      plan_id: 4, 
-      start_offset: "1749:01:35.575", 
-      type: "PeelBanana" 
-    }, 
-    { arguments: { name: "peelDirection", value: "fromTip" }, 
-      plan_id: 4, 
-      start_offset: "1750:01:35.575", 
-      type: "PeelBanana" 
-    }
-  ]) {
+  insert_activity(
+    objects: [
+      {
+        arguments: { name: "peelDirection", value: "fromTip" }
+        plan_id: 4
+        start_offset: "1749:01:35.575"
+        type: "PeelBanana"
+      }
+      {
+        arguments: { name: "peelDirection", value: "fromTip" }
+        plan_id: 4
+        start_offset: "1750:01:35.575"
+        type: "PeelBanana"
+      }
+    ]
+  ) {
     returning {
       id
       start_offset
@@ -400,8 +403,8 @@ This query returns a set of effective arguments given a set of required (and ove
 ```graphql
 query {
   getActivityEffectiveArguments(
-    missionModelId: 1, 
-    activityTypeName: "BakeBananaBread", 
+    missionModelId: 1
+    activityTypeName: "BakeBananaBread"
     activityArguments: { tbSugar: 1, glutenFree: false }
   ) {
     arguments
@@ -432,7 +435,11 @@ When a required argument is not provided, the returned JSON will indicate which 
 
 ```gql
 query {
-  getActivityEffectiveArguments(missionModelId: 1, activityTypeName: "BakeBananaBread", activityArguments: {}) {
+  getActivityEffectiveArguments(
+    missionModelId: 1
+    activityTypeName: "BakeBananaBread"
+    activityArguments: {}
+  ) {
     arguments
     errors
     success
