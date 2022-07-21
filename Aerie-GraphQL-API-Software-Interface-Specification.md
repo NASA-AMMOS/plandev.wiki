@@ -1,7 +1,9 @@
 ## Purpose
-This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.10.0 release.
+
+This document describes the Aerie GraphQL API, software interface provided by the Aerie 0.12.0 release.
 
 ## Terminology and Notation
+
 No special notation is used in this document. See Appendix A for complete GraphQL Scheme definition.
 
 ## Interface Overview
@@ -28,7 +30,8 @@ A round trip usage of the API consists of the following three steps:
 2. Submitting the request via POST
 3. Receiving the result as JSON
 
-#### POST request
+#### POST Request
+
 A standard GraphQL HTTP POST request should use the `application/json` content type, and include a JSON-encoded body of the following form:
 
 ```json
@@ -42,6 +45,7 @@ A standard GraphQL HTTP POST request should use the `application/json` content t
 `operationName` and `variables` are optional fields. The `operationName` field is only required if multiple operations are present in the query.
 
 #### Response
+
 Regardless of the method by which the query and variables are sent, the response is returned in the body of the request in JSON format. A query’s results may include some data and some errors, and those are returned in a JSON object of the form:
 ```json
 {
@@ -58,9 +62,11 @@ Since a GraphQL API has more underlying structure than a REST API, there are a r
 A simple usage could use the `curl` command line tool, whereas a full featured web application may integrate a more powerful client library like [Apollo Client](https://www.apollographql.com/docs/react/) or [Relay](https://relay.dev/) which automatically handle query building, batching and caching.
 
 #### Command Line
+
 One may build and send a query or mutation via any means that enable an HTTP POST request to be made against the API. For example, this can be easily done using the command line tool [Graphqurl](https://github.com/hasura/graphqurl).
 
 #### GraphQL Playground
+
 The GraphQL API is described by a schema of the data graph. One can view the schema of the installed version of Aerie at `https://<your_domain>:27184`. The GraphQL playground allows one to compose and test queries. The playground also provides the functionality to export the composed query as a fully formed `curl`  command string.
 
 ##### Playground Authentication
@@ -97,38 +103,45 @@ query Plans {
 Note your CAM server configuration determines how long your authentication token is valid. If your session expires you will have to re-authenticate and place the new token in the `authorization` header.
 
 #### Browser Developer Console
+
 Requests can also be tested from the browser. Navigating to `https://<your_domain>:9000/playground`, open a developer console, and paste in:
-```javascript
+
+```js
 fetch('', {
   method:  'POST',
   headers: {
     'Authorization': 'SSO_COOKIE_VALUE_HERE',
-    'Content-Type':  'application/json',
-    'Accept':  'application/json',
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
   },
-  body: JSON.stringify({query:  "{plan{id}}"})
+  body: JSON.stringify({ query: "{plan{id}}" })
 })
 .then(r => r.json())
-.then(data => console.log('data returned:', data));
+.then(data => console.log(data));
 ```
+
 The data returned is logged in the console as:
+
 ```json
 {
 "data": {
   "plans": [
-    {"id":  "5f763f2b513fec1988930f03"},
-    {"id":  "5f7f5d0218c85a5533f1dc4b"}
+    { "id":  1 },
+    { "id":  2 }
   ]}
 }
 ```
+
 This JavaScript can then be used as a hard-coded query within a client tool/script. For more complex and dynamic interactions with the Aerie API it is recommended to use a GraphQL client library.
 
 #### Client Libraries
+
 When developing a full featured application that requires integration with the Aerie API it is advisable that the tool make use of one of the many powerful GraphQL client libraries like Apollo Client or Relay. These libraries provide an application functionality to manage both local and remote data, automatically handle batching, and caching.
 
 In general, it will take more time to set up a GraphQL client. However, when building an Aerie integrated application, a client library offers significant time savings as the features of the application grow. One might choose to begin using HTTP requests as the client's API integration mechanism and later switch to a client library as the application becomes more complex.
 
-GraphQL clients exist for the following programming languages;
+GraphQL clients exist for the following programming languages:
+
 - C# / .NET
 - Clojurescript
 - Elm
@@ -234,7 +247,7 @@ query {
 }
 ```
 
-#### Query activity types within a mission model from a plan
+#### Query Activity Types within a Mission Model from a Plan
 
 Returns a list of activity types. For each activity type, the name, parameter schema, which parameters are required (must be defined).
 
@@ -252,11 +265,13 @@ query {
 }
 ```
 
-#### Run simulation and query the result
+#### Run Simulation and Query the Result
+
 Returns a list of resource profiles, constraint failures, and the simulated activities.
+
 ```graphql
 query { 
-  simulate (planId: 1) {
+  simulate(planId: 1) {
     reason
     results 
   }
@@ -266,6 +281,7 @@ query {
 To read more about the response to the `simulate` action, see [Simulation Results](https://github.com/NASA-AMMOS/aerie/wiki/Simulation-Results)
 
 #### Query for all resource samples in simulated plan
+
 ```graphql
 query {
   resourceSamples(planId: 1) {
@@ -275,6 +291,7 @@ query {
 ```
 
 #### Query for all constraint violations in simulated plan
+
 ```graphql
 query {
   constraintViolations(planId: 1) {
@@ -284,6 +301,7 @@ query {
 ```
 
 #### Query for all resource types in a mission model
+
 ```graphql
 query {
   resourceTypes(missionModelId: 1) {
@@ -294,6 +312,7 @@ query {
 ```
 
 #### Creating activity instances
+
 ```graphql
 mutation {
   insert_activity(objects: [
@@ -320,7 +339,9 @@ query TestGetActivityEffectiveArguments {
   }
 }
 ```
+
 Resulting in:
+
 ```json
 {
   "data": {
@@ -339,16 +360,19 @@ Resulting in:
 When a required argument is not provided, the returned JSON will indicate which argument is missing. For example:
 
 With `examples/banananation`'s `BakeBananaBread`, where only the `temperature` parameter has a default value:
+
 ```gql
 query TestGetActivityEffectiveArguments {
   getActivityEffectiveArguments(missionModelId: 1, activityTypeName: "BakeBananaBread", activityArguments: {}) {
-    success
-    errors
     arguments
+    errors
+    success
   }
 }
 ```
+
 Resulting in:
+
 ```json
 {
   "data": {
@@ -380,8 +404,8 @@ Resulting in:
 
 The `getModelEffectiveArguments` returns the same structure as `getActivityEffectiveArguments`; a set of effective arguments given a set of required (and overridden) arguments.
 
-
 For example, `examples/config-without-defaults`'s all required arguments:
+
 ```gql
 query TestGetModelEffectiveArguments {
   getModelEffectiveArguments(missionModelId: 1, modelArguments: {}) {
@@ -391,7 +415,9 @@ query TestGetModelEffectiveArguments {
   }
 }
 ```
+
 Results in:
+
 ```json
 {
   "data": {
