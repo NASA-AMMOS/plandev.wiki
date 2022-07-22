@@ -18,12 +18,6 @@ type ViewIFrame = {
   title: string;
 };
 
-type ViewInsertInput = {
-  definition: ViewDefinition;
-  name: string;
-  owner: string;
-};
-
 type ViewDefinition = {
   plan: {
     activityTables: ViewActivityTable[];
