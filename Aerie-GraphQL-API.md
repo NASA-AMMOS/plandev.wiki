@@ -278,6 +278,29 @@ query {
 }
 ```
 
+#### Query for All Simulated Activities in a Simulated Plan
+
+```gql
+query {
+  plan_by_pk(id: 1) {
+    simulations(limit: 1) {
+      datasets(order_by: { id: desc }, limit: 1) {
+        simulated_activities {
+          activity_type_name
+          attributes
+          duration
+          id
+          parent_id
+          simulation_dataset_id
+          start_offset
+        }
+      }
+    }
+    start_time
+  }
+}
+```
+
 #### Query for All Resource Profiles in Simulated Plan
 
 Profiles are simulated resources. The following query gets profiles for a given plan's latest simulation dataset (i.e. the latest resource simulation results):
