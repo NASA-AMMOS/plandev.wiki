@@ -275,7 +275,7 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 
 ## View GraphQL Queries and Mutations
 
-### Create View
+### Create Single View
 
 ```gql
 mutation {
@@ -289,6 +289,35 @@ mutation {
     }
   ) {
     id
+  }
+}
+```
+
+### Create Multiple Views
+
+```gql
+mutation {
+  insert_view(
+    objects: [
+      {
+        definition: {
+          plan: { activityTables: [], iFrames: [], layout: {}, timelines: [] }
+        }
+        name: "First View"
+        owner: "system"
+      },
+      {
+        definition: {
+          plan: { activityTables: [], iFrames: [], layout: {}, timelines: [] }
+        }
+        name: "Second View"
+        owner: "system"
+      }
+    ]
+  ) {
+    returning {
+      id
+    }
   }
 }
 ```
