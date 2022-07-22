@@ -275,6 +275,32 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 
 ## View GraphQL Queries and Mutations
 
+### Create View
+
+```gql
+mutation {
+  insert_view_one(object: {
+    definition: {
+      "plan": {
+        "activityTables": []
+        "iFrames": [],
+        "layout": {},
+        "timelines": []
+      }
+    },
+    name: "My First View"
+    owner: "system"
+  }) {
+    created_at
+    definition
+    id
+    name
+    owner
+    updated_at
+  }
+}
+```
+
 ### Get All Views
 
 ```gql
