@@ -288,12 +288,7 @@ mutation {
       owner: "system"
     }
   ) {
-    created_at
-    definition
     id
-    name
-    owner
-    updated_at
   }
 }
 ```
