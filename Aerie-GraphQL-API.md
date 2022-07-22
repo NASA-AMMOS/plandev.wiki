@@ -104,10 +104,10 @@ Note your CAM server configuration determines how long your authentication token
 
 #### Browser Developer Console
 
-Requests can also be tested from the browser. Navigating to `https://<your_domain>:9000/playground`, open a developer console, and paste in:
+Requests can also be tested using JavaScript from a web-browser. For example the following JavaScript can be used to make a simple query using the [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API):
 
 ```js
-const response = await fetch('', {
+const response = await fetch('http://<your_domain_here>:8080/v1/graphql', {
   body: JSON.stringify({ query: 'query { plan { id } }' }),
   headers: {
     Accept: 'application/json',
