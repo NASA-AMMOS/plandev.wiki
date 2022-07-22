@@ -322,3 +322,13 @@ query {
   }
 }
 ```
+
+### Delete Single View by ID
+
+```gql
+mutation {
+  delete_view_by_pk(id: 1) {
+    id
+  }
+}
+```
