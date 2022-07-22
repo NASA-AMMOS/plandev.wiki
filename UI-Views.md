@@ -279,18 +279,15 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 
 ```gql
 mutation {
-  insert_view_one(object: {
-    definition: {
-      "plan": {
-        "activityTables": []
-        "iFrames": [],
-        "layout": {},
-        "timelines": []
+  insert_view_one(
+    object: {
+      definition: {
+        plan: { activityTables: [], iFrames: [], layout: {}, timelines: [] }
       }
-    },
-    name: "My First View"
-    owner: "system"
-  }) {
+      name: "My First View"
+      owner: "system"
+    }
+  ) {
     created_at
     definition
     id
