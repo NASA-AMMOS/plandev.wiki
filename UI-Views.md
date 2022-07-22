@@ -273,7 +273,9 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 }
 ```
 
-## View GraphQL Queries and Mutations
+## View GraphQL Queries
+
+The following queries can be used to programmatically operate on UI views. For more information on how to use these queries please see the [Aerie GraphQL API documentation](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API).
 
 ### Create Single View
 
