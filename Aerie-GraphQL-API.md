@@ -65,42 +65,9 @@ A simple usage could use the `curl` command line tool, whereas a full featured w
 
 One may build and send a query or mutation via any means that enable an HTTP POST request to be made against the API. For example, this can be easily done using the command line tool [Graphqurl](https://github.com/hasura/graphqurl).
 
-#### GraphQL Playground
+#### GraphQL Console
 
-The GraphQL API is described by a schema of the data graph. One can view the schema of the installed version of Aerie at `http://<your_domain_here>:8080/console/api/api-explorer`. The GraphQL playground allows one to compose and test queries. The playground also provides the functionality to export the composed query as a fully formed `curl`  command string.
-
-##### Playground Authentication
-
-In order to use queries in the playground, first you need to authenticate against CAM to get an authorization token. In the `QUERY VARIABLES` section of the playground, first define your JPL username and password:
-
-```json
-{
-  "username": "YOUR_JPL_USERNAME",
-  "password": "YOUR_JPL_PASSOWRD"
-}
-```
-
-Then you can use the Aerie utility HTTP API to obtain your `ssoCookieValue` from `https://<your_domain>:9000`.
-
-Next, add the `authorization` header to the `HTTP HEADERS` section :
-
-```json
-{
-  "authorization": "SSO_COOKIE_VALUE_HERE"
-}
-```
-
-You should now be able to make queries using the playground. For example try querying for all the plan ids:
-
-```graphql
-query {
-  plan {
-    id
-  }
-}
-```
-
-Note your CAM server configuration determines how long your authentication token is valid. If your session expires you will have to re-authenticate and place the new token in the `authorization` header.
+The GraphQL API is described by a schema of the data graph. One can view the schema of the installed version of Aerie at `http://<your_domain_here>:8080/console/api/api-explorer`. The GraphQL console allows one to compose and test queries.
 
 #### Browser Developer Console
 
@@ -120,7 +87,7 @@ const data = await response.json();
 console.log(data);
 ```
 
-The data returned is logged in the console as:
+Here is an example of a possible shape of the data logged to the console:
 
 ```json
 {
