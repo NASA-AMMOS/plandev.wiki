@@ -46,26 +46,10 @@ For example, here is a JSON object that implements an empty `ViewDefinition` int
 A planning UI view consists of a layout which describes the different visible components and how they are arranged in re-sizeable rows and columns. The layout follows the following `Grid` type definitions:
 
 ```ts
-type GridComponentName =
-  | 'ActivityForm'
-  | 'ActivityTable'
-  | 'ActivityTypes'
-  | 'ConstraintEditor'
-  | 'Constraints'
-  | 'ConstraintViolations'
-  | 'IFrame'
-  | 'SchedulingEditor'
-  | 'Scheduling'
-  | 'Simulation'
-  | 'Timeline'
-  | 'TimelineForm'
-  | 'ViewEditor'
-  | 'Views';
-
 type GridComponent = {
   activityTableId?: number;
-  componentName: GridComponentName;
-  gridName?: GridName;
+  componentName: string;
+  gridName?: string;
   iFrameId?: number;
   id: number;
   timelineId?: number;
@@ -73,7 +57,7 @@ type GridComponent = {
 };
 
 type GridColumns = {
-  gridName?: GridName;
+  gridName?: string;
   id: number;
   columns: Grid[];
   columnSizes: string;
@@ -81,16 +65,14 @@ type GridColumns = {
 };
 
 type GridGutter = {
-  gridName?: GridName;
+  gridName?: string;
   id: number;
   track: number;
   type: 'gutter';
 };
 
-type GridName = 'Activities' | 'Constraints' | 'Scheduling' | 'Simulation' | 'View';
-
 type GridRows = {
-  gridName?: GridName;
+  gridName?: string;
   id: number;
   rows: Grid[];
   rowSizes: string;
@@ -106,7 +88,7 @@ For example, here is a grid layout definition in JSON:
 {
   "columnSizes": "1fr 3px 2fr 3px 1fr",
   "columns": [
-    { "componentName": "ActivityForm", "id": 1, "type": "component" },
+    { "componentName": "ActivityFormPanel", "id": 1, "type": "component" },
     { "id": 2, "track": 1, "type": "gutter" },
     {
       "id": 3,
@@ -129,7 +111,7 @@ For example, here is a grid layout definition in JSON:
       "type": "rows"
     },
     { "id": 7, "track": 3, "type": "gutter" },
-    { "componentName": "ActivityTypes", "id": 8, "type": "component" }
+    { "componentName": "ActivityTypesPanel", "id": 8, "type": "component" }
   ],
   "gridName": "Activities",
   "id": 0,
