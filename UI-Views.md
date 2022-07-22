@@ -52,15 +52,16 @@ type GridComponent = {
   gridName?: string;
   iFrameId?: number;
   id: number;
+  props?: any;
   timelineId?: number;
   type: 'component';
 };
 
 type GridColumns = {
+  columnSizes: string;
+  columns: Grid[];
   gridName?: string;
   id: number;
-  columns: Grid[];
-  columnSizes: string;
   type: 'columns';
 };
 
@@ -74,8 +75,8 @@ type GridGutter = {
 type GridRows = {
   gridName?: string;
   id: number;
-  rows: Grid[];
   rowSizes: string;
+  rows: Grid[];
   type: 'rows';
 };
 
