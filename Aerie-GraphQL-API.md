@@ -472,7 +472,7 @@ query {
 }
 ```
 
-Resulting in:
+Results in:
 
 ```json
 {
