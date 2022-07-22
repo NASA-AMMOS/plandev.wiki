@@ -107,8 +107,8 @@ Note your CAM server configuration determines how long your authentication token
 Requests can also be tested from the browser. Navigating to `https://<your_domain>:9000/playground`, open a developer console, and paste in:
 
 ```js
-fetch('', {
-  body: JSON.stringify({ query: '{plan{id}}' }),
+const response = await fetch('', {
+  body: JSON.stringify({ query: 'query { plan { id } }' }),
   headers: {
     Authorization: 'SSO_COOKIE_VALUE_HERE',
     'Content-Type': 'application/json',
@@ -116,8 +116,8 @@ fetch('', {
   },
   method: 'POST'
 })
-  .then(r => r.json())
-  .then(data => console.log(data))
+const data = await response.json()
+console.log(data)
 ```
 
 The data returned is logged in the console as:
