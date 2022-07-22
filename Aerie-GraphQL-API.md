@@ -110,14 +110,14 @@ Requests can also be tested from the browser. Navigating to `https://<your_domai
 const response = await fetch('', {
   body: JSON.stringify({ query: 'query { plan { id } }' }),
   headers: {
+    Accept: 'application/json',
     Authorization: 'SSO_COOKIE_VALUE_HERE',
     'Content-Type': 'application/json',
-    Accept: 'application/json'
   },
-  method: 'POST'
-})
-const data = await response.json()
-console.log(data)
+  method: 'POST',
+});
+const data = await response.json();
+console.log(data);
 ```
 
 The data returned is logged in the console as:
