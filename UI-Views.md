@@ -361,3 +361,16 @@ mutation {
   }
 }
 ```
+
+### Update Definition and Name of a Single View by ID
+
+```gql
+mutation {
+  update_view_by_pk(
+    pk_columns: { id: $id }
+    _set: { definition: { plan: {} }, name: "New Name" }
+  ) {
+    id
+  }
+}
+```
