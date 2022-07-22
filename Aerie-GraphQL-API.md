@@ -328,6 +328,42 @@ query {
 }
 ```
 
+#### Query for All Simulated Activities and Resource Profiles in Simulated Plan
+
+The following query just combines the previous two queries to get all activities and profiles in a simulated plan: 
+
+```gql
+query {
+  plan_by_pk(id: 1) {
+    duration
+    simulations(limit: 1) {
+      datasets(order_by: { id: desc }, limit: 1) {
+        simulated_activities {
+          activity_type_name
+          attributes
+          duration
+          id
+          parent_id
+          simulation_dataset_id
+          start_offset
+        }
+        dataset {
+          profiles {
+            name
+            profile_segments {
+              dynamics
+              start_offset
+            }
+            type
+          }
+        }
+      }
+    }
+    start_time
+  }
+}
+```
+
 #### Query for All Resource Samples in Simulated Plan
 
 ```graphql
