@@ -250,9 +250,9 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 }
 ```
 
-### Activity Table
+### Activity Tables
 
-Here is an example activity table view JSON definition: 
+Here is an example `activityTables` view JSON definition: 
 
 ```json
 {
@@ -265,6 +265,22 @@ Here is an example activity table view JSON definition:
         { "field": "duration", "name": "Duration", "sortable": true }
       ],
       "id": 0
+    }
+  ]
+}
+```
+
+### IFrames
+
+Here is an example `iFrames` view JSON definition: 
+
+```json
+{
+  "iFrames": [
+    {
+      "id": 0,
+      "src": "https://iss-sim.spacex.com/",
+      "title": "ISS-Docking-Simulator"
     }
   ]
 }
