@@ -2,7 +2,7 @@ Users can create custom planning views for different sub-systems (e.g. science, 
 
 See the [UI view JSON schema specification](https://github.com/NASA-AMMOS/aerie-gateway/blob/develop/schemas/view.json) for the complete set of view object properties and types. For more concrete examples see the [JSON view objects](https://github.com/NASA-AMMOS/aerie/tree/develop/deployment/postgres-init-db/data/ui/views) included in the [default Aerie deployment](https://github.com/NASA-AMMOS/aerie/tree/develop/deployment).
 
-## View
+## View Schema
 
 This is the main type interface for the planning UI view:
 
@@ -47,7 +47,7 @@ For example, here is a JSON object that implements an empty `ViewDefinition` int
 }
 ```
 
-## View Layout (Grid)
+### Layout (Grid)
 
 A planning UI view consists of a layout which describes the different visible components and how they are arranged in re-sizeable rows and columns. The layout follows the following `Grid` type definitions:
 
@@ -143,7 +143,7 @@ For example, here is a grid layout definition in JSON:
 }
 ```
 
-## View Timeline
+### Timeline
 
 The `timelines` section allows you to specify a list of `timeline` visualizations which display time-ordered data (i.e. activities or resources). Here is the interface of a timeline:
 
@@ -273,7 +273,7 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 }
 ```
 
-## View GraphQL Queries
+## GraphQL Queries
 
 The following queries can be used to programmatically operate on UI views. For more information on how to use these queries please see the [Aerie GraphQL API documentation](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API).
 
