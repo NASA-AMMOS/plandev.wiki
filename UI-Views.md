@@ -250,6 +250,22 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 }
 ```
 
+### Activity Table
+
+Here is an example activity table view JSON definition: 
+
+```json
+{
+  "columnDefs": [
+    { "field": "id", "name": "ID", "sortable": true },
+    { "field": "type", "name": "Type", "sortable": true },
+    { "field": "start_time", "name": "Start Time", "sortable": true },
+    { "field": "duration", "name": "Duration", "sortable": true }
+  ],
+  "id": 0
+}
+```
+
 ## GraphQL Queries
 
 The following queries can be used to programmatically operate on UI views. For more information on how to use these queries please see the [Aerie GraphQL API documentation](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API).
