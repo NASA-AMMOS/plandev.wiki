@@ -169,14 +169,14 @@ It is important to understand the significance and power of a data graph based A
 
 #### Queries & Subscriptions
 
-- Controlling Queries: https://hasura.io/docs/latest/graphql/core/databases/postgres/queries/index.html
-- Controlling Subscriptions: https://hasura.io/docs/latest/graphql/core/databases/postgres/subscriptions/index.html
-- Query/Subscription Syntax: https://hasura.io/docs/latest/graphql/core/api-reference/graphql-api/query.html
+- [Postgres: GraphQL Queries](https://hasura.io/docs/latest/queries/postgres/index/)
+- [Postgres: GraphQL Subscriptions](https://hasura.io/docs/latest/subscriptions/postgres/index/)
+- [API Reference - Query / Subscription](https://hasura.io/docs/latest/api-reference/graphql-api/query/)
 
 #### Mutations
 
-- Controlling Mutations: https://hasura.io/docs/latest/graphql/core/databases/postgres/mutations/index.html
-- Mutation Syntax: https://hasura.io/docs/latest/graphql/core/api-reference/graphql-api/mutation.html
+- [Postgres: GraphQL Mutations](https://hasura.io/docs/latest/mutations/postgres/index/)
+- [API Reference - Mutation](https://hasura.io/docs/latest/api-reference/graphql-api/mutation/)
 
 ### Examples
 
