@@ -67,7 +67,7 @@ One may build and send a query or mutation via any means that enable an HTTP POS
 
 #### GraphQL Playground
 
-The GraphQL API is described by a schema of the data graph. One can view the schema of the installed version of Aerie at `http://localhost:8080/console/api/api-explorer`. The GraphQL playground allows one to compose and test queries. The playground also provides the functionality to export the composed query as a fully formed `curl`  command string.
+The GraphQL API is described by a schema of the data graph. One can view the schema of the installed version of Aerie at `http://<your_domain_here>:8080/console/api/api-explorer`. The GraphQL playground allows one to compose and test queries. The playground also provides the functionality to export the composed query as a fully formed `curl`  command string.
 
 ##### Playground Authentication
 
@@ -159,7 +159,7 @@ A full description of these clients is found at [https://graphql.org/code/#graph
 
 ### Schema 
 
-The schema is too large to include here and in Aerie's automatic documentation generation. The schema for your Aerie installation can be viewed at `https://<your_domain>:9000/playground`.
+The schema is too large to include here and in Aerie's automatic documentation generation. The schema for your Aerie installation can be viewed at `http://<your_domain_here>:8080/console/api/api-explorer`.
 
 ### Usage
 
