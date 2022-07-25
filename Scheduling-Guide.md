@@ -1,5 +1,17 @@
 **Note: Automated scheduling eDSL is under heavy development. This documentation will change regularly.**
 
+- [Introduction](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#introduction)
+  - [Authoring a new goal](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#authoring-a-new-goal)
+  - [Specifying the order of goals](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#specifying-the-order-of-goals)
+  - [Running the scheduler](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#scheduling-dsl-documentation)
+- [Scheduling DSL Documentation](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#scheduling-dsl-documentation)
+  - [Activity Template](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#activitytemplate)
+  - [Goal Types](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#goal-types)
+    - [Activity Recurrence Goal](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#activity-recurrence-goal)
+    - [Coexistence Goal](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#coexistence-goal)
+    - [Cardinality Goal](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#cardinality-goal)
+  - [Restricting when a goal is applied](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#restricting-when-a-goal-applied)
+
 ## Introduction
 
 This guide explains how to use the scheduling service with the latest version of Aerie. 
