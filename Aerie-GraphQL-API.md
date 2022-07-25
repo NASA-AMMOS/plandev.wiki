@@ -1,6 +1,6 @@
 ## Purpose
 
-This document describes the Aerie GraphQL API software interface provided by the [Aerie 0.12.1 release](https://github.com/NASA-AMMOS/aerie/releases/tag/v0.12.1).
+This document describes the Aerie GraphQL API software interface provided by the [Aerie 0.12.2 release](https://github.com/NASA-AMMOS/aerie/releases/tag/v0.12.2).
 
 ## Terminology and Notation
 
