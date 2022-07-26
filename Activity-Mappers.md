@@ -239,19 +239,25 @@ public final class FooActivity {
 ```java
 package gov.nasa.jpl.aerie.foomissionmodel.generated.activities;
 
+import gov.nasa.jpl.aerie.contrib.serialization.mappers.EnumValueMapper;
 import gov.nasa.jpl.aerie.contrib.serialization.mappers.NullableValueMapper;
 import gov.nasa.jpl.aerie.contrib.serialization.rulesets.BasicValueMappers;
 import gov.nasa.jpl.aerie.foomissionmodel.Mission;
 import gov.nasa.jpl.aerie.foomissionmodel.activities.FooActivity;
+import gov.nasa.jpl.aerie.foomissionmodel.generated.ActivityTypes;
 import gov.nasa.jpl.aerie.foomissionmodel.mappers.FooValueMappers;
+import gov.nasa.jpl.aerie.merlin.framework.ActivityMapper;
 import gov.nasa.jpl.aerie.merlin.framework.ModelActions;
 import gov.nasa.jpl.aerie.merlin.framework.RootModel;
 import gov.nasa.jpl.aerie.merlin.framework.ValueMapper;
+import gov.nasa.jpl.aerie.merlin.protocol.driver.Topic;
 import gov.nasa.jpl.aerie.merlin.protocol.model.Task;
-import gov.nasa.jpl.aerie.merlin.protocol.model.TaskSpecType;
-import gov.nasa.jpl.aerie.merlin.protocol.types.MissingArgumentException;
+import gov.nasa.jpl.aerie.merlin.protocol.types.InvalidArgumentsException;
 import gov.nasa.jpl.aerie.merlin.protocol.types.Parameter;
 import gov.nasa.jpl.aerie.merlin.protocol.types.SerializedValue;
+import gov.nasa.jpl.aerie.merlin.protocol.types.UnconstructableArgumentException;
+import gov.nasa.jpl.aerie.merlin.protocol.types.Unit;
+import gov.nasa.jpl.aerie.merlin.protocol.types.ValueSchema;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -261,12 +267,18 @@ import javax.annotation.processing.Generated;
 import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
 
 @Generated("gov.nasa.jpl.aerie.merlin.processor.MissionModelProcessor")
-public final class FooActivityMapper implements TaskSpecType<RootModel<Mission>, FooActivity> {
+public final class FooActivityMapper implements ActivityMapper<RootModel<ActivityTypes, Mission>, FooActivity, Unit> {
   private final ValueMapper<Integer> mapper_x;
 
   private final ValueMapper<String> mapper_y;
 
   private final ValueMapper<List<Vector3D>> mapper_vecs;
+
+  private final ValueMapper<Unit> computedAttributesValueMapper;
+
+  private final Topic<FooActivity> inputTopic = new Topic<>();
+
+  private final Topic<Unit> outputTopic = new Topic<>();
 
   @SuppressWarnings("unchecked")
   public FooActivityMapper() {
@@ -280,11 +292,8 @@ public final class FooActivityMapper implements TaskSpecType<RootModel<Mission>,
             BasicValueMappers.list(
                 FooValueMappers.vector3d(
                     BasicValueMappers.$double())));
-  }
-
-  @Override
-  public String getName() {
-    return "foo";
+    this.computedAttributesValueMapper =
+        new EnumValueMapper(Unit.class);
   }
 
   @Override
@@ -312,32 +321,48 @@ public final class FooActivityMapper implements TaskSpecType<RootModel<Mission>,
 
   @Override
   public FooActivity instantiate(final Map<String, SerializedValue> arguments) throws
-      TaskSpecType.UnconstructableTaskSpecException {
+      InvalidArgumentsException {
     final var template = new FooActivity();
     Optional<Integer> x = Optional.ofNullable(template.x);
     Optional<String> y = Optional.ofNullable(template.y);
     Optional<List<Vector3D>> vecs = Optional.ofNullable(template.vecs);
 
+    final var invalidArgsExBuilder = new InvalidArgumentsException.Builder("activity", "foo");
+
     for (final var entry : arguments.entrySet()) {
-      switch (entry.getKey()) {
-        case "x":
-          template.x = this.mapper_x.deserializeValue(entry.getValue()).getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
-          break;
-        case "y":
-          template.y = this.mapper_y.deserializeValue(entry.getValue()).getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
-          break;
-        case "vecs":
-          template.vecs = this.mapper_vecs.deserializeValue(entry.getValue()).getSuccessOrThrow($ -> new TaskSpecType.UnconstructableTaskSpecException());
-          break;
-        default:
-          throw new TaskSpecType.UnconstructableTaskSpecException();
+      try {
+        switch (entry.getKey()) {
+          case "x":
+            template.x = this.mapper_x.deserializeValue(entry.getValue())
+                .getSuccessOrThrow(failure -> new UnconstructableArgumentException("x", failure));
+            break;
+          case "y":
+            template.y = this.mapper_y.deserializeValue(entry.getValue())
+                .getSuccessOrThrow(failure -> new UnconstructableArgumentException("y", failure));
+            break;
+          case "vecs":
+            template.vecs = this.mapper_vecs.deserializeValue(entry.getValue())
+                .getSuccessOrThrow(failure -> new UnconstructableArgumentException("vecs", failure));
+            break;
+          default:
+            invalidArgsExBuilder.withExtraneousArgument(entry.getKey());
+        }
+      } catch (final UnconstructableArgumentException e) {
+        invalidArgsExBuilder.withUnconstructableArgument(e.parameterName, e.failure);
       }
     }
 
-    if (!x.isPresent()) throw new MissingArgumentException("activity", "foo", "x", this.mapper_x.getValueSchema());
-    if (!y.isPresent()) throw new MissingArgumentException("activity", "foo", "y", this.mapper_y.getValueSchema());
-    if (!vecs.isPresent()) throw new MissingArgumentException("activity", "foo", "vecs", this.mapper_vecs.getValueSchema());
+    x.ifPresentOrElse(
+        value -> invalidArgsExBuilder.withValidArgument("x", this.mapper_x.serializeValue(value)),
+        () -> invalidArgsExBuilder.withMissingArgument("x", this.mapper_x.getValueSchema()));
+    y.ifPresentOrElse(
+        value -> invalidArgsExBuilder.withValidArgument("y", this.mapper_y.serializeValue(value)),
+        () -> invalidArgsExBuilder.withMissingArgument("y", this.mapper_y.getValueSchema()));
+    vecs.ifPresentOrElse(
+        value -> invalidArgsExBuilder.withValidArgument("vecs", this.mapper_vecs.serializeValue(value)),
+        () -> invalidArgsExBuilder.withMissingArgument("vecs", this.mapper_vecs.getValueSchema()));
 
+    invalidArgsExBuilder.throwIfAny();
     return template;
   }
 
@@ -350,8 +375,36 @@ public final class FooActivityMapper implements TaskSpecType<RootModel<Mission>,
   }
 
   @Override
-  public Task createTask(final RootModel<Mission> model, final FooActivity activity) {
-    return ModelActions.threaded(() -> activity.run(model.model())).create(model.executor());
+  public ValueSchema getReturnValueSchema() {
+    return this.computedAttributesValueMapper.getValueSchema();
+  }
+
+  @Override
+  public SerializedValue serializeReturnValue(final Unit returnValue) {
+    return this.computedAttributesValueMapper.serializeValue(returnValue);
+  }
+
+  public Topic<FooActivity> getInputTopic() {
+    return this.inputTopic;
+  }
+
+  public Topic<Unit> getOutputTopic() {
+    return this.outputTopic;
+  }
+
+  @Override
+  public Task<Unit> createTask(final RootModel<ActivityTypes, Mission> model,
+      final FooActivity activity) {
+    return ModelActions
+        .threaded(() -> {
+          try (final var restore = model.registry().contextualizeModel(model)) {
+            ModelActions.emit(activity, this.inputTopic);
+            activity.run(model.model());
+            ModelActions.emit(Unit.UNIT, this.outputTopic);
+            return Unit.UNIT;
+          }
+        })
+        .create(model.executor());
   }
 }
 ```
