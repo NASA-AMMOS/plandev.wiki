@@ -51,42 +51,22 @@ This example shows an external dataset being uploaded to the plan with ID `2` st
 ```gql
 mutation {
   addExternalDataset(
-    planId: 2, 
-    datasetStart: "2018-331T04:00:00", 
+    planId: 2
+    datasetStart: "2018-331T04:00:00"
     profileSet: {
       batteryEnergy: {
-        type: "real",
-        segments:[
-          {
-            duration: 30000000,
-            dynamics: {
-              initial: 50,
-              rate: -0.5
-            }
-          },
-          {
-            duration: 30000000,
-            dynamics: {
-              initial: 35,
-              rate: -0.1
-            }
-          }
-        ]
-      },
-      awake: {
-        type: "discrete",
-        schema: {
-          type: "boolean"
-        },
+        type: "real"
         segments: [
-          {
-            duration: 30000000,
-            dynamics: true
-          },
-          {
-            duration: 30000000,
-            dynamics: false
-          }
+          { duration: 30000000, dynamics: { initial: 50, rate: -0.5 } }
+          { duration: 30000000, dynamics: { initial: 35, rate: -0.1 } }
+        ]
+      }
+      awake: {
+        type: "discrete"
+        schema: { type: "boolean" }
+        segments: [
+          { duration: 30000000, dynamics: true }
+          { duration: 30000000, dynamics: false }
         ]
       }
     }
@@ -102,36 +82,22 @@ This mutation adds to plan with id `7` an external dataset starting at `2038-192
 ```gql
 mutation {
   addExternalDataset(
-    planId: "7", 
-    datasetStart: "2038-192T14:00:00", 
+    planId: "7"
+    datasetStart: "2038-192T14:00:00"
     profileSet: {
       orientation: {
-        type: "discrete",
+        type: "discrete"
         schema: {
-          type: "struct",
+          type: "struct"
           items: {
-            x: { type: "real" },
-            y: { type: "real" },
+            x: { type: "real" }
+            y: { type: "real" }
             z: { type: "real" }
           }
         }
-        segments:[
-          {
-            duration: 3600000000,
-            dynamics: {
-              x: 0,
-              y: 0,
-              z: 1
-            }
-          },
-          {
-            duration: 3600000000,
-            dynamics: {
-              x: 1,
-              y: 1,
-              z: 0
-            }
-          }
+        segments: [
+          { duration: 3600000000, dynamics: { x: 0, y: 0, z: 1 } }
+          { duration: 3600000000, dynamics: { x: 1, y: 1, z: 0 } }
         ]
       }
     }
