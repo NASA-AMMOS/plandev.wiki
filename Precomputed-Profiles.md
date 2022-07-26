@@ -82,7 +82,7 @@ This mutation adds to plan with id `7` an external dataset starting at `2038-192
 ```gql
 mutation {
   addExternalDataset(
-    planId: "7"
+    planId: 7
     datasetStart: "2038-192T14:00:00"
     profileSet: {
       orientation: {
