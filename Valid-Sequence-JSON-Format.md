@@ -3,30 +3,33 @@ We have discussed with the JSON Sequence Format team what will be the minimum ne
 
 In order to generate SCMFS, we need a Sequence JSON containing the mandatory fields below: 
 
-```
+```json
 {
-      "id": "<seq_id>",
-      "metadata": {
-        "onboard_name": "<onboard_name>",
-        "onboard_path": "<onboard_path>"
-      },
-      "steps": [{
-          "type": "command",
-          "stem": "<command_stem>",
-          "args": [] || [ args1, args2, etc.],
-          "time": {
-            "type": "COMMAND_COMPLETE"
-          } || {
-            "tag": "YYYY-DDDThh:mm:ss.sss",
-            "type": "ABSOLUTE"
-          } || {
-            "tag": "hh:mm:ss.sss",
-            "type": "COMMAND_RELATIVE"
-          } || {
-            "tag": "hh:mm:ss.sss",
-            "type": "EPOCH_RELATIVE"
-          }
-        },...]
+  "id": "<seq_id>",
+  "metadata": {
+    "onboard_name": "<onboard_name>",
+    "onboard_path": "<onboard_path>"
+  },
+  "steps": [
+    {
+      "type": "command",
+      "stem": "<command_stem>",
+      "args": [] || [ args1, args2, etc.],
+      "time": {
+        "type": "COMMAND_COMPLETE"
+      } || {
+        "tag": "YYYY-DDDThh:mm:ss.sss",
+        "type": "ABSOLUTE"
+      } || {
+        "tag": "hh:mm:ss.sss",
+        "type": "COMMAND_RELATIVE"
+      } || {
+        "tag": "hh:mm:ss.sss",
+        "type": "EPOCH_RELATIVE"
+      }
+    }
+  ]
+}
 ```
 
 ### Real World Example with an Europa Clipper Command Dictionary
