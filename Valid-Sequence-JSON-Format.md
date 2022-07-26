@@ -36,7 +36,7 @@ In order to generate SCMFS, we need a Sequence JSON containing the mandatory fie
 
 Here is an example expansion logic for a single Activity in a AERIE plan.
 
-```
+```js
 REAS_TX_ENABLE("DIS_CHIRP_DIS_RF", "DIS_CHIRP_DIS_RF"),
 SEQ_VAR_CMD({ dynamic_arg1: "dynamic_2", opcode: 2 }).absoluteTiming(
   Temporal.Instant.from("2022-04-20T20:17:13Z")
