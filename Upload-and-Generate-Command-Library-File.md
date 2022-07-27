@@ -21,6 +21,15 @@ mutation Upload(
 }
 ```
 
+### Return Values
+
+* id - unique id of the database entry
+* command_types_typescript_path - path where the generated command library is stored for the upload dictionary
+* mission - the mission name for the command dictionary uploaded
+* version - The version of the command dictionary uploaded
+* created_at - when was the command dictionary first uploaded
+* updated_at - when was the command dictionary updated thus generating a new command library
+
 # **Download Command Library**
 
 A successful upload will return an `id` used to retrieve the library. Running the graphQL query below will retrieve the typescript library.
