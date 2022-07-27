@@ -12,6 +12,11 @@ mutation Upload(
 ) {
   uploadDictionary(dictionary: $commandDictionaryString) {
     id
+    command_types_typescript_path
+    mission
+    version
+    created_at
+    updated_at
   }
 }
 ```
