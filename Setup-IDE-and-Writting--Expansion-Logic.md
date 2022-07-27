@@ -67,14 +67,25 @@ You can specify a time argument for your commands. The time arguments supported 
 
 
 ```
-    BAKE_BREAD.absoluteTiming(
-      Temporal.Instant.from("2022-04-20T20:17:13Z")
-    ),
-   BAKE_BREAD.relativeTiming(Temporal.Duration.from({ minutes: 5 })),
-   BAKE_BREAD.epochTiming(Temporal.Duration.from({ minutes: 15 })),
+// Absolute examples
+A`2020-060T03:45:19`.ADD_WATER
+A(Temporal.Instant.from("2025-12-24T12:01:59Z")).ADD_WATER
+A("2020-060T03:45:19").ADD_WATER
+
+// Relative examples
+R`00:15:00`.EAT_BANANA
+R(Temporal.Duration.from({ minutes: 15 }).EAT_BANANA
+R(00:15:00)EAT_BANANA
+
+// Epoch examples
+E`00:15:30`.PREPARE_LOAF(1,true)
+E(Temporal.Duration.from({ minutes: 15, seconds: 30 }).PREPARE_LOAF(1,true)
+E(00:15:30).PREPARE_LOAF(1,true)
+
+// Command Complete examples
+C.BAKE_BREAD
+BAKE_BREAD
 ``` 
-
-
 
 ## Submit
 
