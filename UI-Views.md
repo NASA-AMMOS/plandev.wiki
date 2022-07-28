@@ -377,6 +377,16 @@ mutation {
 }
 ```
 
+### Delete All Views in the Database
+
+```gql
+mutation {
+  delete_view(where: {}) {
+    affected_rows
+  }
+}
+```
+
 ### Update Definition and Name of a Single View by ID
 
 ```gql
