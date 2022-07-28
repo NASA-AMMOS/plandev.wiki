@@ -227,6 +227,41 @@ export default function myGoal() {
 
 NOTE: In order to avoid placing multiple activities at the same start time, the Cardinality goal introduces an assumed mutual exclusion constraint - namely that new activities will not be allowed to overlap with existing activities.
 
+#### OR goal
+
+The OR Goal aggregates several goals together and specifies that one of them must be satisfied.
+
+##### Inputs
+- **goals**: a list of goals (the subgoals)
+
+##### Behavior
+The scheduler will try satisfy each subgoal in the list until one is satisfied. If a subgoal is only partially satisfied, the scheduler will not backtrack and will let the inserted activities in the plan. 
+
+##### Examples
+
+If the plan has a 24-hour planning horizon, the following OR goal will try placing activities of the GrowBanana type. The first subgoal will try placing 10 1-hour occurrences. If it fails to do so, because the planning horizon is maybe too short, it will then try to schedule 1 activity every 2 hours for the duration of the planning horizon. 
+
+It may fail to achieve both subgoals but as the scheduler does not backtrack for now, activities inserted by any of the subgoals are kept in the plan.   
+
+```typescript
+export default function myGoal() {
+    return Goal.CardinalityGoal({
+             activityTemplate: ActivityTemplates.GrowBanana({
+               quantity: 1,
+               growingDuration: 1000 * 1000 * 60 * 60, //1 hour in microseconds
+           }),
+          specification: { occurrence : 10 }
+          }).or(
+           Goal.ActivityRecurrenceGoal({
+            activityTemplate: ActivityTemplates.GrowBanana({
+            quantity: 1,
+            growingDuration: 1 * 60 * 60 * 1000 * 1000, //1 hour in microseconds
+          }),
+          interval: 2 * 60 * 60 * 1000 * 1000 // 2 hours in microseconds
+        }))
+}
+```
+
 ## Restricting when a goal applied
 The Aerie scheduler provides support for restricting _when_ a goal applies with the `.applyWhen()` method on Goals. This node allows users to provide a `Window` (which could be a time or a resource-based window) and a goal to apply within that window.
 
