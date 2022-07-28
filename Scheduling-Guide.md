@@ -174,7 +174,6 @@ The scheduler will find places in the plan where the `forEach` condition is true
 The Cardinality Goal specifies that a certain activity should occur in the plan either a certain number of times, or for a certain total duration. 
 ##### Inputs
 - **activityTemplate**: the description of the activity whose recurrence we're interested in.
-- **inPeriod**: the temporal context in which to check this goal
 - **specification**: an object with either an `occurrence` field, a `duration` field, or both (see examples below).
 
 ##### Behavior
@@ -193,7 +192,6 @@ export default function myGoal() {
             quantity: 1,
             growingDuration: 1000000,
         }),
-        inPeriod: { start: 0, end: 10000000 },
         specification: { duration: 10 * 1000000 }
     })
 }
@@ -208,7 +206,6 @@ export default function myGoal() {
             quantity: 1,
             growingDuration: 1000000,
         }),
-        inPeriod: { start: 0, end: 10000000 },
         specification: { occurrence: 10 }
     })
 }
@@ -223,7 +220,6 @@ export default function myGoal() {
             quantity: 1,
             growingDuration: 1000000,
         }),
-        inPeriod: { start: 0, end: 10000000 },
         specification: { occurrence: 10, duration: 10 * 1000000 }
     })
 }
