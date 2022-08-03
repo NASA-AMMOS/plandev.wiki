@@ -14,7 +14,7 @@
 
 ## Introduction
 
-This guide explains how to use the scheduling service with the latest version of Aerie. 
+This guide explains how to use the scheduling service with the latest version of Aerie.
 
 The scheduling service allows you to add activities to a plan based on goals that you define. These goals are defined in [TypeScript](https://www.typescriptlang.org/), using a library provided by Aerie.
 
@@ -69,7 +69,7 @@ export default (): Goal => {
 Now, the editor should tell you that `ActivityRecurrenceGoal()` takes one argument.
 ![Screen Shot 2022-04-04 at 9 53 48 AM](https://user-images.githubusercontent.com/1189602/161593612-b23560ea-c3b9-44c8-bac4-620e98d76356.png)
 
-The argument that we're missing is the "options" object. Objects in typescript are defined using curly braces `{}` with key-value pairs, like so: 
+The argument that we're missing is the "options" object. Objects in typescript are defined using curly braces `{}` with key-value pairs, like so:
 
 ```typescript
 {
@@ -111,10 +111,10 @@ The Aerie scheduler accepts a list of goals, and tries to satisfy them one by on
 Here you will find the full set of features in the scheduling DSL.
 
 #### Known General Issues
-Activities with uncontrollable durations have been found to behave somewhat unpredictably, in terms of when they are placed.
+Activities with [uncontrollable durations](https://github.com/NASA-AMMOS/aerie/wiki/Activities#duration-types) have been found to behave somewhat unpredictably, in terms of when they are placed. This has to do with how temporal constraints interact with the unpredictability of the durations.  Finding when an activity will start while subject to temporal constraint involves search.
 
 ### ActivityTemplate
-An ActivityTemplate specifies the type of an activity, as well as the arguments it should be given. ActivityTemplates are generated for each mission model. You can get the full list of ActivityTemplates by typing `ActivityTemplates.` (note the period) into the scheduling goal editor, and viewing the auto-complete options. 
+An `ActivityTemplate` specifies the type of an activity, as well as the arguments it should be given. Activity templates are generated for each mission model. You can get the full list of activity templates by typing `ActivityTemplates.` (note the period) into the scheduling goal editor, and viewing the auto-complete options.
 
 If the activity has parameters, pass them into the constructor in a dictionary as key-value pairs (i.e. `ActivityTemplate.ParamActivity({ param:1 })`). If the activity has no parameters, do not pass a dictionary (i.e. `ActivityTemplate.ParameterlessActivity()`).
 
@@ -123,7 +123,7 @@ If the activity has parameters, pass them into the constructor in a dictionary a
 The Activity Recurrence Goal (sometimes referred to as a "frequency goal") specifies that a certain activity should occur repeatedly throughout the plan, at some given interval.
 ##### Inputs
 - **activityTemplate**: the description of the activity whose recurrence we're interested in.
-- **interval**: a Duration of time specifying how often this activity must occur
+- **interval**: a `Duration` of time specifying how often this activity must occur
 
 ##### Behavior
 This interval is treated as an upper bound - so if the activity occurs more frequently, that is not considered a failure.
@@ -132,20 +132,39 @@ The scheduler will find places in the plan where the given activity has not occu
 
 > Note: The interval is measured between the _start times_ of two activity instances. Neither the duration, nor the end time of the activity are examined by this goal.
 
+##### Example
+```typescript
+export default function myGoal() {
+    return Goal.ActivityRecurrenceGoal({
+            activityTemplate: ActivityTemplates.GrowBanana({
+            quantity: 1,
+            growingDuration: 1 * 60 * 60 * 1000 * 1000, //1 hour in microseconds
+          }),
+          interval: 2 * 60 * 60 * 1000 * 1000 // 2 hours in microseconds
+        })
+}
+```
+
+The goal above will place a `GrowBanana` activity in every 2-hour period of time that does not already contain one with the exact same parameters.
+
 #### Coexistence Goal
-The Coexistence Goal specifies that a certain activity should occur once **for each** occurrence of some condition. Currently, that condition is limited to instances of a given activity type.
- 
+The Coexistence Goal specifies that a certain activity should occur once **for each** occurrence of some condition.
+
 ##### Inputs
-- **forEach**: a string specifying the type of activity to look for in the plan
+- **forEach**: a set of time windows (`Windows`, see [documentation](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#windows) on how to produce such an expression) or a set of activities (`ActivityExpression`)
 - **activityTemplate**: the description of the activity to insert after each activity identified by `forEach`
 - **startsAt**: optionally specify a specific time when the activity should start relative to the window
 - **startsWithin**: optionally specify a range when the activity should start relative to the window
 - **endsAt**: optionally specify a specific time when the activity should end relative to the window
 - **endsWithin**: optionally specify a range when the activity should end relative to the window
 
-NOTE: Either the start or end of the activity must be constrained.
+NOTE: Either the start or end of the activity must be constrained. This means that at least **1** of the 4 properties `startsAt`, `startsWithin`, `endsAt`, `endsWithin` must be given.
 
-Examples:
+
+##### Behavior
+The scheduler will find places in the plan where the `forEach` condition is true, and if not, it will insert a new instance using the given `activityTemplate` and temporal constraints.
+
+##### Examples
 
 ```typescript
 export default () => Goal.CoexistenceGoal({
@@ -154,6 +173,7 @@ export default () => Goal.CoexistenceGoal({
   startsAt: TimingConstraint.singleton(WindowProperty.END).plus(5 * 60 * 1000 * 1000)
 })
 ```
+Behavior: for each activity A of type `GrowBanana` present in the plan when the goal is evaluated, place an activity of type `PeelBanana` starting exactly at the end of A + 5 minutes.
 
 ```typescript
 export default () => Goal.CoexistenceGoal({
@@ -164,20 +184,41 @@ export default () => Goal.CoexistenceGoal({
 })
 ```
 
-KNOWN ISSUE: If the end is unconstrained, the scheduler may fail to place the activity. To work around this, add an endsWithin constraint that encompasses your expectation for the duration of the activity - this will help the scheduler narrow the search space.
+Behavior: for each activity A of type `GrowBanana` present in the plan when the goal is evaluated, place an activity of type `PeelBanana` starting in the interval [end of A, end of A + 5 minutes] and ending in the interval [end of A, end of A + 6 minutes].
 
+The following diagram shows an example of how the temporal constraints defined in this example affects the placement of a `PeelBanana` activity with respect to an existing `GrowBanana` activity.
 
-##### Behavior
-The scheduler will find places in the plan where the `forEach` condition is true, check if there is already a matching activity there, and if not, it will insert a new instance using the given `activityTemplate`. The newly inserted instance's start time will be equal to the existing instance's end time.
+```mermaid
+gantt
+  dateFormat HH:mm
+  axisFormat %H:%M
+  GrowBanana : 17:45, 10min
+  Start interval for PeelBanana : 17:55, 5min
+  End interval for PeelBanana : 17:55, 8min
+  Possible instanciation of PeelBanana : 17:56, 2min
+  Other possible instanciation of PeelBanana : 17:59, 3min
+```
+
+```typescript
+export default () => Goal.CoexistenceGoal({
+  forEach: Real.Resource("/fruit").equal(4.0),
+  activityTemplate: ActivityTemplates.PeelBanana({peelDirection: "fromStem"}),
+  endsAt: TimingConstraint.singleton(WindowProperty.END).plus(5 * 60 * 1000 * 1000)
+})
+```
+Behavior: for each continuous period of time during which the `/fruit` resource is equal to 4, place an activity of type `PeelBanana` ending exactly at the end of A + 6 minutes. Note that the scheduler will allow a default timing error of 500 milliseconds for temporal constraints. This parameter will be configurable in an upcoming release.  
+
+KNOWN ISSUE: If the end is unconstrained while the activity has an uncontrollable duration, the scheduler may fail to place the activity. To work around this, add an `endsWithin` constraint that encompasses your expectation for the duration of the activity - this will help the scheduler narrow the search space.
+
 
 #### Cardinality Goal
-The Cardinality Goal specifies that a certain activity should occur in the plan either a certain number of times, or for a certain total duration. 
+The Cardinality Goal specifies that a certain activity should occur in the plan either a certain number of times, or for a certain total duration.
 ##### Inputs
 - **activityTemplate**: the description of the activity whose recurrence we're interested in.
 - **specification**: an object with either an `occurrence` field, a `duration` field, or both (see examples below).
 
 ##### Behavior
-The duration and occurrence are treated as lower bounds - so if the activity occurs more times, or for a longer duration, that is not considered a failure, and the scheduler will not add any more activities. 
+The duration and occurrence are treated as lower bounds - so if the activity occurs more times, or for a longer duration, that is not considered a failure, and the scheduler will not add any more activities.
 
 The scheduler will identify whether it not the plan has enough occurrences or total duration of the given activity template. If not, it will add activities until satisfaction.
 
@@ -227,21 +268,17 @@ export default function myGoal() {
 
 NOTE: In order to avoid placing multiple activities at the same start time, the Cardinality goal introduces an assumed mutual exclusion constraint - namely that new activities will not be allowed to overlap with existing activities.
 
-#### OR goal
+#### OR goal - Disjunction of goals
 
-The OR Goal aggregates several goals together and specifies that one of them must be satisfied.
+The OR Goal aggregates several goals together and specifies that at least one of them must be satisfied.
 
 ##### Inputs
-- **goals**: a list of goals (the subgoals)
+- **goals**: a list of goals (here below referenced as the subgoals)
 
 ##### Behavior
-The scheduler will try satisfy each subgoal in the list until one is satisfied. If a subgoal is only partially satisfied, the scheduler will not backtrack and will let the inserted activities in the plan. 
+The scheduler will try to satisfy each subgoal in the list until one is satisfied. If a subgoal is only partially satisfied, the scheduler will not backtrack and will let the inserted activities in the plan.
 
 ##### Examples
-
-If the plan has a 24-hour planning horizon, the following OR goal will try placing activities of the GrowBanana type. The first subgoal will try placing 10 1-hour occurrences. If it fails to do so, because the planning horizon is maybe too short, it will then try to schedule 1 activity every 2 hours for the duration of the planning horizon. 
-
-It may fail to achieve both subgoals but as the scheduler does not backtrack for now, activities inserted by any of the subgoals are kept in the plan.   
 
 ```typescript
 export default function myGoal() {
@@ -262,12 +299,54 @@ export default function myGoal() {
 }
 ```
 
+If the plan has a 24-hour planning horizon, the OR goal above will try placing activities of the `GrowBanana` type. The first subgoal will try placing 10 1-hour occurrences. If it fails to do so, because the planning horizon is maybe too short, it will then try to schedule 1 activity every 2 hours for the duration of the planning horizon.
+
+It may fail to achieve both subgoals but as the scheduler does not backtrack for now, activities inserted by any of the subgoals are kept in the plan.
+
+#### AND goal - Conjunction of goals
+
+The AND Goal aggregates several goals together and specifies that at least one of them must be satisfied.
+
+##### Inputs
+- **goals**: an ordered list of goals (here below referenced as the subgoals)
+
+##### Behavior
+The scheduler will try to satisfy each subgoal in the list. If a subgoal is only partially satisfied, the scheduler will not backtrack and will let the inserted activities in the plan. If all the subgoals are satisfied, the AND goal will appear satisfied. If one or several subgoals have not been satisfied, the AND goal will appear unsatisfied.
+
+##### Examples
+
+```typescript
+export default function myGoal() {
+    return Goal.CoexistenceGoal({
+      forEach: Real.Resource("/fruit").equal(4.0),
+      activityTemplate: ActivityTemplates.PeelBanana({peelDirection: "fromStem"}),
+      endsAt: TimingConstraint.singleton(WindowProperty.END).plus(5 * 60 * 1000 * 1000)
+    }).and(
+      Goal.CardinalityGoal({
+            activityTemplate: ActivityTemplates.PeelBanana({peelDirection: "fromStem"}),
+            specification: { occurrence : 10 }
+          }))
+}
+```
+The AND goal above has two subgoals. The coexistence goal will place activities of type `PeelBanana` everytime the `/fruit` resource is equal to 4. The second goal will place 10 occurrences of the same kind of activities `PeelBanana`. The first subgoal will be evaluated first and will place a certain number of `PeelBanana` activities in the plan. When the second goal will be evaluated, it will count already present `PeelBanana` activities and insert the missing number. Imagine the first goals leads to inserting 2 activities. The second goal will then have to place 8 activities to be satisfied.
+
 ## Restricting when a goal applied
-The Aerie scheduler provides support for restricting _when_ a goal applies with the `.applyWhen()` method on Goals. This node allows users to provide a `Window` (which could be a time or a resource-based window) and a goal to apply within that window.
 
-The `.applyWhen()` method, takes one argument: the window (in the form of an expression) that the goal should apply over. What follows is an example that applies a daily recurrence goal only when a given resource is greater than 2. If the resource is less than two, then the goal is no longer applied.
+By default, a goal applies on the whole planning horizon. The Aerie scheduler provides support for restricting _when_ a goal applies with the `.applyWhen()` method in the `Goal` class. This node allows users to provide a set of windows (`Windows`, see [documentation](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#windows)) which could be a time or a resource-based window.
 
-<img width="579" alt="image" src="https://user-images.githubusercontent.com/50245172/179789289-7317ca5c-753d-4dfc-8998-5b08b99cf470.png">
+The `.applyWhen()` method, takes one argument: the windows (in the form of an expression) that the goal should apply over. What follows is an example that applies a daily recurrence goal only when a given resource is greater than 2. If the resource is less than two, then the goal is no longer applied.
+
+```typescript
+export default function myGoal() {
+    return Goal.ActivityRecurrenceGoal({
+            activityTemplate: ActivityTemplates.GrowBanana({
+            quantity: 1,
+            growingDuration: 1 * 60 * 60 * 1000 * 1000, //1 hour in microseconds
+          }),
+          interval: 2 * 60 * 60 * 1000 * 1000 // 2 hours in microseconds
+        }).applyWhen(Real.Resource("/fruit").greaterThan(2))
+}
+```
 
 #### Notes on boundaries:
 * If you are trying to schedule an activity, or a recurrence within a window but that window cuts off either the activity or the recurrence interval (depending on the goal type), it will not be scheduled. For example, if you had a recurrence interval of 3 seconds, scheduling a 2 second activity each recurrence, and had the following window, you'd get the following:
@@ -276,7 +355,7 @@ RECURRENCE INTERVAL: [++-++-++-]
 GOAL WINDOW:         [+++++----]
 RESULT:              [++-------]
 ```
-That, is, the second activity won't be scheduled as the goal window cuts off its recurrence interval. 
+That, is, the second activity won't be scheduled as the goal window cuts off its recurrence interval.
 * Scheduling is _local_, not global. This means for every window that is matched (as it is possible to have disjoint windows, imagine a resource that fluctuates upward and downward but only applying that goal when the resource is over a certain value), the goal is applied individually. So, for that same recurrence interval setup as before, we could have:
 ```
 RECURRENCE INTERVAL: [++-++-++-++-]
