@@ -400,13 +400,13 @@ mutation {
   insert_activity(
     objects: [
       {
-        arguments: { name: "peelDirection", value: "fromTip" }
+        arguments: { peelDirection: "fromTip" }
         plan_id: 1
         start_offset: "1749:01:35.575"
         type: "PeelBanana"
       }
       {
-        arguments: { name: "peelDirection", value: "fromTip" }
+        arguments: { peelDirection: "fromTip" }
         plan_id: 1
         start_offset: "1750:01:35.575"
         type: "PeelBanana"
