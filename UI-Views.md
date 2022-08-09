@@ -96,7 +96,7 @@ For example, here is a grid layout definition in JSON:
       "rowSizes": "70% 3px 1fr",
       "rows": [
         {
-          "componentName": "Timeline",
+          "componentName": "TimelinePanel",
           "id": 4,
           "timelineId": 0,
           "type": "component"
@@ -104,7 +104,7 @@ For example, here is a grid layout definition in JSON:
         { "id": 5, "track": 1, "type": "gutter" },
         {
           "activityTableId": 0,
-          "componentName": "ActivityTable",
+          "componentName": "ActivityTablePanel",
           "id": 6,
           "type": "component"
         }
