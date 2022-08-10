@@ -24,7 +24,7 @@ This document lists the instructions for building an aerie-ui Docker image with 
     npm run build
     ```
 
-4. Create a script to update the base paths in the `build` folder.
+4. Create a script to update the base path in the `build` folder.
 
     ```sh
     touch base-path-fix.js
