@@ -48,5 +48,5 @@ docker rmi aerie-ui
 
 ### References
 
-1. [aerie-ui developer documentation](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/docs/DEVELOPER.md)
-1. [aerie-ui deployment documentation](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/docs/DEPLOYMENT.md)
+1. [aerie-ui Developer.md](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/docs/DEVELOPER.md)
+1. [aerie-ui Deployment.md](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/docs/DEPLOYMENT.md)
