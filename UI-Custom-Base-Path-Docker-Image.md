@@ -24,6 +24,43 @@ This document lists the instructions for building an aerie-ui Docker image with 
     npm run build
     ```
 
+4. Create a script to update the base paths in the `build` folder.
+
+    ```sh
+    touch base-path-fix.js
+    ```
+ 
+    Copy the following contents into `base-path-fix.js`:
+
+    ```js
+    import { mkdirSync, renameSync } from 'fs';
+    import svelteConfig from '../svelte.config.js';
+
+    /**
+     * Updates the 'build/client' directory to use a base path if one exists.
+     * @see https://github.com/sveltejs/kit/issues/3726
+     */
+    function main() {
+      const basePath = svelteConfig.kit.paths.base;
+
+      if (basePath !== '') {
+        const clientSrc = `./build/client/_app`;
+        const clientDest = `./build/client${basePath}/_app`;
+
+        mkdirSync(clientDest, { recursive: true });
+        renameSync(clientSrc, clientDest);
+      }
+    }
+
+    main();
+    ```
+
+    Finally run the script:
+
+    ```sh
+    node base-path-fix.js
+    ```
+
 4. Build the aerie-ui Docker image. Change the tag as necessary. For example we tag the image here with `aerie-ui`:
 
     ```sh
