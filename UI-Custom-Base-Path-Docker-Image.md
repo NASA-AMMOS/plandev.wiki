@@ -2,7 +2,7 @@ This document lists the instructions for building an aerie-ui Docker image with 
 
 ### Building
 
-1. Clone the [aerie-ui](https://github.com/NASA-AMMOS/aerie-ui) and install dependencies. Note that [Node LTS](https://nodejs.org/) is required (currently 16.16.0). See the [engines](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/package.json#L12) property in the aerie-ui [package.json](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/package.json).
+1. Clone the [aerie-ui](https://github.com/NASA-AMMOS/aerie-ui) and install dependencies. Note that [Node LTS](https://nodejs.org/) is required (currently 16.16.0).
 
     ```sh
     git clone https://github.com/NASA-AMMOS/aerie-ui.git
