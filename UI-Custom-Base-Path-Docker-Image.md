@@ -93,4 +93,4 @@ docker rmi aerie-ui
 Once these issues are resolved we will no longer need this document.
 
 1. [Dynamic basepath](https://github.com/sveltejs/kit/issues/595)
-1. [adapter-node doesn't work correctly with paths.base](https://github.com/sveltejs/kit/issues/3726)
+1. [Adapter-node doesn't work correctly with paths.base](https://github.com/sveltejs/kit/issues/3726)
