@@ -67,6 +67,8 @@ This document lists the instructions for building an aerie-ui Docker image with 
     docker build -t aerie-ui .
     ```
 
+5. Use this newly built image as part of your normal Aerie [Docker](https://github.com/NASA-AMMOS/aerie/blob/develop/deployment/docker-compose.yml#L113) deployment.
+
 ### Cleaning
 
 If you ever need to re-run through these instructions make sure you **always** start from a clean environment. Remove all dependencies and build artifacts in aerie-ui:
