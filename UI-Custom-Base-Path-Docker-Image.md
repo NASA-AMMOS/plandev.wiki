@@ -32,7 +32,7 @@ This document lists the instructions for building an aerie-ui Docker image with 
 
 ### Cleaning
 
-If you ever need to re-run through these instructions make sure you start from a clean environment. Remove all build artifacts in aerie-ui:
+If you ever need to re-run through these instructions make sure you **always** start from a clean environment. Remove all build artifacts in aerie-ui:
 
 ```sh
 rm -rf node_modules
