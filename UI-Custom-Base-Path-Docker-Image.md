@@ -34,7 +34,7 @@ This document lists the instructions for building an aerie-ui Docker image with 
 
     ```js
     import { mkdirSync, renameSync } from 'fs';
-    import svelteConfig from '../svelte.config.js';
+    import svelteConfig from './svelte.config.js';
 
     /**
      * Updates the 'build/client' directory to use a base path if one exists.
