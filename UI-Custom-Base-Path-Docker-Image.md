@@ -1,5 +1,7 @@
 This document lists the instructions for building an aerie-ui Docker image with a custom base path.
 
+### Building
+
 1. Clone the [aerie-ui](https://github.com/NASA-AMMOS/aerie-ui) and install dependencies. Note that Node version `>=16.9.0` is required. See the [engines](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/package.json#L12) property in the aerie-ui [package.json](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/package.json).
 
     ```sh
@@ -27,3 +29,19 @@ This document lists the instructions for building an aerie-ui Docker image with 
     ```sh
     docker build -t aerie-ui .
     ```
+
+### Cleaning
+
+If you ever need to re-run through these instructions make sure you start from a clean environment. Remove all build artifacts in aerie-ui:
+
+```sh
+rm -rf node_modules
+rm -rf .svelte-kit
+rm -rf build
+```
+
+Remove the built Docker image:
+
+```sh
+docker rmi aerie-ui
+```
