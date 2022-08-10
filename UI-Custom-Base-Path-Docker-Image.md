@@ -87,3 +87,10 @@ docker rmi aerie-ui
 
 1. [aerie-ui Developer.md](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/docs/DEVELOPER.md)
 1. [aerie-ui Deployment.md](https://github.com/NASA-AMMOS/aerie-ui/blob/develop/docs/DEPLOYMENT.md)
+
+### Svelte Kit Issues
+
+Once these issues are resolved we will no longer need this document.
+
+1. [Dynamic basepath](https://github.com/sveltejs/kit/issues/595)
+1. [adapter-node doesn't work correctly with paths.base](https://github.com/sveltejs/kit/issues/3726)
