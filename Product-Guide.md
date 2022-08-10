@@ -26,9 +26,9 @@ ghcr.io/nasa-ammos/aerie-ui:latest
 ## Known Issues
 
 1. Using a custom base URL path for Aerie UI 
-* follow the instructions linked at [Custom Base Path](https://github.com/NASA-AMMOS/aerie/wiki/UI-Custom-Base-Path-Docker-Image) to deploy Aerie UI at a custom base path.
+    * Follow the instructions linked at [Custom Base Path](https://github.com/NASA-AMMOS/aerie/wiki/UI-Custom-Base-Path-Docker-Image) to deploy Aerie UI at a custom base path.
 2. Annotations processing being used for Activity Mapping
-* when using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
+    * When using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
 
 # System Requirements
 
