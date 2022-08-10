@@ -25,12 +25,10 @@ ghcr.io/nasa-ammos/aerie-ui:latest
 
 ## Known Issues
 
-1. When using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
-1. Hasura requires Postgres 14+
-A known issue with [older versions of Postgres < 14](https://www.postgresql.org/message-id/fb37ce63-ca08-f55c-2e85-a95a679bf85a%402ndquadrant.com), interacts with Hasura to create the following. For fields absent in a query, Hasura passes the DEFAULT token into the generated SQL. For these older Postgres versions, when a database field that is defined as GENERATE ALWAYS, an SQL query cannot pass any token for the generated field. Yet  Hasura provides one, trying to be helpful, and because of the Postgres bug linked above the database doesn’t want the value. Hence we get an error message of the variety
-`"message": "cannot insert into column \"id\"",`
-            `"description": "Column \"id\" is an identity column defined as GENERATED ALWAYS."`
-This is a [bug being tracked by Hasura](https://github.com/hasura/graphql-engine/issues/4633). All this being said Aerie will require Postgres 14 and up so we absolve ourselves of having to track the issue.
+1. Using a custom base URL path for Aerie UI 
+* follow the instructions linked at [Custom Base Path](https://github.com/NASA-AMMOS/aerie/wiki/UI-Custom-Base-Path-Docker-Image) to deploy Aerie UI at a custom base path.
+2. Annotations processing being used for Activity Mapping
+* when using the IntelliJ IDE, upon a source file change, only the affected source files will be recompiled. This causes conflicts with the annotations processing being used for Activity Mapping. For now manually rebuilding every time is the solution.
 
 # System Requirements
 
