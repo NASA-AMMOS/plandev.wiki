@@ -1,4 +1,4 @@
-This document lists the instructions for building an aerie-ui Docker image with a custom base path.
+This document lists the instructions for building an aerie-ui Docker image with a [custom base path](https://kit.svelte.dev/docs/configuration#paths).
 
 ### Building
 
