@@ -11,17 +11,7 @@ Installation instructions are located in the Aerie repository [deployment docume
 
 ## Docker Images
 
-### External
-
-Aerie Docker images are stored in [GitHub packages](https://github.com/orgs/NASA-AMMOS/packages?tab=packages&ecosystem=container&q=aerie). The currently available images are:
-
-```sh
-ghcr.io/nasa-ammos/aerie-gateway:latest
-ghcr.io/nasa-ammos/aerie-merlin:latest
-ghcr.io/nasa-ammos/aerie-scheduler:latest
-ghcr.io/nasa-ammos/aerie-commanding:latest
-ghcr.io/nasa-ammos/aerie-ui:latest
-```
+Aerie Docker images are available at [GitHub packages](https://github.com/orgs/NASA-AMMOS/packages?tab=packages&ecosystem=container&q=aerie). 
 
 ## Known Issues
 
