@@ -84,7 +84,6 @@ E(00:15:30).PREPARE_LOAF(1,true)
 
 // Command Complete examples
 C.BAKE_BREAD
-BAKE_BREAD
 ``` 
 
 ## Submit
