@@ -47,7 +47,6 @@ function Subroutine() {
 ```
 
 ## Writing
-
 As you start typing in the editor, notice that each command is validated and type-checked. This means as you write out your logic, the editor will ensure all commands are valid, and that each argument meets the requirements. When you are happy with your logic save your works.
 
 <img width="1297" alt="Screen Shot 2022-03-29 at 8 47 47 AM" src="https://user-images.githubusercontent.com/70245883/160652341-3a2fde89-dc21-4a1f-be70-03b0549d9f9b.png">
@@ -55,6 +54,10 @@ As you start typing in the editor, notice that each command is validated and typ
 ## API
 
 Here is a list of API that AERIE provides to help you build your expansion logic.
+
+# Computed Attributes
+
+You have access to the activity type's computed attributes. You can use these computed attributes in you expansion logic
 
 # Time
 
