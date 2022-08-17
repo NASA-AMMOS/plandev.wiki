@@ -59,6 +59,27 @@ Here is a list of API that AERIE provides to help you build your expansion logic
 
 You have access to the activity type's computed attributes. You can use these computed attributes in you expansion logic
 
+```
+export default function CommandExpansion(props: {
+  activityInstance: ActivityType;
+}): ExpansionReturn {
+  return [
+    PeelBanana(),
+    C.PREHEAT_OVEN(350),
+    C.PREPARE_LOAFF(1, false),
+    C.BAKE_BREAD,
+  ];
+
+  function PeelBanana(): Command {
+    if (props.activityInstance.attributes.computed < 2) {
+      return C.PEEL_BANANA("fromStem");
+    } else {
+      return C.ECHO("Already have enough Banana's peeled...");
+    }
+  }
+}
+```
+
 # Time
 
 You can specify a time argument for your commands. The time arguments supported are `absolute`, `relative`, and `epoch`. You will be using the Javascript Temporal Polyfill to represent time values. https://tc39.es/proposal-temporal/docs/
