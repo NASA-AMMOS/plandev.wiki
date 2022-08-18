@@ -1,4 +1,4 @@
-## API
+# Command Expansion API
 
 Here is a list of APIs that AERIE provides to help you build your expansion logic.
 
