@@ -28,5 +28,5 @@ query GetActivityTypescript($activityTypeName: String!, $missionModelId: Int!) {
 * status - server-status ex. 404, 500, 200
 
 
-Continue to [Setup IDE and Writing Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Setup-IDE-and-Writting--Expansion-Logic)
+Continue to [Setup IDE](https://github.com/NASA-AMMOS/aerie/wiki/Setup-IDE)
  
