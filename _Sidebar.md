@@ -15,7 +15,7 @@
   * [Scheduling](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide)
 
 
-  * [Command Expansion Guide](https://github.com/NASA-AMMOS/aerie/wiki/Command-Expansion-Guide)
+## [Command Expansion Guide](https://github.com/NASA-AMMOS/aerie/wiki/Command-Expansion-Guide)
   * [Upload and Generate Command Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Upload-and-Generate-Command-Library-File)
   * [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity-Type-library)
   * [IDE Setup](https://github.com/NASA-AMMOS/aerie/wiki/Setup-IDE-and-Writting--Expansion-Logic)
