@@ -286,7 +286,7 @@ Here is an example `iFrames` view JSON definition:
 }
 ```
 
-To use the `IFrame` you need to add an `IFrame` component to the grid layout. For example:
+To use the `IFrame` you need to add an `IFrame` component to the grid layout and connect it via the `iFrameId`. For example:
 
 ```json
 { "componentName": "IFrame", "iFrameId": 0, "id": 1, "type": "component" }
