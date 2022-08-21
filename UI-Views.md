@@ -286,6 +286,12 @@ Here is an example `iFrames` view JSON definition:
 }
 ```
 
+To use the `iframe` you need to add an `IFrame` component to the grid layout. For example:
+
+```json
+{ "componentName": "IFrame", "id": 1, "iFrameId": 0, "type": "component" }
+```
+
 ## GraphQL Queries
 
 The following queries can be used to programmatically operate on UI views. For more information on how to use these queries please see the [Aerie GraphQL API documentation](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API).
