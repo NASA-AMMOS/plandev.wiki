@@ -292,6 +292,8 @@ To use the `IFrame` you need to add an `IFrame` component to the grid layout and
 { "componentName": "IFrame", "iFrameId": 0, "id": 1, "type": "component" }
 ```
 
+Notice how we connect the grid component `iFrameId` with the `id` of the definition in the `iFrames` array.
+
 ## GraphQL Queries
 
 The following queries can be used to programmatically operate on UI views. For more information on how to use these queries please see the [Aerie GraphQL API documentation](https://github.com/NASA-AMMOS/aerie/wiki/Aerie-GraphQL-API).
