@@ -289,7 +289,7 @@ Here is an example `iFrames` view JSON definition:
 To use the `iframe` you need to add an `IFrame` component to the grid layout. For example:
 
 ```json
-{ "componentName": "IFrame", "id": 1, "iFrameId": 0, "type": "component" }
+{ "componentName": "IFrame", "iFrameId": 0, "id": 1, "type": "component" }
 ```
 
 ## GraphQL Queries
