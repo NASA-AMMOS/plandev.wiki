@@ -6,7 +6,7 @@ Here is a list of APIs that AERIE provides to help you build your expansion logi
 
 You have access to the activity's attributes such as `start time,` `end time`, `duration`, etc
 
-```
+```typescript
 C.ECHO(`Activity's Start Time: ${props.activityInstance.startTime}`),     // YYYY-DDDThh:mm:ss
 C.ECHO(`Activity's End Time: ${props.activityInstance.endTime}`),         // YYYY-DDDThh:mm:ss
 C.ECHO(`Activity's Start Offset: ${props.activityInstance.startOffset}`), // hh:mm:ss
@@ -49,7 +49,7 @@ You can specify a time argument for your commands. The time arguments supported 
 * Epoch Time ([Temporal.Duration](https://tc39.es/proposal-temporal/docs/duration.html)):    hh:mm:ss
 
 
-```
+```typescript
 // Absolute examples
 A`2020-060T03:45:19`.ADD_WATER
 A(Temporal.Instant.from("2025-12-24T12:01:59Z")).ADD_WATER
