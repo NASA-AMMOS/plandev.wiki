@@ -272,7 +272,7 @@ Here is an example `activityTables` view JSON definition:
 
 ### IFrames
 
-Here is an example `iFrames` view JSON definition: 
+An IFrame component allows you to embed another application in the Aerie UI. Here is an example `iFrames` view JSON definition: 
 
 ```json
 {
