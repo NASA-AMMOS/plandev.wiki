@@ -17,7 +17,7 @@
 
 ## [Command Expansion Guide](https://github.com/NASA-AMMOS/aerie/wiki/Command-Expansion-Guide)
   * [Upload and Generate Command Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Upload-and-Generate-Command-Library-File)
-  * [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity-Type-library)
+  * [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity-Typescript-library)
   * [IDE Setup](https://github.com/NASA-AMMOS/aerie/wiki/Setup-IDE)
   * [Expansion Logic API](https://github.com/NASA-AMMOS/aerie/wiki/Expansion-Logic-API)
   * [Submit Expansion Logic](https://github.com/NASA-AMMOS/aerie/wiki/Submit-Expansion-Logic)
