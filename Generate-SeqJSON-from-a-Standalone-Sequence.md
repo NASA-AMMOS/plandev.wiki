@@ -15,8 +15,8 @@ export default () =>
 ### GraphQL Query
 
 ```gql
-query GenerateEDSL($commandDictionaryID: Int!, $edslBody: String!) {
-  generateSequenceSeqJsonEDSL(commandDictionaryID: $commandDictionaryID, edslBody: $edslBody) {
+query GetUserSequenceSeqJson($commandDictionaryID: Int!, $edslBody: String!) {
+  getUserSequenceSeqJson(commandDictionaryID: $commandDictionaryID, edslBody: $edslBody) {
     id
     metadata
     steps {
