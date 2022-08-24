@@ -58,5 +58,5 @@ query GetCommandTypescript($commandDictionaryId: String!) {
 * reason - If any errors were thrown when generating this library file, the error message would be stored here. If there are no errors, you will get a `null`
 * status - server-status ex. 404, 500, 200
 
- Continue to [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity_Type-library)
+ Continue to [Generate Activity Typescript Library](https://github.com/NASA-AMMOS/aerie/wiki/Generate-Activity-Typescript-library)
  
