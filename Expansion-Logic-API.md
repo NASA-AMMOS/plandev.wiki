@@ -58,12 +58,12 @@ A("2020-060T03:45:19").ADD_WATER
 // Relative examples
 R`00:15:00`.EAT_BANANA
 R(Temporal.Duration.from({ minutes: 15 }).EAT_BANANA
-R(00:15:00)EAT_BANANA
+R('00:15:00').EAT_BANANA
 
 // Epoch examples
 E`00:15:30`.PREPARE_LOAF(1,true)
 E(Temporal.Duration.from({ minutes: 15, seconds: 30 }).PREPARE_LOAF(1,true)
-E(00:15:30).PREPARE_LOAF(1,true)
+E('00:15:30').PREPARE_LOAF(1,true)
 
 // Command Complete examples
 C.BAKE_BREAD
