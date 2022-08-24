@@ -3,11 +3,11 @@ Some users will like to build a sequence seqJSON file outside of AERIE. Below is
 ```ts
 export default () =>
   Sequence.new({
-    seqId: "test_00001",
+    seqId: 'test_00001',
     metadata: {},
     commands: [
-        BAKE_BREAD,
-        A`2020-060T03:45:19`.PREHEAT_OVEN(100),
+      BAKE_BREAD, 
+      A`2020-060T03:45:19`.PREHEAT_OVEN(100)
     ],
   });
 ```
