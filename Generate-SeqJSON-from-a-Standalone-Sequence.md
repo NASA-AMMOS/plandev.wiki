@@ -12,9 +12,9 @@ export default () =>
   });
 ```
 
-GraphQL
+### GraphQL Query
 
-```
+```gql
 query GenerateEDSL($commandDictionaryID: Int!, $edslBody: String!) {
   generateSequenceSeqJsonEDSL(commandDictionaryID: $commandDictionaryID, edslBody: $edslBody) {
     id
@@ -31,7 +31,11 @@ query GenerateEDSL($commandDictionaryID: Int!, $edslBody: String!) {
     }
   }
 }
+```
 
+With the following `$edslBody`:
+
+```json
 {
   "commandDictionaryID": 1,
   "edslBody": "export default () =>\n  Sequence.new({\n    seqId: \"test_00001\",\n    metadata: {},\n    commands: [\n        BAKE_BREAD,\n        A`2020-060T03:45:19`.PREHEAT_OVEN(100),\n    ],\n  });"
@@ -40,32 +44,30 @@ query GenerateEDSL($commandDictionaryID: Int!, $edslBody: String!) {
 
 Results:
 
-```
+```json
 {
-      "id": "test_00001",
+  "id": "test_00001",
+  "metadata": {},
+  "steps": [
+    {
+      "args": [],
       "metadata": {},
-      "steps": [
-        {
-          "args": [],
-          "metadata": {},
-          "stem": "BAKE_BREAD",
-          "time": {
-            "type": "COMMAND_COMPLETE"
-          },
-          "type": "command"
-        },
-        {
-          "args": [
-            100
-          ],
-          "metadata": {},
-          "stem": "PREHEAT_OVEN",
-          "time": {
-            "tag": "2020-060T03:45:19.000",
-            "type": "ABSOLUTE"
-          },
-          "type": "command"
-        }
-      ]
+      "stem": "BAKE_BREAD",
+      "time": {
+        "type": "COMMAND_COMPLETE"
+      },
+      "type": "command"
+    },
+    {
+      "args": [100],
+      "metadata": {},
+      "stem": "PREHEAT_OVEN",
+      "time": {
+        "tag": "2020-060T03:45:19.000",
+        "type": "ABSOLUTE"
+      },
+      "type": "command"
     }
+  ]
+}
 ```
