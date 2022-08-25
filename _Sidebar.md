@@ -38,6 +38,7 @@
   * [Planning UI](https://github.com/NASA-AMMOS/aerie/wiki/Planning-UI)
   * [Simulation Configuration](https://github.com/NASA-AMMOS/aerie/wiki/Simulation-Configuration)
   * [UI Views](https://github.com/NASA-AMMOS/aerie/wiki/UI-Views)
+  * [Activity Directive Metadata](https://github.com/NASA-AMMOS/aerie/wiki/Activity-Directive-Metadata)
 
 ## [Product Guide](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide)
   * [Installation](https://github.com/NASA-AMMOS/aerie/wiki/Product-Guide#product-installation)
