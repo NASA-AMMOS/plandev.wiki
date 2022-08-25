@@ -11,7 +11,7 @@ This document describes how to add mission-specific metadata (aka annotations) t
 
 ## Adding Metadata Schemas
 
-To add mission-specific metadata schemas you need to use the GraphQL API. Here is an example that adds an example of each type.
+To add mission-specific metadata schemas you need to use the GraphQL API. Here is a mutation that adds an example of each type.
 
 #### Mutation
 
