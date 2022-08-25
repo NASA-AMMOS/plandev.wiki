@@ -38,7 +38,28 @@ The `@WithMappers` annotation informs the annotation processor of a set of seria
 
 
 ## Mission Model Class
-The top-level mission model is responsible for defining all of the mission resources and their behavior when affected by activities. Of course, the top-level model may delegate to smaller, more focused models based on the needs of the mission. The top-level model is received by activities, however, so it must make accessible any resources or methods to be used therein.
+The top-level mission model is responsible for defining all of the mission resources and their behavior when affected by activities.
+Of course, the top-level model may delegate to smaller, more focused models based on the needs of the mission.
+The top-level model is received by activities, however, so it must make accessible any resources or methods to be used therein.
+
+```java
+// examples/banananation/Mission.java
+public class Mission {
+  public final AdditiveRegister fruit = AdditiveRegister.create(4.0);
+  public final AdditiveRegister peel = AdditiveRegister.create(4.0);
+  public final Register<Flag> flag = Register.create(Flag.A);
+
+  public Mission(final Registrar registrar, final Instant planStart) {
+    registrar.discrete("/flag", this.flag, new EnumValueMapper<>(Flag.class));
+    registrar.real("/peel", this.peel);
+    registrar.real("/fruit", this.fruit);
+  }
+}
+```
+
+If the second constructor parameter is an `Instant` then the plan start time will be passed to this constructor.
+This is an entirely optional parameter.
+For example, the following top-level model is also perfectly acceptabel:
 
 ```java
 // examples/banananation/Mission.java

@@ -14,11 +14,20 @@ The `examples/banananation` project makes use of the `@WithConfiguration` annota
 @WithConfiguration(Configuration.class)
 ```
 
-When the `@WithConfiguration` annotation is used, the model – defined within the `@MissionModel` annotation – must accept the configuration as a constructor argument.
+When the `@WithConfiguration` annotation is used, the model – defined within the `@MissionModel` annotation – must accept the configuration as the last constructor parameter.
 See `Mission.java`:
 
 ```java
 public Mission(final Registrar registrar, final Configuration config) {
+  // ...
+}
+```
+
+If the second argument is an `Instant` denoting plan start time the configuration parameter must still be provided as the last argument.
+For example:
+
+```java
+public Mission(final Registrar registrar, final Instant planStart, final Configuration config) {
   // ...
 }
 ```
