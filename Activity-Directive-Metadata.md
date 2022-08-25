@@ -9,14 +9,16 @@ This document describes how to add mission-specific metadata (aka annotations) t
 | `enum`        | `{ "enumerates": [], "type": "enum" }`             | Single select dropdown    |
 | `string`      | `{ "enumerates": [], "type": "enum_multiselect" }` | Multi select dropdown     |
 
-## GraphQL Mutation
+## Adding Metadata Schemas
 
-To add mission-specific metadata schema definitions you need to use the GraphQL API. Here is an example that adds 
+To add mission-specific metadata schemas you need to use the GraphQL API. Here is an example that adds an example of each type.
+
+#### Mutation
 
 ```gql
 mutation CreateActivityDirectiveMetadataSchemas($schemas: [activity_directive_metadata_schema_insert_input!]!) {
   insert_activity_directive_metadata_schema(objects: $schemas) {
-   	affected_rows
+    affected_rows
     returning {
       created_at
       key
@@ -24,5 +26,20 @@ mutation CreateActivityDirectiveMetadataSchemas($schemas: [activity_directive_me
       updated_at
     }
   }
+}
+```
+
+#### Query Variable
+
+```json
+{
+  "schemas": [
+    { "key": "STRING_EXAMPLE", "schema": { "type": "string" } },
+    { "key": "LONG_STRING_EXAMPLE", "schema": { "type": "long_string" } },
+    { "key": "BOOLEAN_EXAMPLE", "schema": { "type": "boolean" } },
+    { "key": "NUMBER_EXAMPLE", "schema": { "type": "number" } },
+    { "key": "ENUM_EXAMPLE", "schema": { "enumerates": ["A", "B", "C"], "type": "enum" } },
+    { "key": "ENUM_MULTISELECT_EXAMPLE", "schema": { "enumerates": ["D", "E", "F", "G"], "type": "enum_multiselect" } }
+  ]
 }
 ```
