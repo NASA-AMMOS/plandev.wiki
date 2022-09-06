@@ -252,18 +252,19 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 
 ### Activity Tables
 
-Here is an example `activityTables` view JSON definition: 
+Here is an example `activityTables` view JSON definition. The `columnDefs` and `columnStates` follow the schemas of the [ag-grid](https://www.ag-grid.com/) `ColumnDef` and `ColumnState` respectively.
 
 ```json
 {
   "activityTables": [
     {
       "columnDefs": [
-        { "field": "id", "name": "ID", "sortable": true },
-        { "field": "type", "name": "Type", "sortable": true },
-        { "field": "start_time", "name": "Start Time", "sortable": true },
-        { "field": "duration", "name": "Duration", "sortable": true }
+        { "field": "id", "filter": "agTextColumnFilter", "headerName": "ID", "sortable": true, "resizable": true },
+        { "field": "type", "filter": "agTextColumnFilter", "headerName": "Type", "sortable": true, "resizable": true },
+        { "field": "start_time", "filter": "agTextColumnFilter", "headerName": "Start Time", "sortable": true, "resizable": true },
+        { "field": "duration", "filter": "agTextColumnFilter", "headerName": "Duration", "sortable": true, "resizable": true }
       ],
+      "columnStates": [],
       "id": 0
     }
   ]
