@@ -186,7 +186,7 @@ The following query returns all activity instances for a single plan:
 ```graphql
 query {
   plan_by_pk(id: 1) {	
-    activities {
+    activity_directives {
       arguments
       id
       type
@@ -393,11 +393,11 @@ mutation {
 }
 ```
 
-#### Create Activity Instances
+#### Create Activity Instances (Directives)
 
 ```graphql
 mutation {
-  insert_activity(
+  insert_activity_directive(
     objects: [
       {
         arguments: { peelDirection: "fromTip" }
