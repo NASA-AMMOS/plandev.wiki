@@ -252,7 +252,7 @@ Here is the JSON for creating a row with two overlaid `resource` layers. The fir
 
 ### Activity Tables
 
-Here is an example `activityTables` view JSON definition. The `columnDefs` and `columnStates` follow the schemas of the [ag-grid](https://www.ag-grid.com/) `ColumnDef` and `ColumnState` respectively.
+Here is an example `activityTables` view JSON definition. The `columnDefs` and `columnStates` follow the schemas of the [ag-grid](https://www.ag-grid.com/) [ColDef](https://github.com/ag-grid/ag-grid/blob/c602622913d6e8600f01f7634d29b2a80a637205/community-modules/core/src/ts/entities/colDef.ts#L112) and [ColumnState](https://github.com/ag-grid/ag-grid/blob/c602622913d6e8600f01f7634d29b2a80a637205/community-modules/core/src/ts/columns/columnModel.ts#L88) respectively.
 
 ```json
 {
