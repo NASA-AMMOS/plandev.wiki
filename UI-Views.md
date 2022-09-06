@@ -274,7 +274,7 @@ Here is an example `activityTables` view JSON definition. The `columnDefs` and `
 To use the `ActivityTablePanel` you need to add an `ActivityTablePanel` component to the grid layout and connect it via the `activityTableId `. For example:
 
 ```json
-{ "activityTableId": 0, "componentName": "ActivityTablePanel", "id": 6, "type": "component" }
+{ "activityTableId": 0, "componentName": "ActivityTablePanel", "id": 2, "type": "component" }
 ```
 
 Notice how we connect the grid component `activityTableId` with the `id` of the definition in the `activityTables` array.
