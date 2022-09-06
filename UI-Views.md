@@ -9,6 +9,7 @@ This is the main type interface for the planning UI view:
 ```ts
 type ViewActivityTable = {
   columnDefs: ColumnDef[];
+  columnStates: ColumnState[];
   id: number;
 };
 
