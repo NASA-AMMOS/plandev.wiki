@@ -11,7 +11,7 @@ The following parameter annotations serve to assist with parameter declaration a
 - `@Export.Parameter`
 - `@Export.Template`
 - `@Export.WithDefaults`
-- `@Export.Validation`
+- `@Export.Validation` and `@Export.Validation.Subject`
 
 The following sections delve into each of these annotations along with examples and suggested use cases for each.
 
@@ -118,6 +118,7 @@ public record ThrowBananaActivity(double speed) {
   }
 
   @Validation("Speed must be positive")
+  @Validation.Subject({"speed"})
   public boolean validateBiteSize() {
     return this.speed() > 0;
   }
@@ -179,11 +180,16 @@ The `examples/banananation` mission model also uses this style within `BakeBanan
 
 ## Validation
 
-A mission model configuration or activity instance can be validated by providing one or more methods annotated by `@Validation`.
-The annotation message specifies the message to present to a planner when the validation fails. For example:
+A mission model configuration or activity instance can be validated by providing one or more methods annotated by `@Validation` and `@Validation.Subject`
+The `@Validation` annotation message specifies the message to present to a planner when the validation fails.
+The `@Validation.Subject` annotation specifies which parameter(s) the validation is associated with.
+These associated parameters are reported from Merlin when querying for activity argument validations to couple validations with parameters.
+
+For example:
 
 ```java
 @Validation("instrument power must be between 0.0 and 1000.0")
+@Validation.Subject({"instrumentPower_W"})
 public boolean validateInstrumentPower() {
   return (instrumentPower_W >= 0.0) && (instrumentPower_W <= 1000.0);
 }
