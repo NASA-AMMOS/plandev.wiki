@@ -93,7 +93,7 @@ public final class PeelBananaActivity {
   public String peelDirection = "fromStem";
 
   @Validation("peel direction must be fromStem or fromTip")
-  @Validation.Subject({"peelDirection"})
+  @Validation.Subject("peelDirection")
   public boolean validatePeelDirection() {
     return List.of("fromStem", "fromTip").contains(this.peelDirection);
   }

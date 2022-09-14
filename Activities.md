@@ -87,7 +87,7 @@ public final class RunHeater {
     public long durationInSeconds;
 
     @Validation("duration must be positive")
-    @Validation.Subject({"durationInSeconds"})
+    @Validation.Subject("durationInSeconds")
     public boolean validateDuration() {
         return durationInSeconds > 0;
     }

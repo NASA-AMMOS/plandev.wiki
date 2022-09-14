@@ -118,7 +118,7 @@ public record ThrowBananaActivity(double speed) {
   }
 
   @Validation("Speed must be positive")
-  @Validation.Subject({"speed"})
+  @Validation.Subject("speed")
   public boolean validateBiteSize() {
     return this.speed() > 0;
   }
@@ -189,9 +189,21 @@ For example:
 
 ```java
 @Validation("instrument power must be between 0.0 and 1000.0")
-@Validation.Subject({"instrumentPower_W"})
+@Validation.Subject("instrumentPower_W")
 public boolean validateInstrumentPower() {
   return (instrumentPower_W >= 0.0) && (instrumentPower_W <= 1000.0);
+}
+```
+
+To associate a validation with multiple parameters `{"...", "...", ...}` syntax may be used within the `@Validation.Subject` annotation.
+For example:
+
+```java
+@Validation("instrument powers must be between 0.0 and 1000.0")
+@Validation.Subject({"instrumentPower_W", "instrumentPower_Y"})
+public boolean validateInstrumentPowers() {
+  return (instrumentPower_W >= 0.0) && (instrumentPower_W <= 1000.0) &&
+      (instrumentPower_Y >= 0.0) && (instrumentPower_Y <= 1000.0) &&;
 }
 ```
 
