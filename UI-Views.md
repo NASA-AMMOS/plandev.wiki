@@ -289,8 +289,8 @@ An IFrame component allows you to embed another application in the Aerie UI. Her
   "iFrames": [
     {
       "id": 0,
-      "src": "https://iss-sim.spacex.com/",
-      "title": "ISS-Docking-Simulator"
+      "src": "https://eyes.nasa.gov/apps/solar-system",
+      "title": "NASA-Eyes-Solar-System"
     }
   ]
 }
