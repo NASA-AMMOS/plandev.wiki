@@ -140,10 +140,12 @@ To visualize data in a timeline you need to add row objects to the `rows` array.
 ```ts
 interface Row {
   autoAdjustHeight: boolean;
+  expanded: boolean;
   height: number;
   horizontalGuides: HorizontalGuide[];
   id: number;
   layers: Layer[];
+  name: string;
   yAxes: Axis[];
 }
 
