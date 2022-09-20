@@ -11,6 +11,7 @@
     - [Coexistence Goal](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#coexistence-goal)
     - [Cardinality Goal](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#cardinality-goal)
   - [Restricting when a goal is applied](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#restricting-when-a-goal-applied)
+- [Global Scheduling Conditions (new in Aerie 0.13.1)](https://github.com/NASA-AMMOS/aerie/wiki/Scheduling-Guide#global-scheduling-conditions-new-in-aerie-0131)
 
 ## Introduction
 
