@@ -363,3 +363,91 @@ GOAL WINDOW:         [+++++--+++--]
 RESULT:              [++-----++---] //(the second one is applied independently of the first!)
 ```
 * When mapping out a temporal window to apply a goal over, keep in mind that the ending boundary of the goal is _exclusive_, i.e. if I want to apply a goal in the window of 10-12 seconds, it will apply only on seconds 10 and 11. This is in line with the [fencepost problem](https://icarus.cs.weber.edu/~dab/cs1410/textbook/3.Control/fencepost.html).
+
+## Global Scheduling Conditions (new in Aerie 0.13.1)
+It is possible to restrict the scheduler from placing activities when certain conditions are not met.
+
+A Global Scheduling Condition is defined as a string of typescript (just like a Scheduling Goal), but 
+the return type is expected to be of type `Windows`.
+
+```typescript
+export default function myFirstSchedulingCondition(): Windows {
+    return Real.Resource("/plant").greaterThan(10.0)
+}
+```
+
+The `Windows` type is described in the Constraints DSL documentation.
+
+As of Aerie 0.13.1, interactions with Global Scheduling Conditions are only possible via the API.
+
+To create a new Global Scheduling Conditions
+
+```graphql
+mutation InsertGlobalSchedulingCondition {
+  insert_scheduling_condition_one(object:{
+    name: "My first scheduling condition"
+    model_id: 1
+    definition: "export default (): Windows => Real.Resource('/fruit').greaterThan(5.0)"
+  }) {
+    id
+  }
+}
+```
+This mutation returns an `id`, which can be used to associate it with a scheduling specification.
+(You'll need to look up the `id` of the scheduling specification you're interested in).
+
+```graphql
+mutation AssociateConditionToSpecification {
+    insert_scheduling_specification_conditions_one(object:{
+    condition_id: 2
+    specification_id: 1
+    enabled: true
+  }) {
+    __typename
+  }
+}
+```
+
+From now on, running the scheduler using that specification will also run that scheduling condition. Just like goals,
+scheduling conditions can be updated, deleted, and disabled via the API.
+
+#### Example: updating the definition
+```graphql
+mutation UpdateGlobalSchedulingConditionDefinition {
+  update_scheduling_condition_by_pk(
+    pk_columns: {id:2},
+    _set: {
+      definition: "export default (): Windows => Real.Resource('/fruit').greaterThanOrEqual(1.0)"
+    }
+  ) {
+    __typename
+  }
+}
+```
+
+#### Example: disabling a condition in a specification
+```graphql
+mutation DisableSchedulingCondition{
+  update_scheduling_specification_conditions_by_pk(
+    pk_columns: {
+      condition_id:2,
+      specification_id:1
+    },
+    _set:{
+      enabled:false
+    } 
+  )
+}
+```
+
+#### Example: removing a condition from a specification
+```graphql
+mutation RemoveSchedulingCondition{
+  delete_scheduling_specification_conditions_by_pk(
+    condition_id:2,
+    specification_id:1
+  ){
+    __typename
+  }
+}
+```
