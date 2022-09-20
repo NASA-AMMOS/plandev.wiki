@@ -376,7 +376,7 @@ export default function myFirstSchedulingCondition(): Windows {
 }
 ```
 
-The `Windows` type is described in the Constraints DSL documentation.
+The `Windows` type is described in the [Constraints DSL documentation](https://github.com/NASA-AMMOS/aerie/wiki/Constraints#windows).
 
 As of Aerie 0.13.1, interactions with Global Scheduling Conditions are only possible via the API.
 
